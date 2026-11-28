@@ -40,7 +40,6 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.base_url }}/
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
           REPO_NAME: ${{ github.repository }}
-          EDIT_URI: edit/${{ github.ref_name }}/docs/
 
       - uses: actions/upload-pages-artifact@v5
         with:

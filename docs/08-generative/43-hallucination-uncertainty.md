@@ -5,54 +5,45 @@ status: planned
 
 # Evaluating generative SR: hallucination and uncertainty
 
-**Guiding question.** When a generative model adds detail, how do we know whether it is evidence or invention?
-{ .guiding-question }
+*When a generative model adds detail, how do we know whether it is evidence or invention?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [25. Why PSNR-optimal looks blurry](../06-perceptual-real-world/25-perception-distortion.md) · [39. Training-free diffusion solvers](39-zero-shot-diffusion/index.md)
+{ .bb-prereq }
 
-    - **Builds on:** [25. Why PSNR-optimal looks blurry](../06-perceptual-real-world/25-perception-distortion.md) · [39. Training-free diffusion solvers](39-zero-shot-diffusion/index.md)
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Learning goals**
 
-- Data-consistency checks: downsample the output and compare it with the input.
-- Seed-variance maps as a cheap uncertainty estimate, and distribution-free uncertainty intervals.
-- Hallucination scores and human studies for generative SR.
-- Report generation settings (seed, steps, guidance, strength) so that results are reproducible.
+    - Data-consistency checks: downsample the output and compare it with the input.
+    - Seed-variance maps as a cheap uncertainty estimate, and distribution-free uncertainty intervals.
+    - Hallucination scores and human studies for generative SR.
+    - Report generation settings (seed, steps, guidance, strength) so that results are reproducible.
 
-## Lab
+    **Lab**
 
-- Run a diffusion SR model with ten seeds; build a per-pixel variance map and compare it with the error map against the HR image.
+    - Run a diffusion SR model with ten seeds; build a per-pixel variance map and compare it with the error map against the HR image.
 
-## Primary reading
+??? note "Further reading"
 
-- **Ren et al.** (arXiv 2025) — [*Hallucination Score: Towards Mitigating Hallucinations in Generative Image Super-Resolution*](https://arxiv.org/abs/2507.14367)
-- **Angelopoulos et al.** (ICML 2022) — [*Image-to-Image Regression with Distribution-Free Uncertainty Quantification and Applications in Imaging*](https://arxiv.org/abs/2202.05265)
+    - **Ren et al.** (arXiv 2025) — [*Hallucination Score: Towards Mitigating Hallucinations in Generative Image Super-Resolution*](https://arxiv.org/abs/2507.14367)
+    - **Angelopoulos et al.** (ICML 2022) — [*Image-to-Image Regression with Distribution-Free Uncertainty Quantification and Applications in Imaging*](https://arxiv.org/abs/2202.05265)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

@@ -5,49 +5,41 @@ status: planned
 
 # ESPCN: efficient sub-pixel convolution
 
-**Guiding question.** How did one rearrangement layer make real-time video SR possible?
-{ .guiding-question }
+*How did one rearrangement layer make real-time video SR possible?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [17.3 FSRCNN](03-fsrcnn.md)
+{ .bb-prereq }
 
-    - **Builds on:** [17.3 FSRCNN](03-fsrcnn.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
 
-- LR-space computation followed by subpixel convolution (PixelShuffle).
-- Why subpixel convolution is equivalent to a strided transposed convolution, but cheaper.
-- Real-time 1080p video SR on a 2016 GPU.
+    **Learning goals**
 
-## Primary reading
+    - LR-space computation followed by subpixel convolution (PixelShuffle).
+    - Why subpixel convolution is equivalent to a strided transposed convolution, but cheaper.
+    - Real-time 1080p video SR on a 2016 GPU.
 
-- **Shi et al.** (CVPR 2016) — [*Real-time single image and video super-resolution using an efficient sub-pixel convolutional neural network*](https://openaccess.thecvf.com/content_cvpr_2016/papers/Shi_Real-Time_Single_Image_CVPR_2016_paper.pdf)
+??? note "Further reading"
+
+    - **Shi et al.** (CVPR 2016) — [*Real-time single image and video super-resolution using an efficient sub-pixel convolutional neural network*](https://openaccess.thecvf.com/content_cvpr_2016/papers/Shi_Real-Time_Single_Image_CVPR_2016_paper.pdf)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

@@ -5,36 +5,41 @@ status: planned
 
 # Activating more pixels: HAT and interpretability
 
-**Guiding question.** How many input pixels does an SR network actually use, and can we make it use more?
-{ .guiding-question }
+*How many input pixels does an SR network actually use, and can we make it use more?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
-
-    - **Builds on:** [32. IPT & SwinIR](../32-ipt-swinir/index.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
-    - **Era:** 2021–2023
+**Before this:** [32. IPT & SwinIR](../32-ipt-swinir/index.md)
+{ .bb-prereq }
 
 ## Pages in this chapter
 
 <!-- progress:here -->
 
-## Learning goals
+!!! plan "Plan for this page"
 
-- Attribution as a diagnostic: which LR pixels influenced one output patch.
-- Design changes motivated by that diagnosis.
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+    **Era:** 2021–2023
+
+    **Learning goals**
+
+    - Attribution as a diagnostic: which LR pixels influenced one output patch.
+    - Design changes motivated by that diagnosis.
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-Chapter overview pages tell the story that connects the pages listed above.
-Change `status: planned` to `status: draft` when you start, and to `status: done` when finished.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## The story of this chapter
+## <What to look for: name the example>
 
-## How the methods compare
-| Method | Year | Key idea | Cost | Main weakness |
-|---|---|---|---|---|
+## <Try it: name the action>
 
-## Quick check
-1.
-2.
+??? question "Quick check"
+
+## How it works
+
+## Common pitfalls
+
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

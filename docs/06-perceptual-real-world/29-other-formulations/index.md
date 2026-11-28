@@ -5,35 +5,40 @@ status: planned
 
 # Other formulations for real images
 
-**Guiding question.** What if we can't simulate the degradation, or don't have paired data at all?
-{ .guiding-question }
+*What if we can't simulate the degradation, or don't have paired data at all?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
-
-    - **Builds on:** [28. Modeling real degradations](../28-real-degradations/index.md)
-    - **Era:** 2018–2022
+**Before this:** [28. Modeling real degradations](../28-real-degradations/index.md)
+{ .bb-prereq }
 
 ## Pages in this chapter
 
 <!-- progress:here -->
 
-## Learning goals
+!!! plan "Plan for this page"
 
-- Compare paired real-image supervision, synthetic-to-real generalization, unpaired or weakly supervised learning, and test-time adaptation.
-- Discuss uncertainty, and record visually persuasive changes when the image is used to support a decision about the underlying scene.
+    **Era:** 2018–2022
+
+    **Learning goals**
+
+    - Compare paired real-image supervision, synthetic-to-real generalization, unpaired or weakly supervised learning, and test-time adaptation.
+    - Discuss uncertainty, and record visually persuasive changes when the image is used to support a decision about the underlying scene.
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-Chapter overview pages tell the story that connects the pages listed above.
-Change `status: planned` to `status: draft` when you start, and to `status: done` when finished.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## The story of this chapter
+## <What to look for: name the example>
 
-## How the methods compare
-| Method | Year | Key idea | Cost | Main weakness |
-|---|---|---|---|---|
+## <Try it: name the action>
 
-## Quick check
-1.
-2.
+??? question "Quick check"
+
+## How it works
+
+## Common pitfalls
+
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

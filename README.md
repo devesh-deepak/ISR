@@ -1,75 +1,80 @@
 # Beyond Bicubic
 
-**A beginner-to-advanced guide to image super-resolution**: from sampling theory and bicubic interpolation, through
-classical reconstruction, sparse coding, and CNNs, to transformers and diffusion models.
+**Image super-resolution for beginners, and beyond.** Start by enlarging one small image and measuring what was lost,
+then follow the course from classical methods to CNNs, transformers, and diffusion models.
 
 **Read it online:** https://devesh-deepak.github.io/ISR/
 
-12 parts · 60 chapters · 151 pages · 267 cited papers. The notes are written one page a day; planned pages already
-show their learning goals and primary readings, and the site's **Progress** page shows what is finished.
+The course has 12 parts, 60 chapters, and 4 beginner lessons. It is written one page at a time, and only finished
+pages are published.
 
-## Preview locally
+## How publishing works
+
+Every page carries a status in its front matter:
+
+| Front matter | Meaning | On the published site? |
+| --- | --- | --- |
+| `status: planned` | Outline and plan only | No |
+| `status: draft` | Being written | No |
+| `status: done` | Finished | Yes |
+| no `status` | Home page, course plan, reference lists | Yes (landing pages once something below them is published) |
+
+Pages in `docs/author/` (progress, study log, full syllabus, roadmap, style guide) are never published.
+
+`hooks/publishing.py` applies these rules on every build. It removes unpublished pages from the navigation and search,
+turns links to them into grey text, and strips the `!!! plan` author boxes. You never edit the navigation to publish a
+page: change its status to `done` and push.
+
+## Author view
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-mkdocs serve            # open http://127.0.0.1:8000 — the page reloads when you save a file
+mkdocs serve            # http://127.0.0.1:8000: every page, with plans, status notes, and progress
 ```
 
-## Publishing
-
-GitHub Actions builds and publishes the site on every push to `main` (`.github/workflows/deploy.yml`).
-One-time setup on GitHub:
-
-1. Open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
-2. Open the **Actions** tab and re-run the latest "Deploy site" run if it failed before step 1.
-
-The site appears at https://devesh-deepak.github.io/ISR/ about a minute later. The workflow fills in the site URL,
-repository link, and "edit this page" button automatically, so `mkdocs.yml` needs no username.
-
-To work from another computer: `git clone git@github.com:devesh-deepak/ISR.git`.
+`mkdocs serve` shows everything, including planned and draft pages, the plan boxes, and the **Author tools** section
+(Progress, Study log, Full syllabus, Roadmap, Style guide). To check exactly what readers will get, run
+`mkdocs build --strict` and open `site/index.html`, or wait for the deploy.
 
 ## Daily writing workflow
 
-1. Open the **Progress** page. "Next up" names the next unfinished page.
-2. In that page's front matter, change `status: planned` to `status: draft`.
-3. At the bottom of the file, a hidden `WRITING SCAFFOLD` comment holds the standard sections. Move the ones you need
-   above it and write.
-4. When the page is finished, set `status: done` and add an entry to `docs/00-start-here/study-log.md`.
-5. Commit and push: `git add -A && git commit -m "Notes: 5.2 Bicubic" && git push`.
+1. Open **Author tools → Progress** in `mkdocs serve`. "Next up" names the next unfinished page.
+2. Set `status: draft` in that page's front matter. Its plan box lists what to cover.
+3. Write it with the structure in `templates/page-template.md`: the plain answer first, then an example to look at,
+   something to try, a quick check, and the next step. The **Style guide** shows every component with copy-ready source.
+4. When it reads well on a phone, set `status: done` and add an entry to the study log.
+5. Commit and push: `git add -A && git commit -m "Lesson: 5.1 Nearest & bilinear" && git push`.
 
-The progress bar, "Next up" link, part pages, and navigation icons update automatically from the `status:` field.
+GitHub Actions builds with `mkdocs build --strict` and publishes in about a minute. A broken link fails the build, so run
+`mkdocs build --strict` locally first if you moved pages around.
 
 ## Layout
 
 ```text
 docs/
-  index.md                      title page
-  00-start-here/                how to use, chapter 0, roadmap, syllabus, progress, study log
+  index.md                       home page
+  00-start-here/                 beginner lessons and the public course plan
   01-image-formation/ … 11-synthesis/   one folder per part; chapters with several methods are sub-folders
-  appendix/                     math, notation, glossary, atlas, reading list, resources, style guide
-  assets/                       logo, favicon, images (put figures in assets/img/<chapter>/)
-  stylesheets/ javascripts/     theme additions, MathJax, the before/after slider
-hooks/progress.py               reads `status:` from every page and builds the progress views
-includes/abbreviations.md       terms that get a hover definition on every page
-templates/page-template.md      blank page with every standard section
-mkdocs.yml                      site configuration and navigation
-.github/workflows/deploy.yml    builds with `mkdocs build --strict` and publishes to GitHub Pages
+  appendix/                      reference: history, notation, glossary, reading list, resources
+  author/                        author tools (never published)
+  assets/img/                    images; lesson files readers download live in assets/img/lessons/
+hooks/publishing.py              publishing rules and progress views
+templates/page-template.md       blank lesson
+mkdocs.yml                       site configuration and the full navigation
+.github/workflows/deploy.yml     build and publish to GitHub Pages
 ```
 
 ## Adding a page
 
 Copy `templates/page-template.md` into the right folder under `docs/`, then add one line for it under `nav:` in
-`mkdocs.yml`. The **Style guide** page on the site shows every component (callouts, math, code, tabs, diagrams,
-figures, before/after comparisons, footnotes) with copy-ready source.
+`mkdocs.yml`. It stays private until its status is `done`.
 
 ## Good to know
 
-- The deploy runs `mkdocs build --strict`, so a broken internal link stops the deploy. Run `mkdocs build --strict`
-  locally before pushing if you've moved pages around.
-- `requirements.txt` pins MkDocs below 2.0. MkDocs 2.x is an incompatible rewrite.
-- Material for MkDocs reaches end of life on 5 May 2027; it keeps receiving security fixes until then, and a built site
-  keeps working afterwards. Its successor, Zensical, reads the same `mkdocs.yml`; only `hooks/progress.py` would need
-  porting.
-- `OUTLINE_REVIEW.md` explains how this outline differs from the original draft
+- `requirements.txt` pins MkDocs below 2.0, because MkDocs 2.x is an incompatible rewrite.
+- Material for MkDocs reaches end of life on 5 May 2027 and receives security fixes until then; a built site keeps
+  working afterwards. Its successor, Zensical, reads the same `mkdocs.yml`; only `hooks/publishing.py` would need porting.
+- The lesson photo is "Chelsea the cat" by Stefan van der Walt (CC0), from the scikit-image sample images.
+- `OUTLINE_REVIEW.md` records how the outline evolved from the original draft
   (`Image_Super_Resolution_Web_Notes_Outline.md`).

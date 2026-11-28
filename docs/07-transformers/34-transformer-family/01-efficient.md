@@ -5,51 +5,43 @@ status: planned
 
 # Efficient transformers: ESRT, ELAN, and Omni-SR
 
-**Guiding question.** Can attention fit in a lightweight SR budget?
-{ .guiding-question }
+*Can attention fit in a lightweight SR budget?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [34. The SR transformer family](index.md) · [21. Lightweight & mobile SR](../../04-cnn-architectures/21-lightweight/index.md)
+{ .bb-prereq }
 
-    - **Builds on:** [34. The SR transformer family](index.md) · [21. Lightweight & mobile SR](../../04-cnn-architectures/21-lightweight/index.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
 
-- ESRT: a lightweight CNN backbone plus an efficient transformer.
-- ELAN: grouped multi-scale self-attention with shared attention maps.
-- Omni-SR: omni self-attention across spatial and channel dimensions.
+    **Learning goals**
 
-## Primary reading
+    - ESRT: a lightweight CNN backbone plus an efficient transformer.
+    - ELAN: grouped multi-scale self-attention with shared attention maps.
+    - Omni-SR: omni self-attention across spatial and channel dimensions.
 
-- **Lu et al.** (CVPRW 2022) — [*Transformer for Single Image Super-Resolution*](https://arxiv.org/abs/2108.11084)
-- **Zhang et al.** (ECCV 2022) — [*Efficient Long-Range Attention Network for Image Super-resolution*](https://arxiv.org/abs/2203.06697)
-- **Wang et al.** (CVPR 2023) — [*Omni Aggregation Networks for Lightweight Image Super-Resolution*](https://arxiv.org/abs/2304.10244)
+??? note "Further reading"
+
+    - **Lu et al.** (CVPRW 2022) — [*Transformer for Single Image Super-Resolution*](https://arxiv.org/abs/2108.11084)
+    - **Zhang et al.** (ECCV 2022) — [*Efficient Long-Range Attention Network for Image Super-resolution*](https://arxiv.org/abs/2203.06697)
+    - **Wang et al.** (CVPR 2023) — [*Omni Aggregation Networks for Lightweight Image Super-Resolution*](https://arxiv.org/abs/2304.10244)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

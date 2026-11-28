@@ -18,10 +18,10 @@ All v1 bullets were carried into the new pages, mostly word for word, as learnin
 
 | Problem in v1 | Change in v2 |
 | --- | --- |
-| Chapters bundled 3–6 algorithms (e.g., ch. 14 VDSR + FSRCNN + ESPCN; ch. 28 six diffusion models), too much for one sitting | One page per algorithm or tight family: 37 chapters (0–36) → 60 chapters (0–59), 151 pages, about one page per study day |
+| Chapters bundled 3–6 algorithms (e.g., ch. 14 VDSR + FSRCNN + ESPCN; ch. 28 six diffusion models), too much for one sitting | One page per algorithm or tight family: 37 chapters (0–36) → 60 chapters (0–59), 154 pages, about one page per study day |
 | PSNR/SSIM first appeared in ch. 18, but labs compared methods numerically from ch. 5 | New ch. 6 *Measuring quality, part 1* right after interpolation; Part V keeps advanced metrics and protocol |
 | Deep learning started at convolution, which is too fast for beginners | New ch. 12 *Neural networks in one chapter* |
-| No setup step; the resize-implementation trap (a top cause of irreproducible numbers) appeared only in ch. 17 | New 0.3 *Toolkit and running examples* |
+| No setup step; the resize-implementation trap (a top cause of irreproducible numbers) appeared only in ch. 17 | Lesson 2 (install, run, pitfalls) and Reference → *Toolkit and reproducibility* |
 | The MMSE / MAP / posterior-sampling distinction was implicit | Made explicit in ch. 4, together with the null space of the degradation operator; reused in ch. 25, 39, and 43 |
 | No explanation of *why* the field moved from reconstruction to learning | New ch. 9 *Priors and the limits of reconstruction* (Baker & Kanade 2002; Lin & Shum 2004) |
 | Diffusion basics were compressed into SR3 | New ch. 37 *Diffusion models from scratch* |
@@ -65,7 +65,7 @@ EDVR, FRVSR, RBPN, BasicVSR, VRT, RVRT, TecoGAN, RealBasicVSR, Upscale-A-Video, 
 
 | v1 | v2 |
 | --- | --- |
-| 0 Problem statement | 0.1, plus new 0.2 (history) and 0.3 (toolkit) |
+| 0 Problem statement | Lessons 1–3 (written) and Lesson 4 (planned); history and toolkit moved to Reference |
 | 1–4 Image formation | 1–4 (same order, extended) |
 | 5 Interpolation | 5 (5.1–5.4), then new 6 (PSNR and SSIM) |
 | 6 Multi-frame reconstruction | 7 |
@@ -74,8 +74,8 @@ EDVR, FRVSR, RBPN, BasicVSR, VRT, RVRT, TecoGAN, RealBasicVSR, Upscale-A-Video, 
 | 9 Sparse coding and local regression | 11 (11.1–11.4) |
 | 10 CNN concepts | 13, after new 12 (neural networks) |
 | 11 Train and validate | 14 |
-| 12 Where upsampling happens | 15 |
-| 13 SRCNN | 16 |
+| 12 Where upsampling happens | 16, right after SRCNN |
+| 13 SRCNN | 15 |
 | 14 Deeper and faster CNNs | 17 (17.1–17.4) |
 | 15 Residual, dense, channel attention | 18 (18.1–18.3) and 19 (19.1–19.3) |
 | 16 Progressive, feedback, lightweight | 20 (20.1–20.3) and 21 (21.1–21.4) |
@@ -99,10 +99,10 @@ EDVR, FRVSR, RBPN, BasicVSR, VRT, RVRT, TecoGAN, RealBasicVSR, Upscale-A-Video, 
 | 34 Deployment | 55, after new 54 (real-time upscaling) |
 | 35 Capstone | 56 |
 | 36 Open questions and reading papers | 58 and 59, after new 57 (trust and ethics) |
-| Historical timeline | 0.2 |
-| Repeatable page design | *How to use these notes* and `templates/page-template.md` |
-| Appendices | Reference tab: math, notation, glossary, atlas, recipes, troubleshooting, solutions, reading list, resources, style guide |
-| Practical reading path | Roadmap with five tracks |
+| Historical timeline | Reference → *A short history* |
+| Repeatable page design | `templates/page-template.md` and Author tools → *Style guide* |
+| Appendices | Reference: history, notation, glossary, math, toolkit, atlas, recipes, troubleshooting, solutions, reading list, resources |
+| Practical reading path | The beginner lessons on the home page; five reading tracks in Author tools → *Roadmap* |
 
 ## Reference checks
 
@@ -110,3 +110,27 @@ All 267 references were checked when v2 was written. arXiv IDs were confirmed ag
 Crossref, and every other URL with an HTTP request. Titles and first authors in the reading lists come straight from
 arXiv metadata. Venues for 2024–2026 papers were confirmed on CVF Open Access or in the arXiv metadata; a few recent
 preprints whose venue could not be confirmed are labelled "arXiv" with their year.
+
+## Revision after the site reviews (v2.1)
+
+A review of the live site found it cluttered for beginners: it published a 151-page plan before any lesson existed.
+Changes made in response:
+
+| Finding | Change |
+| --- | --- |
+| Unwritten pages filled the navigation, search, and home page | Only `status: done` pages are published (`hooks/publishing.py`). Planned and draft pages appear only in `mkdocs serve`; links to them become grey text |
+| No lesson actually taught anything | Lessons 1–3 written and tested: see what bicubic loses, run it in Pillow, measure it with PSNR (scripts verified to print exactly what the lessons show) |
+| Home page had about 25 click targets, a 0% progress bar, and a dense diagram | One heading, one button, a labeled small → bicubic → original comparison, the lesson list, and three prerequisites |
+| Author tools in the learner menu | Progress, study log, syllabus, roadmap, and style guide moved to `docs/author/`, which is never published |
+| Five blocks of chrome above every lesson | Title, one-sentence answer, one prerequisite line. Learning goals became author-only plan boxes; papers moved to a collapsed "Further reading" |
+| Author imperatives ("Opening visual…", "Still to write") on live pages | Plan boxes are stripped from the published site; history, notation, and glossary finished |
+| `TV dramas` rendered as "Total variation"; dotted underlines everywhere, no tooltips on touch screens | Global abbreviation list removed; terms are defined in the text and in the glossary |
+| Three columns pinched lesson text; tablets lost the navigation | Page contents moved into the left navigation; one centered reading column of about 75 characters; no top tabs or breadcrumbs |
+| Mismatched small font sizes; tiny tables | Two sizes only: body 0.82rem and secondary 0.75rem (tables, callouts, captions) |
+| Comparison slider undiscoverable on touch and blank without JavaScript | Visible handle, labels, pointer dragging, arrow keys; without JavaScript both images show side by side |
+| "First learned model" track out of order | SRCNN renumbered to chapter 15 and "Where and how to upsample" to 16, so the track runs 12 → 13 → 14 → 15 → 16 → 17.4 → 18.2 → 24 |
+| Search for "upscale" surfaced the syllabus | Syllabus is author-only; "upscale" now finds Lesson 2 |
+
+Not adopted: one finding said `anchor_linenums` adds line numbers to every code block. It only affects blocks that
+already have line numbers, and none do; the unused setting was removed anyway. Where two findings disagreed on
+the track order, the pedagogical argument won: SRCNN enlarges with bicubic first, so PixelShuffle is taught after it.

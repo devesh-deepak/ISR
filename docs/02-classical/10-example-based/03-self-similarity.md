@@ -5,55 +5,47 @@ status: planned
 
 # Super-resolution from a single image: internal self-similarity
 
-**Guiding question.** Can an image super-resolve itself using its own repeated patterns?
-{ .guiding-question }
+*Can an image super-resolve itself using its own repeated patterns?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [10. Example-based SR](index.md)
+{ .bb-prereq }
 
-    - **Builds on:** [10. Example-based SR](index.md)
-    - **Where the detail comes from:** Internal recurrence: similar patches inside the input image itself.
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Where the detail comes from:** Internal recurrence: similar patches inside the input image itself.
 
-- Patch recurrence within and across scales: classical and example-based constraints in one framework.
-- Local self-examples for fast image and video upscaling.
-- Transformed self-exemplars for urban scenes with perspective, the paper that introduced Urban100.
+    **Learning goals**
 
-## Lab
+    - Patch recurrence within and across scales: classical and example-based constraints in one framework.
+    - Local self-examples for fast image and video upscaling.
+    - Transformed self-exemplars for urban scenes with perspective, the paper that introduced Urban100.
 
-- Search a downscaled copy of an image for matches to each patch; visualize where good matches exist.
+    **Lab**
 
-## Primary reading
+    - Search a downscaled copy of an image for matches to each patch; visualize where good matches exist.
 
-- **Glasner, Bagon & Irani** (ICCV 2009) — [*Super-resolution from a single image*](https://pages.cs.wisc.edu/~dyer/cs534/papers/super-resolution2009.pdf)
-- **Freedman & Fattal** (ACM TOG 2011) — [*Image and video upscaling from local self-examples*](https://doi.org/10.1145/1944846.1944852)
-- **Huang, Singh & Ahuja** (CVPR 2015) — [*Single image super-resolution from transformed self-exemplars*](https://openaccess.thecvf.com/content_cvpr_2015/html/Huang_Single_Image_Super-Resolution_2015_CVPR_paper.html)
+??? note "Further reading"
+
+    - **Glasner, Bagon & Irani** (ICCV 2009) — [*Super-resolution from a single image*](https://pages.cs.wisc.edu/~dyer/cs534/papers/super-resolution2009.pdf)
+    - **Freedman & Fattal** (ACM TOG 2011) — [*Image and video upscaling from local self-examples*](https://doi.org/10.1145/1944846.1944852)
+    - **Huang, Singh & Ahuja** (CVPR 2015) — [*Single image super-resolution from transformed self-exemplars*](https://openaccess.thecvf.com/content_cvpr_2015/html/Huang_Single_Image_Super-Resolution_2015_CVPR_paper.html)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

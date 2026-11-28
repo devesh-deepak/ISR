@@ -5,49 +5,41 @@ status: planned
 
 # Scale-conditioned upsampling: Meta-SR and ArbSR
 
-**Guiding question.** Can a small network predict the upsampling filter weights for any scale?
-{ .guiding-question }
+*Can a small network predict the upsampling filter weights for any scale?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [44. Arbitrary-scale SR](index.md)
+{ .bb-prereq }
 
-    - **Builds on:** [44. Arbitrary-scale SR](index.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
 
-- The meta-upscale module: predict filter weights from the relative position and the scale.
-- ArbSR: scale-aware convolutions and asymmetric (different horizontal and vertical) scales.
+    **Learning goals**
 
-## Primary reading
+    - The meta-upscale module: predict filter weights from the relative position and the scale.
+    - ArbSR: scale-aware convolutions and asymmetric (different horizontal and vertical) scales.
 
-- **Hu et al.** (CVPR 2019) — [*Meta-SR: A Magnification-Arbitrary Network for Super-Resolution*](https://arxiv.org/abs/1903.00875)
-- **Wang et al.** (ICCV 2021) — [*Learning A Single Network for Scale-Arbitrary Super-Resolution*](https://arxiv.org/abs/2004.03791)
+??? note "Further reading"
+
+    - **Hu et al.** (CVPR 2019) — [*Meta-SR: A Magnification-Arbitrary Network for Super-Resolution*](https://arxiv.org/abs/1903.00875)
+    - **Wang et al.** (ICCV 2021) — [*Learning A Single Network for Scale-Arbitrary Super-Resolution*](https://arxiv.org/abs/2004.03791)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

@@ -1,6 +1,6 @@
 /* Beyond Bicubic: theme additions for Material for MkDocs.
-   Sections: brand colors · reading typography · page furniture · status and progress ·
-             home page · before/after comparison · navigation status icons */
+   Sections: brand colors · type scale · reading column · lesson furniture · home page · figures ·
+             before/after comparison · math · dark-mode buttons · author view */
 
 /* ---------------------------------------------------------------- brand colors */
 [data-md-color-primary="custom"] {
@@ -35,10 +35,23 @@
   --bb-muted: #9ca3af;
 }
 
-/* ---------------------------------------------------------------- reading typography */
+/* ---------------------------------------------------------------- type scale
+   Two sizes only: body text, and secondary text for callouts, tables, captions, and notes. */
+:root {
+  --bb-text: 0.82rem;
+  --bb-text-small: 0.75rem;
+}
+
 .md-typeset {
-  font-size: 0.82rem;
+  font-size: var(--bb-text);
   line-height: 1.7;
+}
+
+.md-typeset .admonition,
+.md-typeset details,
+.md-typeset table:not([class]),
+.md-typeset figcaption {
+  font-size: var(--bb-text-small);
 }
 
 .md-typeset h1 {
@@ -56,31 +69,336 @@
   font-weight: 600;
 }
 
-/* ---------------------------------------------------------------- page furniture */
-.md-typeset .guiding-question {
-  border-left: 0.2rem solid var(--md-accent-fg-color);
+.md-typeset figcaption {
   color: var(--md-default-fg-color--light);
-  font-size: 1.04em;
+  font-style: normal;
+  max-width: 28rem;
+}
+
+.md-typeset figure > figcaption {
+  margin: 0.5em auto 0;
+}
+
+/* ---------------------------------------------------------------- reading column
+   About 70 characters per line on every page. The page contents are integrated into the left navigation,
+   so wide screens show two columns: navigation, and this centered reading column. */
+@media screen and (min-width: 60em) {
+  .md-main .md-content > .md-content__inner,
+  [dir] .md-sidebar:not([hidden]) ~ .md-content > .md-content__inner {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 28rem;
+  }
+}
+
+/* ---------------------------------------------------------------- lesson furniture */
+.md-typeset .bb-lead {
+  color: var(--md-default-fg-color--light);
+  font-size: 1.06em;
   line-height: 1.6;
-  padding: 0.1em 0 0.1em 0.9em;
 }
 
-.md-typeset .guiding-question strong {
-  color: var(--md-default-fg-color);
+.md-typeset .bb-prereq {
+  color: var(--md-default-fg-color--light);
+  font-size: var(--bb-text-small);
 }
 
+.md-typeset .bb-next {
+  background-color: var(--md-accent-fg-color--transparent);
+  border-left: 0.2rem solid var(--md-accent-fg-color);
+  border-radius: 0 0.3rem 0.3rem 0;
+  margin: 2em 0 1.5em;
+  padding: 0.7em 1em;
+}
+
+.md-typeset .bb-soon,
 .md-typeset .bb-desc {
   color: var(--md-default-fg-color--light);
-  font-size: 0.92em;
 }
 
-.md-typeset .admonition,
-.md-typeset details {
-  font-size: 0.74rem;
+/* A link to a page that is not published yet, inside running text */
+.md-typeset p .bb-soon {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
 }
 
-/* In dark mode Material would draw buttons in the navy header color, which disappears on the
-   dark background; use the link color instead. */
+.md-typeset .bb-status-list ul {
+  list-style: none;
+}
+
+.md-typeset .bb-status-list ul li {
+  margin-left: 0;
+}
+
+.md-typeset .bb-status-list li > ul {
+  margin-left: 1.5em;
+}
+
+/* ---------------------------------------------------------------- home page */
+.md-typeset .bb-hero h1 {
+  font-size: 1.85em;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  margin: 0.2em 0 0.45em;
+}
+
+@media screen and (min-width: 45em) {
+  .md-typeset .bb-hero h1 {
+    font-size: 2.3em;
+  }
+}
+
+.md-typeset .bb-hero__lead {
+  color: var(--md-default-fg-color--light);
+  font-size: 1.06em;
+  line-height: 1.6;
+}
+
+.md-typeset .bb-hero .md-button {
+  margin-top: 0.3em;
+}
+
+.md-typeset .bb-lessons ul {
+  list-style: none;
+  margin: 1em 0;
+  padding: 0;
+}
+
+.md-typeset .bb-lessons ul li {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+  line-height: 1.55;
+  margin: 0 0 0.7em;
+  padding: 0.7em 1em;
+  transition: border-color 0.2s;
+}
+
+.md-typeset .bb-lessons ul li:hover {
+  border-color: var(--md-accent-fg-color);
+}
+
+/* ---------------------------------------------------------------- figures
+   .bb-triptych: images shown side by side at the same scale, each with a label underneath. */
+.md-typeset .bb-triptych {
+  align-items: end;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  margin: 1.6em 0 1.2em;
+  width: 100%;
+}
+
+.md-typeset .bb-triptych--two {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.md-typeset .bb-triptych--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.md-typeset .bb-triptych__item {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  text-align: center;
+}
+
+.md-typeset .bb-triptych__item img {
+  border-radius: 0.2rem;
+  height: auto;
+  width: 100%;
+}
+
+.md-typeset .bb-triptych__item--small img {
+  width: 64px;
+}
+
+.md-typeset .bb-triptych__label {
+  color: var(--md-default-fg-color--light);
+  font-size: var(--bb-text-small);
+  line-height: 1.35;
+}
+
+.md-typeset .bb-triptych figcaption {
+  grid-column: 1 / -1;
+  margin: 0.3em auto 0;
+  text-align: center;
+}
+
+.md-typeset .bb-patches {
+  margin: 1.2em auto;
+  max-width: 30rem;
+  width: 100%;
+}
+
+.md-typeset .bb-patches svg {
+  color: var(--md-default-fg-color--light);
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.bb-patches .bb-cell-text {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.bb-patches .bb-svg-label {
+  fill: currentColor;
+  font-size: 13px;
+}
+
+.bb-patches .bb-svg-strong {
+  fill: var(--md-default-fg-color);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- before/after comparison
+   Without JavaScript: the two images side by side. With JavaScript (extra.js adds .bb-compare--js):
+   one image over the other, a draggable handle, labels, and arrow-key support. */
+.md-typeset .bb-compare {
+  display: block;
+  margin: 1.6em 0 1.2em;
+  width: 100%;
+}
+
+.md-typeset .bb-compare__stage {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.md-typeset .bb-compare img {
+  border-radius: 0.2rem;
+  display: block;
+  height: auto;
+  margin: 0;
+  width: 100%;
+}
+
+.md-typeset .bb-compare figcaption {
+  margin: 0.6em auto 0;
+  text-align: center;
+}
+
+.md-typeset .bb-compare--js .bb-compare__stage {
+  --pos: 50%;
+  border-radius: 0.2rem;
+  cursor: ew-resize;
+  display: block;
+  margin: 0 auto;
+  max-width: 512px;
+  overflow: hidden;
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.md-typeset .bb-compare--js .bb-compare__stage img {
+  border-radius: 0;
+  pointer-events: none;
+}
+
+.md-typeset .bb-compare--js .bb-compare__stage img:nth-of-type(2) {
+  clip-path: inset(0 0 0 var(--pos));
+  height: 100%;
+  inset: 0;
+  position: absolute;
+}
+
+.md-typeset .bb-compare__divider {
+  background-color: #ffffff;
+  bottom: 0;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  left: var(--pos);
+  margin-left: -1px;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 2px;
+}
+
+.md-typeset .bb-compare__handle {
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+  color: #1f2b4d;
+  display: flex;
+  height: 2.2rem;
+  justify-content: center;
+  left: var(--pos);
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.2rem;
+}
+
+.md-typeset .bb-compare__handle svg {
+  height: 1.2rem;
+  width: 1.2rem;
+}
+
+.md-typeset .bb-compare__label {
+  background-color: rgba(0, 0, 0, 0.62);
+  border-radius: 0.2rem;
+  color: #ffffff;
+  font-size: 0.65rem;
+  line-height: 1.4;
+  padding: 0.1rem 0.45rem;
+  pointer-events: none;
+  position: absolute;
+  top: 0.5rem;
+}
+
+.md-typeset .bb-compare__label--left {
+  left: 0.5rem;
+}
+
+.md-typeset .bb-compare__label--right {
+  right: 0.5rem;
+}
+
+.md-typeset .bb-compare__range {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.md-typeset .bb-compare--js .bb-compare__stage:focus-within {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- math
+   Long equations scroll inside their own box instead of widening the page on phones. */
+.md-typeset div.arithmatex {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.md-typeset mjx-container {
+  max-width: 100%;
+}
+
+.md-typeset mjx-assistive-mml {
+  max-width: 100%;
+}
+
+/* ---------------------------------------------------------------- dark-mode buttons
+   Material would draw buttons in the navy header color, which disappears on the dark background. */
 [data-md-color-scheme="slate"] .md-typeset .md-button {
   border-color: var(--md-typeset-a-color);
   color: var(--md-typeset-a-color);
@@ -98,7 +416,8 @@
   color: #111827;
 }
 
-/* ---------------------------------------------------------------- status and progress */
+/* ---------------------------------------------------------------- author view (mkdocs serve only)
+   Status notes, plan boxes, progress bar, and status icons. None of these reach the published site. */
 .md-typeset .status-icon--planned { color: var(--bb-muted); }
 .md-typeset .status-icon--draft { color: var(--bb-warn); }
 .md-typeset .status-icon--done { color: var(--bb-ok); }
@@ -107,7 +426,7 @@
   background-color: var(--md-code-bg-color);
   border-radius: 0.3rem;
   color: var(--md-default-fg-color--light);
-  font-size: 0.72rem;
+  font-size: var(--bb-text-small);
   line-height: 1.5;
   padding: 0.5em 0.85em;
 }
@@ -116,16 +435,22 @@
   background-color: color-mix(in srgb, var(--bb-warn) 12%, transparent);
 }
 
-.md-typeset .bb-status-list ul {
-  list-style: none;
+.md-typeset .admonition.plan,
+.md-typeset details.plan {
+  border: 1px dashed var(--bb-warn);
+  box-shadow: none;
 }
 
-.md-typeset .bb-status-list ul li {
-  margin-left: 0;
+.md-typeset .plan > .admonition-title,
+.md-typeset .plan > summary {
+  background-color: color-mix(in srgb, var(--bb-warn) 10%, transparent);
 }
 
-.md-typeset .bb-status-list li > ul {
-  margin-left: 1.5em;
+.md-typeset .plan > .admonition-title::before,
+.md-typeset .plan > summary::before {
+  background-color: var(--bb-warn);
+  -webkit-mask-image: var(--md-admonition-icon--plan);
+  mask-image: var(--md-admonition-icon--plan);
 }
 
 .md-typeset .bb-progress {
@@ -140,214 +465,6 @@
 .md-typeset .bb-progress__done { background-color: var(--bb-ok); }
 .md-typeset .bb-progress__draft { background-color: var(--bb-warn); }
 
-.md-typeset .bb-progress-strip {
-  border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: 0.6rem;
-  margin: 1.8rem 0 0.5rem;
-  padding: 0.1rem 1rem 0.2rem;
-}
-
-.md-typeset .bb-progress-strip p {
-  font-size: 0.74rem;
-  margin: 0.5em 0;
-}
-
-/* ---------------------------------------------------------------- home page */
-.md-typeset .bb-hero {
-  align-items: center;
-  display: grid;
-  gap: 2rem;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  margin-top: 0.5rem;
-}
-
-@media screen and (max-width: 59.984375em) {
-  .md-typeset .bb-hero {
-    gap: 1rem;
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.md-typeset .bb-hero h1 {
-  font-size: 2.7em;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  margin: 0.15em 0 0.35em;
-}
-
-.md-typeset .bb-hero__kicker {
-  color: var(--md-accent-fg-color);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  margin: 0;
-  text-transform: uppercase;
-}
-
-.md-typeset .bb-hero__lead {
-  color: var(--md-default-fg-color--light);
-  font-size: 1.08em;
-  margin-bottom: 1.4em;
-}
-
-.md-typeset .bb-hero .md-button {
-  margin: 0.25em 0.4em 0.25em 0;
-}
-
-.md-typeset .bb-hero__figure {
-  color: var(--md-default-fg-color--light);
-  display: block;
-  margin: 0;
-}
-
-.md-typeset .bb-hero__figure svg {
-  display: block;
-  height: auto;
-  margin: 0 auto;
-  max-width: 30rem;
-  width: 100%;
-}
-
-.md-typeset .bb-hero__figure figcaption {
-  font-size: 0.68rem;
-  margin: 0.5rem auto 0;
-  max-width: 26rem;
-  text-align: center;
-}
-
-.bb-svg-label {
-  fill: currentColor;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.bb-svg-strong {
-  fill: var(--md-default-fg-color);
-  font-weight: 700;
-}
-
-.md-typeset .bb-cards > ul > li {
-  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
-}
-
-.md-typeset .bb-cards > ul > li:hover {
-  transform: translateY(-2px);
-}
-
-.md-typeset .bb-cards .lg {
-  color: var(--md-accent-fg-color);
-}
-
-.md-typeset .bb-cards small {
-  color: var(--md-default-fg-color--light);
-}
-
-.md-typeset .bb-steps ol {
-  counter-reset: bb-step;
-  display: grid;
-  gap: 0.8rem;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  list-style: none;
-  margin: 1em 0;
-  padding: 0;
-}
-
-@media screen and (min-width: 60em) {
-  .md-typeset .bb-steps ol {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.md-typeset .bb-steps ol li {
-  border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: 0.5rem;
-  counter-increment: bb-step;
-  margin: 0;
-  padding: 0.75rem 0.9rem 0.75rem 2.9rem;
-  position: relative;
-}
-
-.md-typeset .bb-steps ol li::before {
-  background-color: var(--md-accent-fg-color--transparent);
-  border-radius: 50%;
-  color: var(--md-accent-fg-color);
-  content: counter(bb-step);
-  display: grid;
-  font-size: 0.7rem;
-  font-weight: 700;
-  height: 1.5rem;
-  left: 0.8rem;
-  place-items: center;
-  position: absolute;
-  top: 0.8rem;
-  width: 1.5rem;
-}
-
-/* ---------------------------------------------------------------- before/after comparison */
-.md-typeset .bb-compare {
-  --pos: 50%;
-  border-radius: 0.3rem;
-  display: block;
-  line-height: 0;
-  margin: 1em auto 0.3em;
-  overflow: hidden;
-  position: relative;
-  touch-action: pan-y;
-  width: min(100%, 32rem);
-}
-
-.md-typeset .bb-compare:focus-within {
-  outline: 2px solid var(--md-accent-fg-color);
-  outline-offset: 2px;
-}
-
-.md-typeset .bb-compare img {
-  display: block;
-  height: auto;
-  image-rendering: pixelated;
-  width: 100%;
-}
-
-.md-typeset .bb-compare img + img {
-  clip-path: inset(0 0 0 var(--pos));
-  height: 100%;
-  inset: 0;
-  position: absolute;
-}
-
-.md-typeset .bb-compare::after {
-  background: #ffffff;
-  bottom: 0;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
-  content: "";
-  left: var(--pos);
-  margin-left: -1px;
-  pointer-events: none;
-  position: absolute;
-  top: 0;
-  width: 2px;
-}
-
-.md-typeset .bb-compare__range {
-  cursor: ew-resize;
-  height: 100%;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  position: absolute;
-  width: 100%;
-}
-
-.md-typeset .bb-compare__caption {
-  color: var(--md-default-fg-color--light);
-  font-size: 0.7rem;
-  text-align: center;
-}
-
-/* ---------------------------------------------------------------- navigation status icons
-   Material shows `status:` from the front matter next to each page in the sidebar.
-   Planned pages stay unmarked to keep the sidebar calm; drafts and finished pages get an icon. */
 :root {
   --md-status--draft: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m15.84 10.2-1.01 1.01-2.07-2.03 1.01-1.02c.2-.21.54-.22.78 0l1.29 1.25c.21.21.22.55 0 .79M8 13.91l4.17-4.19 2.07 2.08-4.16 4.2H8zM13 2v2c4.39.54 7.5 4.53 6.96 8.92A8.014 8.014 0 0 1 13 19.88v2c5.5-.6 9.45-5.54 8.85-11.03C21.33 6.19 17.66 2.5 13 2m-2 0c-1.96.18-3.81.95-5.33 2.2L7.1 5.74c1.12-.9 2.47-1.48 3.9-1.68v-2M4.26 5.67A9.8 9.8 0 0 0 2.05 11h2c.19-1.42.75-2.77 1.64-3.9zM2.06 13c.2 1.96.97 3.81 2.21 5.33l1.42-1.43A8 8 0 0 1 4.06 13zm5 5.37-1.39 1.37A10 10 0 0 0 11 22v-2a8 8 0 0 1-3.9-1.63z"/></svg>');
   --md-status--done: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"/></svg>');

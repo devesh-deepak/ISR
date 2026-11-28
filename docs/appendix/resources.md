@@ -4,7 +4,8 @@ description: "Surveys, toolboxes, pretrained models, challenges, and courses for
 
 # Resources
 
-Places to go beyond these notes. Every link was checked when this page was written.
+Places to go beyond this course. Every link was checked when this page was written.
+{ .bb-lead }
 
 ## Surveys
 

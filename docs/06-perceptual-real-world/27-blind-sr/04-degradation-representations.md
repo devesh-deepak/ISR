@@ -5,51 +5,43 @@ status: planned
 
 # Implicit degradation representations and spatially varying kernels
 
-**Guiding question.** Do we need the exact kernel, or only a representation that distinguishes degradations?
-{ .guiding-question }
+*Do we need the exact kernel, or only a representation that distinguishes degradations?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [27.3 Kernel estimation](03-kernel-estimation.md)
+{ .bb-prereq }
 
-    - **Builds on:** [27.3 Kernel estimation](03-kernel-estimation.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
 
-- Contrastive degradation representations (DASR).
-- Spatially variant kernel estimation (MANet).
-- Deep constrained least squares (DCLS).
+    **Learning goals**
 
-## Primary reading
+    - Contrastive degradation representations (DASR).
+    - Spatially variant kernel estimation (MANet).
+    - Deep constrained least squares (DCLS).
 
-- **Wang et al.** (CVPR 2021) — [*Unsupervised Degradation Representation Learning for Blind Super-Resolution*](https://arxiv.org/abs/2104.00416)
-- **Liang et al.** (ICCV 2021) — [*Mutual Affine Network for Spatially Variant Kernel Estimation in Blind Image Super-Resolution*](https://arxiv.org/abs/2108.05302)
-- **Luo et al.** (CVPR 2022) — [*Deep Constrained Least Squares for Blind Image Super-Resolution*](https://arxiv.org/abs/2202.07508)
+??? note "Further reading"
+
+    - **Wang et al.** (CVPR 2021) — [*Unsupervised Degradation Representation Learning for Blind Super-Resolution*](https://arxiv.org/abs/2104.00416)
+    - **Liang et al.** (ICCV 2021) — [*Mutual Affine Network for Spatially Variant Kernel Estimation in Blind Image Super-Resolution*](https://arxiv.org/abs/2108.05302)
+    - **Luo et al.** (CVPR 2022) — [*Deep Constrained Least Squares for Blind Image Super-Resolution*](https://arxiv.org/abs/2202.07508)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

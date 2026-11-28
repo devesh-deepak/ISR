@@ -5,50 +5,42 @@ status: planned
 
 # Neighbor embedding
 
-**Guiding question.** Can a new patch be written as a weighted mix of its nearest training patches?
-{ .guiding-question }
+*Can a new patch be written as a weighted mix of its nearest training patches?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [10. Example-based SR](index.md)
+{ .bb-prereq }
 
-    - **Builds on:** [10. Example-based SR](index.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
 
-- Locally linear embedding intuition: LR and HR patch manifolds share local geometry.
-- Compute reconstruction weights from K nearest LR neighbors and apply them to the HR neighbors.
-- Nonnegative neighbor embedding, the paper that introduced the Set5 benchmark.
+    **Learning goals**
 
-## Primary reading
+    - Locally linear embedding intuition: LR and HR patch manifolds share local geometry.
+    - Compute reconstruction weights from K nearest LR neighbors and apply them to the HR neighbors.
+    - Nonnegative neighbor embedding, the paper that introduced the Set5 benchmark.
 
-- **Chang, Yeung & Xiong** (CVPR 2004) — [*Super-resolution through neighbor embedding*](https://doi.org/10.1109/CVPR.2004.1315043)
-- **Bevilacqua et al.** (BMVC 2012) — [*Low-complexity single-image super-resolution based on nonnegative neighbor embedding*](https://doi.org/10.5244/C.26.135)
+??? note "Further reading"
+
+    - **Chang, Yeung & Xiong** (CVPR 2004) — [*Super-resolution through neighbor embedding*](https://doi.org/10.1109/CVPR.2004.1315043)
+    - **Bevilacqua et al.** (BMVC 2012) — [*Low-complexity single-image super-resolution based on nonnegative neighbor embedding*](https://doi.org/10.5244/C.26.135)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

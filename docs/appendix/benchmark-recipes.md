@@ -5,39 +5,31 @@ status: planned
 
 # Benchmark recipes
 
-**Guiding question.** How exactly were the numbers in these notes produced?
-{ .guiding-question }
+*How exactly were the numbers in these notes produced?*
+{ .bb-lead }
 
-## Learning goals
+!!! plan "Plan for this page"
 
-- Publish generation scripts, metrics and rounding conventions, split definitions, qualitative sample lists, and hardware details.
-- MATLAB-compatible bicubic in Python, Y-channel conversion, border shave, and FLOP counting conventions.
+    **Learning goals**
+
+    - Publish generation scripts, metrics and rounding conventions, split definitions, qualitative sample lists, and hardware details.
+    - MATLAB-compatible bicubic in Python, Y-channel conversion, border shave, and FLOP counting conventions.
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

@@ -1,49 +1,38 @@
 ---
-description: "One-sentence guiding question for this page?"
-status: planned    # planned | draft | done
+description: "One sentence: what the reader will learn or do on this page."
+status: draft      # planned | draft | done. Only `done` pages are published.
 ---
 
-# Page title
+# What the reader will learn or do
 
-**Guiding question.** One-sentence guiding question for this page?
-{ .guiding-question }
+The plain-language answer in one or two sentences, before any detail.
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [Previous lesson](../path/to/previous.md)
+{ .bb-prereq }
 
-    - **Builds on:** [Chapter title](../relative/path.md)
-    - **Where the detail comes from:** …
-    - **Era:** YYYY
+## What to look for in the example
+<!-- Name this heading after the example, e.g. "Compare the diagonal edge". Show one figure or worked example
+     whose caption names the feature to inspect. Compared images: same crop, same display size. -->
 
-## Learning goals
+## Try it
+<!-- Name this heading after the action, e.g. "Run bicubic upscaling". Give the inputs (downloadable),
+     one short script (lines under ~60 characters), and the exact expected output right after it. -->
 
-- …
-
-## Why it matters
-
-## The idea in plain language
+??? question "Quick check: …"
+    The question in the title, the answer here.
 
 ## How it works
+<!-- Optional. Minimal math or tensor shapes, in short paragraphs. Explain a failure next to the example
+     that shows it. Introduce where the new detail comes from once, where the reader can see its effect. -->
 
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
+## Common pitfalls
+<!-- Optional. What goes wrong in practice. -->
 
-## Worked example
+**Next →** [Name the next useful task](../path/to/next.md)
+{ .bb-next }
 
-## Minimal code
+??? note "Further reading"
+    - **Author et al.** (Venue Year) — [*Paper title*](https://…): one line on why to read it.
 
-## Lab
-
-- Fixed input, expected observations, successes, and failure cases.
-
-## Strengths and failure modes
-
-## Quick check
-
-1. …
-
-## Where does the detail come from?
-
-## Primary reading
-
-- **Author et al.** (Venue Year) — [*Paper title*](https://…)
-
-<!-- To add this page to the site: save it under docs/, then add one line to the nav in mkdocs.yml. -->
+<!-- To publish: set `status: done`. If the page is new, also add one line for it under `nav:` in mkdocs.yml. -->

@@ -1,18 +1,19 @@
-# Beyond Bicubic: a beginner-to-advanced guide to image super-resolution
-# Local preview:  pip install -r requirements.txt && mkdocs serve
-# Deployment:     push to `main`; .github/workflows/deploy.yml builds and publishes to GitHub Pages.
+# Beyond Bicubic: image super-resolution for beginners, and beyond
+# Author view (every page):  pip install -r requirements.txt && mkdocs serve
+# Published site:            push to `main`; .github/workflows/deploy.yml builds and publishes to GitHub Pages.
+# Only pages with `status: done` (and pages without a status outside docs/author/) are published;
+# see hooks/publishing.py.
 
 site_name: Beyond Bicubic
 site_description: >-
-  A beginner-to-advanced guide to image super-resolution, from sampling theory and
-  interpolation to CNNs, transformers, and diffusion models.
-# These four are filled in automatically by the GitHub Actions workflow. Locally they are unset,
-# which simply hides the repository link and the "edit this page" button.
+  Image super-resolution for beginners: enlarge a small image, compare it with the
+  original, and go from bicubic interpolation to CNNs, transformers, and diffusion models.
+# Filled in automatically by the GitHub Actions workflow; unset locally.
 site_url: !ENV SITE_URL
 repo_url: !ENV REPO_URL
 repo_name: !ENV REPO_NAME
-edit_uri: !ENV [EDIT_URI, ""]
-copyright: Beyond Bicubic · open study notes on image super-resolution
+edit_uri: ""
+copyright: Beyond Bicubic · open course notes on image super-resolution
 
 theme:
   name: material
@@ -24,6 +25,8 @@ theme:
     code: JetBrains Mono
   icon:
     repo: fontawesome/brands/github
+    admonition:
+      plan: material/notebook-edit-outline
   palette:
     - media: "(prefers-color-scheme)"
       primary: custom
@@ -46,25 +49,22 @@ theme:
         icon: material/weather-sunny
         name: Follow the system theme
   features:
-    - navigation.tabs
     - navigation.sections
     - navigation.indexes
-    - navigation.path
     - navigation.prune
     - navigation.footer
     - navigation.top
     - navigation.tracking
     - navigation.instant
     - navigation.instant.progress
+    - toc.integrate
+    - toc.follow
     - search.suggest
     - search.highlight
-    - search.share
-    - toc.follow
     - content.code.copy
     - content.code.annotate
     - content.tabs.link
     - content.tooltips
-    - content.action.edit
 
 plugins:
   - search
@@ -80,17 +80,16 @@ plugins:
         - index.md
 
 hooks:
-  - hooks/progress.py
+  - hooks/publishing.py
 
 watch:
   - hooks
-  - includes
 
 extra:
   status:
-    planned: Planned
-    draft: Draft, notes in progress
-    done: Complete
+    planned: Planned, not published
+    draft: Draft, not published
+    done: Published
 
 extra_css:
   - stylesheets/extra.css
@@ -101,7 +100,6 @@ extra_javascript:
   - javascripts/extra.js
 
 markdown_extensions:
-  - abbr
   - admonition
   - attr_list
   - def_list
@@ -121,15 +119,10 @@ markdown_extensions:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.highlight:
-      anchor_linenums: true
       line_spans: __span
       pygments_lang_class: true
   - pymdownx.inlinehilite
   - pymdownx.keys
-  - pymdownx.snippets:
-      auto_append:
-        - includes/abbreviations.md
-      check_paths: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -146,21 +139,18 @@ validation:
   unrecognized_links: warn
   anchors: warn
 
-# The navigation mirrors the syllabus. To add a page: create the .md file, then add one line here.
+# The navigation lists every page, finished or not. On the published site the hook removes unpublished pages
+# and empty sections, so you never need to edit this list when a page is finished. To add a page: create the
+# .md file, then add one line here.
 nav:
   - Home: index.md
-  - "Start Here":
-      - 00-start-here/index.md
-      - "Chapter 0 · The problem":
-          - "0.1 What is super-resolution?": 00-start-here/01-problem-statement.md
-          - "0.2 A short history": 00-start-here/02-history.md
-          - "0.3 Toolkit & running examples": 00-start-here/03-toolkit.md
-      - "Plan your study":
-          - "Roadmap & reading tracks": 00-start-here/roadmap.md
-          - "Full syllabus": 00-start-here/syllabus.md
-          - "Progress": 00-start-here/progress.md
-          - "Study log": 00-start-here/study-log.md
-  - "Foundations":
+  - "Start here":
+      - "Lesson 1 · What is super-resolution?": 00-start-here/01-problem-statement.md
+      - "Lesson 2 · Your first upscale": 00-start-here/02-first-upscale.md
+      - "Lesson 3 · Measure it with PSNR": 00-start-here/03-measure-psnr.md
+      - "Lesson 4 · Your first learned model": 00-start-here/04-first-learned-model.md
+      - "Course plan": 00-start-here/course-plan.md
+  - "Core course":
       - "Part I · Image formation":
           - 01-image-formation/index.md
           - "1. Images as sampled signals": 01-image-formation/01-images-as-signals.md
@@ -196,16 +186,15 @@ nav:
               - "11.2 ANR & A+": 02-classical/11-sparse-coding-regression/02-anr-aplus.md
               - "11.3 Super-resolution forests": 02-classical/11-sparse-coding-regression/03-sr-forests.md
               - "11.4 RAISR": 02-classical/11-sparse-coding-regression/04-raisr.md
-  - "Deep Learning":
       - "Part III · Deep learning foundations":
           - 03-dl-foundations/index.md
           - "12. Neural networks in one chapter": 03-dl-foundations/12-neural-networks.md
           - "13. CNN concepts SR uses": 03-dl-foundations/13-cnn-concepts.md
           - "14. Training an SR model": 03-dl-foundations/14-training.md
-          - "15. Where & how to upsample": 03-dl-foundations/15-upsampling-layers.md
       - "Part IV · CNN architectures":
           - 04-cnn-architectures/index.md
-          - "16. SRCNN": 04-cnn-architectures/16-srcnn.md
+          - "15. SRCNN": 04-cnn-architectures/15-srcnn.md
+          - "16. Where & how to upsample": 04-cnn-architectures/16-upsampling-layers.md
           - "17. Deeper & faster CNNs":
               - 04-cnn-architectures/17-deeper-faster/index.md
               - "17.1 VDSR": 04-cnn-architectures/17-deeper-faster/01-vdsr.md
@@ -238,7 +227,7 @@ nav:
           - "22. Datasets & benchmarks": 05-evaluation/22-datasets.md
           - "23. Quality metrics in depth": 05-evaluation/23-metrics.md
           - "24. A reproducible protocol": 05-evaluation/24-protocol.md
-  - "Modern SR":
+  - "Advanced topics":
       - "Part VI · Perceptual & real-world SR":
           - 06-perceptual-real-world/index.md
           - "25. Why PSNR-optimal looks blurry": 06-perceptual-real-world/25-perception-distortion.md
@@ -316,7 +305,6 @@ nav:
               - "42.1 DiT4SR": 08-generative/42-dit-controllable/01-dit4sr.md
               - "42.2 ODTSR": 08-generative/42-dit-controllable/02-odtsr.md
           - "43. Hallucination & uncertainty": 08-generative/43-hallucination-uncertainty.md
-  - "Beyond":
       - "Part IX · Arbitrary scale & domains":
           - 09-specialized/index.md
           - "44. Arbitrary-scale SR":
@@ -354,13 +342,20 @@ nav:
           - "59. How to read SR papers": 11-synthesis/59-reading-papers.md
   - "Reference":
       - appendix/index.md
+      - "A short history": appendix/history.md
       - "Math refresher": appendix/math-refresher.md
       - "Notation": appendix/notation.md
       - "Glossary": appendix/glossary.md
+      - "Toolkit & reproducibility": appendix/toolkit.md
       - "Architecture atlas": appendix/architecture-atlas.md
       - "Benchmark recipes": appendix/benchmark-recipes.md
       - "Troubleshooting": appendix/troubleshooting.md
       - "Exercise solutions": appendix/exercise-solutions.md
       - "Reading list": appendix/reading-list.md
       - "Resources": appendix/resources.md
-      - "Style guide": appendix/style-guide.md
+  - "Author tools":
+      - "Progress": author/progress.md
+      - "Study log": author/study-log.md
+      - "Full syllabus": author/syllabus.md
+      - "Roadmap": author/roadmap.md
+      - "Style guide": author/style-guide.md

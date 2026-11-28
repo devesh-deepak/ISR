@@ -5,41 +5,46 @@ status: planned
 
 # Lightweight and mobile SR
 
-**Guiding question.** How small and fast can an SR network be before quality collapses?
-{ .guiding-question }
+*How small and fast can an SR network be before quality collapses?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
-
-    - **Builds on:** [18. Residual & dense backbones](../18-residual-dense/index.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
-    - **Era:** 2018–2024
+**Before this:** [18. Residual & dense backbones](../18-residual-dense/index.md)
+{ .bb-prereq }
 
 ## Pages in this chapter
 
 <!-- progress:here -->
 
-## Learning goals
+!!! plan "Plan for this page"
 
-- Speed versus fidelity: parameters, FLOPs, activations, and measured latency are different budgets.
-- Recursive or shared blocks, feature distillation, multi-scale heads, re-parameterization, and attention-free designs.
-- Match a failure or resource limitation with the architectural choice designed to address it.
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+    **Era:** 2018–2024
 
-## Primary reading
+    **Learning goals**
 
-- **Ren et al.** (CVPRW 2024) — [*The Ninth NTIRE 2024 Efficient Super-Resolution Challenge Report*](https://arxiv.org/abs/2404.10343)
+    - Speed versus fidelity: parameters, FLOPs, activations, and measured latency are different budgets.
+    - Recursive or shared blocks, feature distillation, multi-scale heads, re-parameterization, and attention-free designs.
+    - Match a failure or resource limitation with the architectural choice designed to address it.
+
+??? note "Further reading"
+
+    - **Ren et al.** (CVPRW 2024) — [*The Ninth NTIRE 2024 Efficient Super-Resolution Challenge Report*](https://arxiv.org/abs/2404.10343)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-Chapter overview pages tell the story that connects the pages listed above.
-Change `status: planned` to `status: draft` when you start, and to `status: done` when finished.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## The story of this chapter
+## <What to look for: name the example>
 
-## How the methods compare
-| Method | Year | Key idea | Cost | Main weakness |
-|---|---|---|---|---|
+## <Try it: name the action>
 
-## Quick check
-1.
-2.
+??? question "Quick check"
+
+## How it works
+
+## Common pitfalls
+
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

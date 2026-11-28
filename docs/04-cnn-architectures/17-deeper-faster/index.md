@@ -5,36 +5,41 @@ status: planned
 
 # Deeper and faster CNNs
 
-**Guiding question.** Once SRCNN worked, how did researchers make networks both deeper and cheaper?
-{ .guiding-question }
+*Once SRCNN worked, how did researchers make networks both deeper and cheaper?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
-
-    - **Builds on:** [16. SRCNN](../16-srcnn.md) · [15. Where & how to upsample](../../03-dl-foundations/15-upsampling-layers.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
-    - **Era:** 2015–2017
+**Before this:** [15. SRCNN](../15-srcnn.md) · [16. Where & how to upsample](../16-upsampling-layers.md)
+{ .bb-prereq }
 
 ## Pages in this chapter
 
 <!-- progress:here -->
 
-## Learning goals
+!!! plan "Plan for this page"
 
-- Two directions that met in later designs: depth (more capacity) and LR-space computation (less cost).
-- Compare depth, parameter counts, computation on LR versus HR grids, and output artifacts.
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+    **Era:** 2015–2017
+
+    **Learning goals**
+
+    - Two directions that met in later designs: depth (more capacity) and LR-space computation (less cost).
+    - Compare depth, parameter counts, computation on LR versus HR grids, and output artifacts.
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-Chapter overview pages tell the story that connects the pages listed above.
-Change `status: planned` to `status: draft` when you start, and to `status: done` when finished.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## The story of this chapter
+## <What to look for: name the example>
 
-## How the methods compare
-| Method | Year | Key idea | Cost | Main weakness |
-|---|---|---|---|---|
+## <Try it: name the action>
 
-## Quick check
-1.
-2.
+??? question "Quick check"
+
+## How it works
+
+## Common pitfalls
+
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

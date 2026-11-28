@@ -5,37 +5,42 @@ status: planned
 
 # Sparse coding and fast regression
 
-**Guiding question.** How can we learn a compact mapping from LR patches to HR patches, and make it fast?
-{ .guiding-question }
+*How can we learn a compact mapping from LR patches to HR patches, and make it fast?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
-
-    - **Builds on:** [10. Example-based SR](../10-example-based/index.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
-    - **Era:** 2008–2016
+**Before this:** [10. Example-based SR](../10-example-based/index.md)
+{ .bb-prereq }
 
 ## Pages in this chapter
 
 <!-- progress:here -->
 
-## Learning goals
+!!! plan "Plan for this page"
 
-- The progression from coupled dictionaries to precomputed regressors to learned filters. Each step trades flexibility for speed.
-- Compare four possible sources of information or assumptions before introducing deep learning: extra observations, handcrafted priors, external examples, and internal recurrence.
-- Why SRCNN later described itself as a sparse-coding pipeline turned into a CNN.
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+    **Era:** 2008–2016
+
+    **Learning goals**
+
+    - The progression from coupled dictionaries to precomputed regressors to learned filters. Each step trades flexibility for speed.
+    - Compare four possible sources of information or assumptions before introducing deep learning: extra observations, handcrafted priors, external examples, and internal recurrence.
+    - Why SRCNN later described itself as a sparse-coding pipeline turned into a CNN.
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-Chapter overview pages tell the story that connects the pages listed above.
-Change `status: planned` to `status: draft` when you start, and to `status: done` when finished.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## The story of this chapter
+## <What to look for: name the example>
 
-## How the methods compare
-| Method | Year | Key idea | Cost | Main weakness |
-|---|---|---|---|---|
+## <Try it: name the action>
 
-## Quick check
-1.
-2.
+??? question "Quick check"
+
+## How it works
+
+## Common pitfalls
+
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

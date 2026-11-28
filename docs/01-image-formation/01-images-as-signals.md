@@ -5,56 +5,47 @@ status: planned
 
 # Images as sampled signals
 
-**Guiding question.** What exactly is a digital image, and what does 'resolution' really mean?
-{ .guiding-question }
+*What exactly is a digital image, and what does 'resolution' really mean?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md)
+{ .bb-prereq }
 
-    - **Builds on:** [0.3 Toolkit & running examples](../00-start-here/03-toolkit.md)
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Learning goals**
 
-- Pixels, channels, tensors, and image dimensions. Resolution versus sharpness, and spatial versus intensity resolution.
-- Grayscale, RGB, luminance and chroma (YCbCr, the color space behind the 'Y-channel PSNR' that SR papers report), pixel ranges, and bit depth.
-- Gamma-encoded (sRGB) values versus linear light, and why resizing in linear light can differ from resizing gamma-encoded values.
-- Pixel coordinate conventions: pixel centers versus corners, the half-pixel offset, and PyTorch's `align_corners`. Why a ×2 upsample can silently shift an image by half a pixel.
-- Read a pixel grid and trace the dimensions of an image from input through output.
+    - Pixels, channels, tensors, and image dimensions. Resolution versus sharpness, and spatial versus intensity resolution.
+    - Grayscale, RGB, luminance and chroma (YCbCr, the color space behind the 'Y-channel PSNR' that SR papers report), pixel ranges, and bit depth.
+    - Gamma-encoded (sRGB) values versus linear light, and why resizing in linear light can differ from resizing gamma-encoded values.
+    - Pixel coordinate conventions: pixel centers versus corners, the half-pixel offset, and PyTorch's `align_corners`. Why a ×2 upsample can silently shift an image by half a pixel.
+    - Read a pixel grid and trace the dimensions of an image from input through output.
 
-## Lab
+    **Lab**
 
-- Load an image and print its shape, dtype, and range. Convert RGB → YCbCr (BT.601) and back, and measure the round-trip error.
-- Downscale a fine test pattern in sRGB and in linear light, and compare the results.
+    - Load an image and print its shape, dtype, and range. Convert RGB → YCbCr (BT.601) and back, and measure the round-trip error.
+    - Downscale a fine test pattern in sRGB and in linear light, and compare the results.
 
-## Primary reading
+??? note "Further reading"
 
-- **Gonzalez & Woods** (4th ed., 2018) — *Digital Image Processing, chapters 2–3*
-- **Poynton** (2nd ed., 2012) — *Digital Video and HD: Algorithms and Interfaces (chapters on gamma and luma)*
+    - **Gonzalez & Woods** (4th ed., 2018) — *Digital Image Processing, chapters 2–3*
+    - **Poynton** (2nd ed., 2012) — *Digital Video and HD: Algorithms and Interfaces (chapters on gamma and luma)*
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

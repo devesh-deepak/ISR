@@ -5,45 +5,33 @@ status: planned
 
 # Architecture atlas
 
-**Guiding question.** How do the methods compare at a glance?
-{ .guiding-question }
-
 Add a row each time you finish a method page. Keep entries short and link to the notes for detail.
-The first row shows the format.
 
-| Method | Year | Family | Key idea | Training data and loss | Scales | Params | Paper | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SRCNN | 2014 | CNN | Three convolutions learn the patch pipeline end to end | T91 · MSE | ×2, ×3, ×4 (one model each) | ≈ 8 K | [ECCV 2014](https://mlanthology.org/eccv/2014/dong2014eccv-learning/) | [16](../04-cnn-architectures/16-srcnn.md) |
+| Method | Year | Key idea | Notes |
+| --- | --- | --- | --- |
+| [SRCNN](https://mlanthology.org/eccv/2014/dong2014eccv-learning/) | 2014 | Three convolutions learn the patch pipeline end to end (≈ 8 K parameters) | [15](../04-cnn-architectures/15-srcnn.md) |
 
-## Still to write
+!!! plan "Plan for this page"
 
-- For each method, record its key idea, task, training regime, scale support, main cost, and paper link.
+    **Learning goals**
+
+    - For each method, record its key idea, task, training regime, scale support, main cost, and paper link.
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

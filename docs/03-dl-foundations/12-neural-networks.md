@@ -5,55 +5,46 @@ status: planned
 
 # Neural networks in one chapter
 
-**Guiding question.** What is a neural network, and how does it learn from examples?
-{ .guiding-question }
+*What is a neural network, and how does it learn from examples?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [6. Measuring quality: PSNR & SSIM](../02-classical/06-first-metrics.md)
+{ .bb-prereq }
 
-    - **Builds on:** [6. Measuring quality: PSNR & SSIM](../02-classical/06-first-metrics.md)
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Learning goals**
 
-- Neurons, linear layers, nonlinearities, and multilayer perceptrons.
-- Loss functions, gradient descent, and stochastic gradient descent.
-- Backpropagation as the chain rule, and autograd in PyTorch.
-- Overfitting and generalization; training, validation, and test sets.
-- PyTorch tensors: shapes (B × C × H × W), dtypes, and devices.
+    - Neurons, linear layers, nonlinearities, and multilayer perceptrons.
+    - Loss functions, gradient descent, and stochastic gradient descent.
+    - Backpropagation as the chain rule, and autograd in PyTorch.
+    - Overfitting and generalization; training, validation, and test sets.
+    - PyTorch tensors: shapes (B × C × H × W), dtypes, and devices.
 
-## Lab
+    **Lab**
 
-- Train a tiny MLP that maps a 3 × 3 LR patch to the HR pixels at its center, a learned interpolator, and compare it with bicubic.
+    - Train a tiny MLP that maps a 3 × 3 LR patch to the HR pixels at its center, a learned interpolator, and compare it with bicubic.
 
-## Primary reading
+??? note "Further reading"
 
-- **Goodfellow, Bengio & Courville** (MIT Press 2016) — [*Deep Learning, chapters 6–8*](https://www.deeplearningbook.org/)
-- **Zhang, Lipton, Li & Smola** (online book) — [*Dive into Deep Learning*](https://d2l.ai/)
+    - **Goodfellow, Bengio & Courville** (MIT Press 2016) — [*Deep Learning, chapters 6–8*](https://www.deeplearningbook.org/)
+    - **Zhang, Lipton, Li & Smola** (online book) — [*Dive into Deep Learning*](https://d2l.ai/)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

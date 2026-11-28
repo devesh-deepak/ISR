@@ -5,40 +5,45 @@ status: planned
 
 # The SR transformer family tree
 
-**Guiding question.** After SwinIR, what did transformer designs change, and what did each change buy?
-{ .guiding-question }
+*After SwinIR, what did transformer designs change, and what did each change buy?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
-
-    - **Builds on:** [33. HAT & interpretability](../33-hat-lam/index.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
-    - **Era:** 2022–2024
+**Before this:** [33. HAT & interpretability](../33-hat-lam/index.md)
+{ .bb-prereq }
 
 ## Pages in this chapter
 
 <!-- progress:here -->
 
-## Learning goals
+!!! plan "Plan for this page"
 
-- Design axes: window shape and size, mixing across windows, channel versus spatial attention, token dictionaries, and pretraining.
-- Compare efficient variants through window size, token count, attention placement, tiling, memory, and runtime.
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+    **Era:** 2022–2024
 
-## Lab
+    **Learning goals**
 
-- Compare EDSR, SwinIR, and HAT where pretrained models match the same degradation and scale. Inspect repeated structure, boundary artifacts, and end-to-end latency.
+    - Design axes: window shape and size, mixing across windows, channel versus spatial attention, token dictionaries, and pretraining.
+    - Compare efficient variants through window size, token count, attention placement, tiling, memory, and runtime.
+
+    **Lab**
+
+    - Compare EDSR, SwinIR, and HAT where pretrained models match the same degradation and scale. Inspect repeated structure, boundary artifacts, and end-to-end latency.
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-Chapter overview pages tell the story that connects the pages listed above.
-Change `status: planned` to `status: draft` when you start, and to `status: done` when finished.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## The story of this chapter
+## <What to look for: name the example>
 
-## How the methods compare
-| Method | Year | Key idea | Cost | Main weakness |
-|---|---|---|---|---|
+## <Try it: name the action>
 
-## Quick check
-1.
-2.
+??? question "Quick check"
+
+## How it works
+
+## Common pitfalls
+
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

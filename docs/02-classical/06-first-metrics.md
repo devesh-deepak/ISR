@@ -1,58 +1,49 @@
 ---
-description: "How do we tell, with a number, whether one upscaled image is better than another?"
+description: "Beyond PSNR: what does SSIM add, and which conventions make benchmark scores comparable?"
 status: planned
 ---
 
 # Measuring quality, part 1: MSE, PSNR, and SSIM
 
-**Guiding question.** How do we tell, with a number, whether one upscaled image is better than another?
-{ .guiding-question }
+*Beyond PSNR: what does SSIM add, and which conventions make benchmark scores comparable?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md) · [5. Interpolation](05-interpolation/index.md)
+{ .bb-prereq }
 
-    - **Builds on:** [5. Interpolation](05-interpolation/index.md)
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Learning goals**
 
-- MAE, MSE, and PSNR. Work through PSNR for one tiny example and show how the pixel range changes the formula.
-- SSIM: luminance, contrast, and structure terms, window size, and why SSIM and PSNR can disagree.
-- A preview of benchmark conventions (Y channel, border shave, rounding to 8 bits), just enough to compare interpolation methods fairly. The full protocol comes in Part V.
-- Limits: very different distortions can have identical MSE.
+    - Recap MAE, MSE, and PSNR from Lesson 3, and show how the pixel range changes the formula.
+    - SSIM: luminance, contrast, and structure terms, window size, and why SSIM and PSNR can disagree.
+    - A preview of benchmark conventions (Y channel, border shave, rounding to 8 bits), just enough to compare interpolation methods fairly. The full protocol comes in Part V.
+    - Limits: very different distortions can have identical MSE.
 
-## Lab
+    **Lab**
 
-- Implement PSNR and SSIM yourself, compare against scikit-image, and score nearest, bilinear, bicubic, and Lanczos on the clean ×4 pair.
+    - Implement PSNR and SSIM yourself, compare against scikit-image, and score nearest, bilinear, bicubic, and Lanczos on the clean ×4 pair.
 
-## Primary reading
+??? note "Further reading"
 
-- **Wang, Bovik, Sheikh & Simoncelli** (IEEE TIP 2004) — [*Image quality assessment: from error visibility to structural similarity*](https://doi.org/10.1109/TIP.2003.819861)
-- **Wang & Bovik** (IEEE Signal Processing Magazine 2009) — [*Mean squared error: Love it or leave it?*](https://doi.org/10.1109/MSP.2008.930649)
+    - **Wang, Bovik, Sheikh & Simoncelli** (IEEE TIP 2004) — [*Image quality assessment: from error visibility to structural similarity*](https://doi.org/10.1109/TIP.2003.819861)
+    - **Wang & Bovik** (IEEE Signal Processing Magazine 2009) — [*Mean squared error: Love it or leave it?*](https://doi.org/10.1109/MSP.2008.930649)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

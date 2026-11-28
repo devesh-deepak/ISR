@@ -5,53 +5,45 @@ status: planned
 
 # Robust multi-frame super-resolution
 
-**Guiding question.** What happens when some frames are misaligned or contain outliers?
-{ .guiding-question }
+*What happens when some frames are misaligned or contain outliers?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [8.3 MAP estimation & regularization](03-map-regularization.md)
+{ .bb-prereq }
 
-    - **Builds on:** [8.3 MAP estimation & regularization](03-map-regularization.md)
-    - **Where the detail comes from:** Extra measurements: several subpixel-shifted observations of the same scene.
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Where the detail comes from:** Extra measurements: several subpixel-shifted observations of the same scene.
 
-- L1 data terms and the median: robustness to registration errors and moving objects.
-- Shift-and-add as a fast fusion step, followed by deblurring.
-- Bilateral total variation as an edge-preserving prior.
+    **Learning goals**
 
-## Lab
+    - L1 data terms and the median: robustness to registration errors and moving objects.
+    - Shift-and-add as a fast fusion step, followed by deblurring.
+    - Bilateral total variation as an edge-preserving prior.
 
-- Corrupt one of the shifted frames with a wrong shift; compare L2 and L1 reconstructions.
+    **Lab**
 
-## Primary reading
+    - Corrupt one of the shifted frames with a wrong shift; compare L2 and L1 reconstructions.
 
-- **Farsiu, Robinson, Elad & Milanfar** (IEEE TIP 2004) — [*Fast and robust multiframe super resolution*](https://pubmed.ncbi.nlm.nih.gov/15462143/)
+??? note "Further reading"
+
+    - **Farsiu, Robinson, Elad & Milanfar** (IEEE TIP 2004) — [*Fast and robust multiframe super resolution*](https://pubmed.ncbi.nlm.nih.gov/15462143/)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

@@ -4,7 +4,7 @@ description: "A dated record of what was read and written, newest first."
 
 # Study log
 
-A dated record of what was read and written, newest entry first. One entry per study day keeps the habit visible.
+A dated record of what was read and written, newest entry first.
 
 ??? example "Template for a new entry"
 
@@ -20,5 +20,5 @@ A dated record of what was read and written, newest entry first. One entry per s
 
 ## 2026-11-28 · Day 0: Outline and site
 
-**Did:** Reviewed and expanded the outline into 12 parts, 60 chapters, and 151 pages; set up this site; checked every reference link.
-**Next:** [0.1 What is super-resolution?](01-problem-statement.md)
+**Did:** Reviewed and expanded the outline into 12 parts and 60 chapters; set up the site; checked every reference link.
+**Next:** [Lesson 1 · What is super-resolution?](../00-start-here/01-problem-statement.md)

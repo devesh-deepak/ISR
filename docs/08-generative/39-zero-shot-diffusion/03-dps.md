@@ -5,50 +5,42 @@ status: planned
 
 # Diffusion posterior sampling (DPS)
 
-**Guiding question.** How do we handle noisy or nonlinear observations?
-{ .guiding-question }
+*How do we handle noisy or nonlinear observations?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [39.2 DDRM & DDNM](02-ddrm-ddnm.md)
+{ .bb-prereq }
 
-    - **Builds on:** [39.2 DDRM & DDNM](02-ddrm-ddnm.md)
-    - **Where the detail comes from:** A learned generative prior that samples plausible detail, which may not match the true scene.
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Where the detail comes from:** A learned generative prior that samples plausible detail, which may not match the true scene.
 
-- Approximate the likelihood gradient through the denoised estimate.
-- Robustness to measurement noise, and the cost of extra gradient computations.
-- Generative diffusion priors for unknown degradations (GDP).
+    **Learning goals**
 
-## Primary reading
+    - Approximate the likelihood gradient through the denoised estimate.
+    - Robustness to measurement noise, and the cost of extra gradient computations.
+    - Generative diffusion priors for unknown degradations (GDP).
 
-- **Chung et al.** (ICLR 2023) — [*Diffusion Posterior Sampling for General Noisy Inverse Problems*](https://arxiv.org/abs/2209.14687)
-- **Fei et al.** (CVPR 2023) — [*Generative Diffusion Prior for Unified Image Restoration and Enhancement*](https://arxiv.org/abs/2304.01247)
+??? note "Further reading"
+
+    - **Chung et al.** (ICLR 2023) — [*Diffusion Posterior Sampling for General Noisy Inverse Problems*](https://arxiv.org/abs/2209.14687)
+    - **Fei et al.** (CVPR 2023) — [*Generative Diffusion Prior for Unified Image Restoration and Enhancement*](https://arxiv.org/abs/2304.01247)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

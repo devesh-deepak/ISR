@@ -5,50 +5,42 @@ status: planned
 
 # Modern efficient SR: SAFMN, SPAN, and challenge winners
 
-**Guiding question.** What do the newest efficient models do differently?
-{ .guiding-question }
+*What do the newest efficient models do differently?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [21.2 Feature distillation family](02-distillation.md)
+{ .bb-prereq }
 
-    - **Builds on:** [21.2 Feature distillation family](02-distillation.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
 
-- Spatially adaptive feature modulation as a lightweight alternative to attention.
-- Parameter-free attention (SPAN) and its NTIRE 2024 win.
-- How to read challenge leaderboards: runtime, FLOPs, parameters, and PSNR thresholds.
+    **Learning goals**
 
-## Primary reading
+    - Spatially adaptive feature modulation as a lightweight alternative to attention.
+    - Parameter-free attention (SPAN) and its NTIRE 2024 win.
+    - How to read challenge leaderboards: runtime, FLOPs, parameters, and PSNR thresholds.
 
-- **Sun et al.** (ICCV 2023) — [*Spatially-Adaptive Feature Modulation for Efficient Image Super-Resolution*](https://arxiv.org/abs/2302.13800)
-- **Wan et al.** (CVPRW 2024) — [*Swift Parameter-free Attention Network for Efficient Super-Resolution*](https://arxiv.org/abs/2311.12770)
+??? note "Further reading"
+
+    - **Sun et al.** (ICCV 2023) — [*Spatially-Adaptive Feature Modulation for Efficient Image Super-Resolution*](https://arxiv.org/abs/2302.13800)
+    - **Wan et al.** (CVPRW 2024) — [*Swift Parameter-free Attention Network for Efficient Super-Resolution*](https://arxiv.org/abs/2311.12770)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

@@ -5,50 +5,42 @@ status: planned
 
 # ZSSR: zero-shot super-resolution
 
-**Guiding question.** Can a network be trained on the test image alone?
-{ .guiding-question }
+*Can a network be trained on the test image alone?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [27. Blind SR](index.md) · [10.3 Internal self-similarity](../../02-classical/10-example-based/03-self-similarity.md)
+{ .bb-prereq }
 
-    - **Builds on:** [27. Blind SR](index.md) · [10.3 Internal self-similarity](../../02-classical/10-example-based/03-self-similarity.md)
-    - **Where the detail comes from:** Internal recurrence: similar patches inside the input image itself.
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Where the detail comes from:** Internal recurrence: similar patches inside the input image itself.
 
-- Use ZSSR to revisit internal patch recurrence: train an image-specific CNN on downscaled copies of the input.
-- Handling a known or estimated kernel at test time.
-- The cost of training at inference time, and meta-learning (MZSR) to make it fast.
+    **Learning goals**
 
-## Primary reading
+    - Use ZSSR to revisit internal patch recurrence: train an image-specific CNN on downscaled copies of the input.
+    - Handling a known or estimated kernel at test time.
+    - The cost of training at inference time, and meta-learning (MZSR) to make it fast.
 
-- **Shocher, Cohen & Irani** (CVPR 2018) — [*"Zero-shot" super-resolution using deep internal learning*](https://openaccess.thecvf.com/content_cvpr_2018/html/Shocher_Zero-Shot_Super-Resolution_Using_CVPR_2018_paper.html)
-- **Soh et al.** (CVPR 2020) — [*Meta-Transfer Learning for Zero-Shot Super-Resolution*](https://arxiv.org/abs/2002.12213)
+??? note "Further reading"
+
+    - **Shocher, Cohen & Irani** (CVPR 2018) — [*"Zero-shot" super-resolution using deep internal learning*](https://openaccess.thecvf.com/content_cvpr_2018/html/Shocher_Zero-Shot_Super-Resolution_Using_CVPR_2018_paper.html)
+    - **Soh et al.** (CVPR 2020) — [*Meta-Transfer Learning for Zero-Shot Super-Resolution*](https://arxiv.org/abs/2002.12213)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

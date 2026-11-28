@@ -5,37 +5,42 @@ status: planned
 
 # Spatial-domain reconstruction
 
-**Guiding question.** How do we turn 'the estimate must explain every observation' into an algorithm?
-{ .guiding-question }
+*How do we turn 'the estimate must explain every observation' into an algorithm?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
-
-    - **Builds on:** [4. The inverse problem & taxonomy](../../01-image-formation/04-inverse-problem.md) · [7. Multi-frame reconstruction](../07-multiframe-reconstruction.md)
-    - **Where the detail comes from:** Extra measurements: several subpixel-shifted observations of the same scene.
-    - **Era:** 1989–2009
+**Before this:** [4. The inverse problem & taxonomy](../../01-image-formation/04-inverse-problem.md) · [7. Multi-frame reconstruction](../07-multiframe-reconstruction.md)
+{ .bb-prereq }
 
 ## Pages in this chapter
 
 <!-- progress:here -->
 
-## Learning goals
+!!! plan "Plan for this page"
 
-- Derive the shared optimization view $\hat{x}=\arg\min_x \left[\lVert Ax-y\rVert^2+\lambda R(x)\right]$ and place every method in this chapter on it.
-- Why spatial-domain methods replaced frequency-domain ones: general motion, spatially varying blur, and easy inclusion of priors.
-- Compare the methods by data term, prior, and optimizer.
+    **Where the detail comes from:** Extra measurements: several subpixel-shifted observations of the same scene.
+    **Era:** 1989–2009
+
+    **Learning goals**
+
+    - Derive the shared optimization view $\hat{x}=\arg\min_x \left[\lVert Ax-y\rVert^2+\lambda R(x)\right]$ and place every method in this chapter on it.
+    - Why spatial-domain methods replaced frequency-domain ones: general motion, spatially varying blur, and easy inclusion of priors.
+    - Compare the methods by data term, prior, and optimizer.
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-Chapter overview pages tell the story that connects the pages listed above.
-Change `status: planned` to `status: draft` when you start, and to `status: done` when finished.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## The story of this chapter
+## <What to look for: name the example>
 
-## How the methods compare
-| Method | Year | Key idea | Cost | Main weakness |
-|---|---|---|---|---|
+## <Try it: name the action>
 
-## Quick check
-1.
-2.
+??? question "Quick check"
+
+## How it works
+
+## Common pitfalls
+
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

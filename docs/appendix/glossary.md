@@ -1,120 +1,104 @@
 ---
 description: "What does this term mean?"
-status: draft
+status: done
 ---
 
 # Glossary
 
-**Guiding question.** What does this term mean?
-{ .guiding-question }
-
-Short definitions to keep you moving. Each term is developed properly in the chapter named in brackets.
-Dotted abbreviations anywhere on the site show a definition when you hover over them.
+Short definitions to keep you moving. The lesson or chapter in brackets explains each term properly.
 
 Aliasing
-:   High frequencies that masquerade as low ones after sampling below the Nyquist rate, seen as moiré and jagged edges. (Ch. 2)
+:   High frequencies that masquerade as low ones after sampling too coarsely, seen as moiré and jagged edges. (Ch. 2)
 
 Antialiasing filter
-:   A low-pass filter applied before downsampling to remove frequencies the new grid cannot represent. (Ch. 2)
+:   A low-pass filter applied before shrinking an image, removing detail the smaller grid cannot represent. (Lesson 2, Ch. 2)
 
 Arbitrary-scale SR
-:   Super-resolution to any, possibly non-integer, scale factor with a single model. (Ch. 44)
+:   Super-resolution to any scale factor, including non-integer ones, with a single model. (Ch. 44)
 
 Back-projection
-:   Correcting an estimate by degrading it, comparing with the observation, and pushing the residual back. (Ch. 8)
+:   Correcting an estimate by shrinking it, comparing it with the observation, and pushing the difference back. (Ch. 8)
 
 Bicubic interpolation
-:   Interpolation with a piecewise-cubic kernel over a 4 × 4 neighborhood; the standard SR baseline. (Ch. 5)
+:   Enlarging an image by blending the 4 × 4 nearest pixels with a smooth curve; the standard baseline. (Lesson 2, Ch. 5)
 
 Blind SR
-:   SR when the blur kernel, noise, or other degradation parameters are unknown. (Ch. 27)
+:   Super-resolution when the blur, noise, or other degradation is unknown. (Ch. 27)
 
 Burst SR
-:   SR from several rapidly captured frames of the same scene, usually handheld. (Ch. 52)
-
-Charbonnier loss
-:   A smooth approximation of the L1 loss, $\sqrt{e^2 + \varepsilon^2}$, robust to outliers. (Ch. 14)
+:   Super-resolution from several rapidly captured frames of the same scene. (Ch. 52)
 
 Data consistency
-:   The requirement that an HR estimate, when degraded by the forward model, reproduces the observed LR image. (Ch. 4)
+:   The requirement that an enlarged estimate, shrunk again, reproduces the observed small image. (Lesson 1, Ch. 4)
 
 Degradation model
-:   The forward process that turns an HR image into the observed LR image: blur, downsampling, noise, compression. (Ch. 3)
+:   The process that turns a high-resolution image into the observed one: blur, downsampling, noise, compression. (Ch. 3)
 
 Diffusion model
-:   A generative model that learns to reverse a gradual noising process, generating images by iterative denoising. (Ch. 37)
-
-Effective receptive field
-:   The region of input pixels that actually influences an output pixel, usually much smaller than the theoretical receptive field. (Ch. 13)
-
-Feature (perceptual) loss
-:   A loss computed between deep-network features of two images rather than between their pixels. (Ch. 26)
+:   A generative model that creates images by removing noise step by step. (Ch. 37)
 
 Generative adversarial network (GAN)
-:   A generator trained against a discriminator that tries to tell generated images from real ones. (Ch. 26)
+:   A generator trained against a discriminator that tries to tell its outputs from real images. (Ch. 26)
 
 Hallucination
-:   Plausible detail produced by a prior that is not supported by the observed input. (Ch. 9, 43)
+:   Plausible detail produced by a model that is not supported by the input. (Lesson 1, Ch. 43)
 
 HR / LR
-:   High resolution (the target or estimate) and low resolution (the observation). (Ch. 0)
+:   High resolution (the original or the estimate) and low resolution (the small observed image). (Lesson 1)
 
 Ill-posed problem
-:   A problem whose solution does not exist, is not unique, or does not depend stably on the data. SR is ill-posed. (Ch. 4)
+:   A problem without a unique, stable answer. Super-resolution is ill-posed because many originals shrink to the same image. (Lesson 1, Ch. 4)
 
-Implicit neural representation
-:   A network that maps continuous coordinates to pixel values, so an image can be queried at any resolution. (Ch. 44)
-
-Internal learning
-:   Learning from the test image itself, for example from its downscaled copies. (Ch. 27)
+Interpolation
+:   Estimating new pixel values from nearby known ones, for example with nearest-neighbor, bilinear, or bicubic weights. (Lesson 2, Ch. 5)
 
 MAP estimate
-:   The most probable HR image under the posterior; equivalent to regularized least squares for Gaussian noise. (Ch. 4, 8)
+:   The most probable original under a probabilistic model; equivalent to regularized least squares for Gaussian noise. (Ch. 4, 8)
 
 MMSE estimate
-:   The posterior mean, which minimizes expected squared error and tends to look blurry. (Ch. 4, 25)
+:   The average of all plausible originals. It minimizes squared error and tends to look blurry. (Ch. 4, 25)
 
-Non-blind SR
-:   SR with a known degradation model. (Ch. 4)
+MSE
+:   Mean squared error: the average squared difference between two images, pixel by pixel. (Lesson 3)
+
+Nearest-neighbor interpolation
+:   Enlarging an image by copying the closest pixel, which produces blocky edges. (Lesson 2, Ch. 5)
 
 Null space
-:   The set of image components that the degradation operator maps to zero, so the LR image carries no information about them. (Ch. 4)
-
-Nyquist rate
-:   Twice the highest frequency in a signal, the minimum sampling rate that avoids aliasing. (Ch. 2)
+:   The image components that the degradation removes completely, so the small image carries no information about them. (Ch. 4)
 
 Perception–distortion trade-off
-:   No estimator can be both optimally accurate (low distortion) and perfectly natural-looking (perception). (Ch. 25)
+:   No method can be both as accurate as possible and perfectly natural-looking. (Ch. 25)
 
 PixelShuffle (subpixel convolution)
-:   A layer that rearranges $C r^2$ low-resolution channels into $C$ channels on an $r$-times larger grid. (Ch. 15)
+:   A layer that rearranges $C r^2$ low-resolution channels into $C$ channels on an $r$ times larger grid. (Ch. 16)
 
 Point spread function (PSF)
-:   The image of a single point of light through the optical system; the blur kernel. (Ch. 2)
+:   The image of a single point of light through a camera; the blur kernel. (Ch. 2)
 
 Prior
-:   A model of which HR images are likely before seeing the observation: handcrafted, learned, or generative. (Ch. 4)
+:   A model of which images are likely before looking at the input: handcrafted, learned, or generative. (Ch. 4)
 
 PSNR
-:   Peak signal-to-noise ratio, $10 \log_{10}(\text{peak}^2 / \text{MSE})$ in decibels; higher is better. (Ch. 6)
+:   Peak signal-to-noise ratio, $10 \log_{10}(\text{peak}^2 / \text{MSE})$, in decibels. Higher means closer pixels. (Lesson 3, Ch. 6)
 
 Real-world SR
-:   SR of real photographs whose degradations are unknown, mixed, and often nonlinear. (Ch. 28)
+:   Super-resolution of real photographs, whose degradations are unknown, mixed, and often nonlinear. (Ch. 28)
 
 Receptive field
 :   The input region that can influence one output value of a network. (Ch. 13)
 
 Reference-based SR (RefSR)
-:   SR that borrows detail from an additional high-resolution reference image. (Ch. 45)
+:   Super-resolution that borrows detail from an additional high-resolution reference image. (Ch. 45)
 
 Registration
-:   Estimating the geometric alignment between images or frames, often to subpixel accuracy. (Ch. 7)
+:   Estimating the alignment between images or frames, often to a fraction of a pixel. (Ch. 7)
 
 Residual learning
-:   Predicting only the difference between the output and a simple estimate (such as the bicubic image). (Ch. 17)
+:   Predicting only the difference between the output and a simple estimate such as the bicubic image. (Ch. 17)
 
 Scale factor
-:   The ratio between HR and LR size in each dimension, written ×2, ×4, and so on. (Ch. 0)
+:   The ratio between output and input size in each dimension, written ×2, ×4, and so on. (Lesson 1)
 
 Self-ensemble
 :   Averaging predictions over the eight flips and rotations of the input at test time, marked '+' in results tables. (Ch. 14)
@@ -123,36 +107,7 @@ Self-similarity
 :   The tendency of small patches to recur within and across scales of the same image. (Ch. 10)
 
 SSIM
-:   Structural similarity index, comparing local luminance, contrast, and structure; 1 means identical. (Ch. 6)
+:   Structural similarity index, comparing local brightness, contrast, and structure; 1 means identical. (Ch. 6)
 
 Y channel
-:   The luma channel of YCbCr. SR benchmarks traditionally compute PSNR and SSIM on Y only. (Ch. 1, 24)
-
-<!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
-
-## Why it matters
-
-## The idea in plain language
-
-## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
-
-## Worked example
-
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
--->
+:   The brightness (luma) channel of YCbCr. SR benchmarks traditionally score only this channel. (Ch. 1, 24)

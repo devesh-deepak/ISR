@@ -5,52 +5,44 @@ status: planned
 
 # Plug-and-play priors and deep unfolding
 
-**Guiding question.** Can we keep the physical observation model and learn only the prior?
-{ .guiding-question }
+*Can we keep the physical observation model and learn only the prior?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [29. Other formulations](index.md) · [8.3 MAP estimation & regularization](../../02-classical/08-spatial-reconstruction/03-map-regularization.md)
+{ .bb-prereq }
 
-    - **Builds on:** [29. Other formulations](index.md) · [8.3 MAP estimation & regularization](../../02-classical/08-spatial-reconstruction/03-map-regularization.md)
-    - **Where the detail comes from:** Assumptions about natural images (smoothness, sparse edges) written as a prior.
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Where the detail comes from:** Assumptions about natural images (smoothness, sparse edges) written as a prior.
 
-- Plug-and-play: replace the proximal step of an optimizer with a learned denoiser (IRCNN, DPIR).
-- Deep plug-and-play SR for arbitrary blur kernels (DPSR).
-- Deep unfolding: unroll a fixed number of optimization iterations into a trainable network (USRNet).
-- Connect these to the MAP framework of Chapter 8.
+    **Learning goals**
 
-## Primary reading
+    - Plug-and-play: replace the proximal step of an optimizer with a learned denoiser (IRCNN, DPIR).
+    - Deep plug-and-play SR for arbitrary blur kernels (DPSR).
+    - Deep unfolding: unroll a fixed number of optimization iterations into a trainable network (USRNet).
+    - Connect these to the MAP framework of Chapter 8.
 
-- **Zhang et al.** (CVPR 2019) — [*Deep Plug-and-Play Super-Resolution for Arbitrary Blur Kernels*](https://arxiv.org/abs/1903.12529)
-- **Zhang et al.** (TPAMI 2022) — [*Plug-and-Play Image Restoration with Deep Denoiser Prior*](https://arxiv.org/abs/2008.13751)
-- **Zhang et al.** (CVPR 2020) — [*Deep Unfolding Network for Image Super-Resolution*](https://arxiv.org/abs/2003.10428)
+??? note "Further reading"
+
+    - **Zhang et al.** (CVPR 2019) — [*Deep Plug-and-Play Super-Resolution for Arbitrary Blur Kernels*](https://arxiv.org/abs/1903.12529)
+    - **Zhang et al.** (TPAMI 2022) — [*Plug-and-Play Image Restoration with Deep Denoiser Prior*](https://arxiv.org/abs/2008.13751)
+    - **Zhang et al.** (CVPR 2020) — [*Deep Unfolding Network for Image Super-Resolution*](https://arxiv.org/abs/2003.10428)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

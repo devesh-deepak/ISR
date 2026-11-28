@@ -5,45 +5,50 @@ status: planned
 
 # Diffusion transformers and controllable fidelity
 
-**Guiding question.** What changes when the denoiser is a transformer, and how do we give users a fidelity dial?
-{ .guiding-question }
+*What changes when the denoiser is a transformer, and how do we give users a fidelity dial?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
-
-    - **Builds on:** [41. Fewer steps](../41-fast-diffusion/index.md)
-    - **Where the detail comes from:** A learned generative prior that samples plausible detail, which may not match the true scene.
-    - **Era:** 2025–2026
+**Before this:** [41. Fewer steps](../41-fast-diffusion/index.md)
+{ .bb-prereq }
 
 ## Pages in this chapter
 
 <!-- progress:here -->
 
-## Learning goals
+!!! plan "Plan for this page"
 
-- Diffusion transformers (DiT) and multimodal DiT priors as SR backbones.
-- Introduce semantic conditioning, restoration strength, and data consistency as independent choices.
-- Explain how to log generation settings and compare outputs under controlled conditions.
+    **Where the detail comes from:** A learned generative prior that samples plausible detail, which may not match the true scene.
+    **Era:** 2025–2026
 
-## Lab
+    **Learning goals**
 
-- Generate alternatives with different seeds or strength settings. Compare tiny text and fine lines against the source and a paired reference where available.
+    - Diffusion transformers (DiT) and multimodal DiT priors as SR backbones.
+    - Introduce semantic conditioning, restoration strength, and data consistency as independent choices.
+    - Explain how to log generation settings and compare outputs under controlled conditions.
 
-## Primary reading
+    **Lab**
 
-- **Peebles & Xie** (ICCV 2023) — [*Scalable Diffusion Models with Transformers*](https://arxiv.org/abs/2212.09748)
+    - Generate alternatives with different seeds or strength settings. Compare tiny text and fine lines against the source and a paired reference where available.
+
+??? note "Further reading"
+
+    - **Peebles & Xie** (ICCV 2023) — [*Scalable Diffusion Models with Transformers*](https://arxiv.org/abs/2212.09748)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-Chapter overview pages tell the story that connects the pages listed above.
-Change `status: planned` to `status: draft` when you start, and to `status: done` when finished.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## The story of this chapter
+## <What to look for: name the example>
 
-## How the methods compare
-| Method | Year | Key idea | Cost | Main weakness |
-|---|---|---|---|---|
+## <Try it: name the action>
 
-## Quick check
-1.
-2.
+??? question "Quick check"
+
+## How it works
+
+## Common pitfalls
+
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

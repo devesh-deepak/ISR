@@ -5,36 +5,41 @@ status: planned
 
 # Progressive and feedback networks
 
-**Guiding question.** Should a network reach ×8 in one jump, in steps, or by repeatedly correcting itself?
-{ .guiding-question }
+*Should a network reach ×8 in one jump, in steps, or by repeatedly correcting itself?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
-
-    - **Builds on:** [18. Residual & dense backbones](../18-residual-dense/index.md) · [8.1 Iterative back-projection](../../02-classical/08-spatial-reconstruction/01-ibp.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
-    - **Era:** 2017–2019
+**Before this:** [18. Residual & dense backbones](../18-residual-dense/index.md) · [8.1 Iterative back-projection](../../02-classical/08-spatial-reconstruction/01-ibp.md)
+{ .bb-prereq }
 
 ## Pages in this chapter
 
 <!-- progress:here -->
 
-## Learning goals
+!!! plan "Plan for this page"
 
-- Progressive scaling, learned back-projection, and feedback through recurrent states.
-- Connect learned back-projection to classical iterative back-projection (Chapter 8).
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+    **Era:** 2017–2019
+
+    **Learning goals**
+
+    - Progressive scaling, learned back-projection, and feedback through recurrent states.
+    - Connect learned back-projection to classical iterative back-projection (Chapter 8).
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-Chapter overview pages tell the story that connects the pages listed above.
-Change `status: planned` to `status: draft` when you start, and to `status: done` when finished.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## The story of this chapter
+## <What to look for: name the example>
 
-## How the methods compare
-| Method | Year | Key idea | Cost | Main weakness |
-|---|---|---|---|---|
+## <Try it: name the action>
 
-## Quick check
-1.
-2.
+??? question "Quick check"
+
+## How it works
+
+## Common pitfalls
+
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

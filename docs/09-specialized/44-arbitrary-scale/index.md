@@ -5,41 +5,46 @@ status: planned
 
 # Continuous and arbitrary-scale SR
 
-**Guiding question.** How can one model upscale by ×1.5, ×3.2, or ×7 without retraining?
-{ .guiding-question }
+*How can one model upscale by ×1.5, ×3.2, or ×7 without retraining?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
-
-    - **Builds on:** [15. Where & how to upsample](../../03-dl-foundations/15-upsampling-layers.md) · [18. Residual & dense backbones](../../04-cnn-architectures/18-residual-dense/index.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
-    - **Era:** 2019–2025
+**Before this:** [16. Where & how to upsample](../../04-cnn-architectures/16-upsampling-layers.md) · [18. Residual & dense backbones](../../04-cnn-architectures/18-residual-dense/index.md)
+{ .bb-prereq }
 
 ## Pages in this chapter
 
 <!-- progress:here -->
 
-## Learning goals
+!!! plan "Plan for this page"
 
-- Explain why a fixed ×2 or ×4 head operates on a predetermined output grid.
-- Introduce scale-conditioned upsampling and querying a continuous coordinate-based representation at arbitrary output locations.
-- Local features, relative coordinates, cell size, and the handling of unseen scales.
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+    **Era:** 2019–2025
 
-## Lab
+    **Learning goals**
 
-- Query ×1.5, ×2, ×3.2, and ×4 from one model and compare with a fixed-scale method plus a resizing step.
+    - Explain why a fixed ×2 or ×4 head operates on a predetermined output grid.
+    - Introduce scale-conditioned upsampling and querying a continuous coordinate-based representation at arbitrary output locations.
+    - Local features, relative coordinates, cell size, and the handling of unseen scales.
+
+    **Lab**
+
+    - Query ×1.5, ×2, ×3.2, and ×4 from one model and compare with a fixed-scale method plus a resizing step.
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-Chapter overview pages tell the story that connects the pages listed above.
-Change `status: planned` to `status: draft` when you start, and to `status: done` when finished.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## The story of this chapter
+## <What to look for: name the example>
 
-## How the methods compare
-| Method | Year | Key idea | Cost | Main weakness |
-|---|---|---|---|---|
+## <Try it: name the action>
 
-## Quick check
-1.
-2.
+??? question "Quick check"
+
+## How it works
+
+## Common pitfalls
+
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

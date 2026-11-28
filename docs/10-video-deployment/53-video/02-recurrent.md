@@ -5,51 +5,43 @@ status: planned
 
 # Recurrent VSR: FRVSR, RBPN, BasicVSR, and BasicVSR++
 
-**Guiding question.** Can information propagate across the whole video instead of a short window?
-{ .guiding-question }
+*Can information propagate across the whole video instead of a short window?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [53.1 Sliding-window methods](01-sliding-window.md)
+{ .bb-prereq }
 
-    - **Builds on:** [53.1 Sliding-window methods](01-sliding-window.md)
-    - **Where the detail comes from:** Neighboring video frames, aligned over time.
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Where the detail comes from:** Neighboring video frames, aligned over time.
 
-- Frame-recurrent propagation (FRVSR) and recurrent back-projection (RBPN).
-- Use BasicVSR and BasicVSR++ to contrast independent frame processing with propagation across time: bidirectional propagation, flow-guided deformable alignment, and second-order grid propagation.
+    **Learning goals**
 
-## Primary reading
+    - Frame-recurrent propagation (FRVSR) and recurrent back-projection (RBPN).
+    - Use BasicVSR and BasicVSR++ to contrast independent frame processing with propagation across time: bidirectional propagation, flow-guided deformable alignment, and second-order grid propagation.
 
-- **Sajjadi et al.** (CVPR 2018) — [*Frame-Recurrent Video Super-Resolution*](https://arxiv.org/abs/1801.04590)
-- **Haris et al.** (CVPR 2019) — [*Recurrent Back-Projection Network for Video Super-Resolution*](https://arxiv.org/abs/1903.10128)
-- **Chan et al.** (CVPR 2021) — [*BasicVSR: The Search for Essential Components in Video Super-Resolution and Beyond*](https://arxiv.org/abs/2012.02181)
-- **Chan et al.** (CVPR 2022) — [*BasicVSR++: improving video super-resolution with enhanced propagation and alignment*](https://openaccess.thecvf.com/content/CVPR2022/html/Chan_BasicVSR_Improving_Video_Super-Resolution_With_Enhanced_Propagation_and_Alignment_CVPR_2022_paper.html)
+??? note "Further reading"
+
+    - **Sajjadi et al.** (CVPR 2018) — [*Frame-Recurrent Video Super-Resolution*](https://arxiv.org/abs/1801.04590)
+    - **Haris et al.** (CVPR 2019) — [*Recurrent Back-Projection Network for Video Super-Resolution*](https://arxiv.org/abs/1903.10128)
+    - **Chan et al.** (CVPR 2021) — [*BasicVSR: The Search for Essential Components in Video Super-Resolution and Beyond*](https://arxiv.org/abs/2012.02181)
+    - **Chan et al.** (CVPR 2022) — [*BasicVSR++: improving video super-resolution with enhanced propagation and alignment*](https://openaccess.thecvf.com/content/CVPR2022/html/Chan_BasicVSR_Improving_Video_Super-Resolution_With_Enhanced_Propagation_and_Alignment_CVPR_2022_paper.html)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

@@ -5,36 +5,41 @@ status: planned
 
 # Attention inside CNNs
 
-**Guiding question.** Can a network learn which features and which locations deserve more weight?
-{ .guiding-question }
+*Can a network learn which features and which locations deserve more weight?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
-
-    - **Builds on:** [18. Residual & dense backbones](../18-residual-dense/index.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
-    - **Era:** 2018–2021
+**Before this:** [18. Residual & dense backbones](../18-residual-dense/index.md)
+{ .bb-prereq }
 
 ## Pages in this chapter
 
 <!-- progress:here -->
 
-## Learning goals
+!!! plan "Plan for this page"
 
-- Channel attention, spatial attention, and non-local attention: what each one reweights.
-- Compare channel attention with the spatial token interactions introduced later by transformers.
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+    **Era:** 2018–2021
+
+    **Learning goals**
+
+    - Channel attention, spatial attention, and non-local attention: what each one reweights.
+    - Compare channel attention with the spatial token interactions introduced later by transformers.
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-Chapter overview pages tell the story that connects the pages listed above.
-Change `status: planned` to `status: draft` when you start, and to `status: done` when finished.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## The story of this chapter
+## <What to look for: name the example>
 
-## How the methods compare
-| Method | Year | Key idea | Cost | Main weakness |
-|---|---|---|---|---|
+## <Try it: name the action>
 
-## Quick check
-1.
-2.
+??? question "Quick check"
+
+## How it works
+
+## Common pitfalls
+
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

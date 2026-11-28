@@ -5,55 +5,46 @@ status: planned
 
 # Attention from image patches up
 
-**Guiding question.** What is self-attention, and how do we make it work on images with millions of pixels?
-{ .guiding-question }
+*What is self-attention, and how do we make it work on images with millions of pixels?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [19. Attention inside CNNs](../04-cnn-architectures/19-attention-cnns/index.md)
+{ .bb-prereq }
 
-    - **Builds on:** [19. Attention inside CNNs](../04-cnn-architectures/19-attention-cnns/index.md)
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Learning goals**
 
-- Teach tokens, queries, keys, values, self-attention, multi-head attention, position information, layer normalization, and residual blocks.
-- Connect image features to tokens and reconstructed pixels. Restoration designs keep full spatial resolution instead of coarse patch tokens.
-- Compare global attention with windowed attention: long-range interactions versus quadratic cost on large images.
-- The Vision Transformer and Swin Transformer as general backbones; relative position bias.
+    - Teach tokens, queries, keys, values, self-attention, multi-head attention, position information, layer normalization, and residual blocks.
+    - Connect image features to tokens and reconstructed pixels. Restoration designs keep full spatial resolution instead of coarse patch tokens.
+    - Compare global attention with windowed attention: long-range interactions versus quadratic cost on large images.
+    - The Vision Transformer and Swin Transformer as general backbones; relative position bias.
 
-## Lab
+    **Lab**
 
-- Implement single-head self-attention on a 16 × 16 feature map, then count FLOPs for global attention versus 8 × 8 windows at 256 × 256.
+    - Implement single-head self-attention on a 16 × 16 feature map, then count FLOPs for global attention versus 8 × 8 windows at 256 × 256.
 
-## Primary reading
+??? note "Further reading"
 
-- **Vaswani et al.** (NeurIPS 2017) — [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762)
-- **Dosovitskiy et al.** (ICLR 2021) — [*An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale*](https://arxiv.org/abs/2010.11929)
-- **Liu et al.** (ICCV 2021) — [*Swin Transformer: Hierarchical Vision Transformer using Shifted Windows*](https://arxiv.org/abs/2103.14030)
+    - **Vaswani et al.** (NeurIPS 2017) — [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762)
+    - **Dosovitskiy et al.** (ICLR 2021) — [*An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale*](https://arxiv.org/abs/2010.11929)
+    - **Liu et al.** (ICCV 2021) — [*Swin Transformer: Hierarchical Vision Transformer using Shifted Windows*](https://arxiv.org/abs/2103.14030)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

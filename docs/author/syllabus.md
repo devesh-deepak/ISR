@@ -1,57 +1,47 @@
 ---
-description: "The complete outline of the notes: every part, chapter, and page with its learning goals."
+description: "The complete outline: every part, chapter, and page with its learning goals."
 ---
 
 # Full syllabus
 
-The complete outline of these notes: 12 parts (0 and I–XI), 60 chapters (0–59), and 151 pages. Every entry links to its page, so you can jump straight to any topic. Pages that are not yet written already show their learning goals and readings.
+The complete outline: 12 parts (0 and I–XI), 60 chapters, 4 beginner lessons, and 154 pages in all. The public [course plan](../00-start-here/course-plan.md) shows the same structure without the goals.
 
-!!! tip "How to use this page"
-    Read it once from top to bottom to see the whole arc, then use the [roadmap](roadmap.md) to choose a path and the [progress page](progress.md) to see what is written so far.
+## [Start here](../00-start-here/01-problem-statement.md)
 
-## Start here
+### [Lesson 1 · What is super-resolution?](../00-start-here/01-problem-statement.md)
 
-*What should a super-resolution system do?*
+**Q:** See what a small image loses when it is enlarged, and why no method can bring that detail back exactly.
 
-### [0.1 What is super-resolution?](../00-start-here/01-problem-statement.md)
+- See the detail lost between a 64 × 64 image and its 256 × 256 original.
+- Understand why many different originals shrink to the same small image (two 2 × 2 patches that both average 100).
+- Name three sources of new detail: neighboring pixels, more photos of the scene, and learned knowledge of what images look like.
 
-**Q:** Given a small, blurry photograph, how can we produce a larger image whose details are as faithful as the available evidence allows?
+### [Lesson 2 · Your first upscale](../00-start-here/02-first-upscale.md)
 
-- **Input.** One or more low-resolution (LR) images. State the scale factor, the assumed degradation, and whether the inputs are aligned.
-- **Output.** A high-resolution (HR) estimate on a specified pixel grid. For example, ×4 converts a 128 × 96 image into a 512 × 384 image: four times the width and height, sixteen times the pixel count.
-- **Objective.** Estimate edges, structures, and textures while preserving the evidence in the input. Decide whether the application values fidelity, visual realism, downstream task performance, or a balance.
-- **Core ambiguity.** Under 2 × 2 averaging, a flat patch with all values equal to 100 and a checkerboard alternating between 0 and 200 both become a single pixel of value 100. The same LR pixel is compatible with different HR scenes.
-- **What SR is not.** Separate it from denoising, deblurring, and compression-artifact removal (related restoration tasks); from *optical* super-resolution microscopy (STED, PALM/STORM), which beats the diffraction limit physically; and from the 'zoom and enhance' of TV dramas, which invents evidence.
-- **Where SR is used.** Smartphone zoom, game and video upscaling, satellite and aerial imagery, medical and microscopy imaging, photo and film restoration, OCR and detection pre-processing, and the upsampling stages of text-to-image generators.
-- **The running question.** Where does the new detail come from? Nearby pixels, extra measurements, assumptions about natural images, training examples, recurring patterns, or a generative model. Every later chapter answers it differently.
+**Q:** Enlarge a small image four times with bicubic interpolation in a few lines of Python, and inspect what it can and cannot do.
 
-**Lab.** **Opening visual.** Show the LR input, bicubic output, and known HR target with linked zoom. Include a flat area, a diagonal edge, and a fine repeating pattern. Build two different 4 × 4 patches that average-pool to the same 2 × 2 output, and verify it numerically.
+- Run nearest-neighbor and bicubic enlargement with Pillow on a CPU.
+- Compare the results with the original at the same crop and scale.
+- Explain why interpolation cannot restore detail that was lost when the image was shrunk.
 
-**Read.** [Moser et al. (TPAMI 2023)](https://arxiv.org/abs/2209.13131)
+### [Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md)
 
-### [0.2 A short history](../00-start-here/02-history.md)
+**Q:** Score an enlargement against the original with PSNR, and see why the region you score can change which method wins.
 
-**Q:** How did the field move from interpolation to diffusion models, and why in that order?
+- Compute MSE and PSNR by hand and with NumPy.
+- Score nearest-neighbor and bicubic results against the same original.
+- See the ranking flip between the full zone plate and its center crop, and report range, channels, and crop with every score.
 
-- For each era, name the dominant source of new detail and the method that made it practical.
-- Explain why the teaching order of these notes differs from the historical order.
-- Know the challenges that shaped the field: NTIRE (since 2017), PIRM 2018, AIM (2019–2022), and Mobile AI.
+### [Lesson 4 · Your first learned model](../00-start-here/04-first-learned-model.md)
 
-**Read.** [Nasrollahi & Moeslund (Machine Vision and Applications 2014)](https://doi.org/10.1007/s00138-014-0623-4) · [Yang, Ma & Yang (ECCV 2014)](https://doi.org/10.1007/978-3-319-10593-2_25)
+**Q:** What does a trained network add over bicubic on the same images?
 
-### [0.3 Toolkit & running examples](../00-start-here/03-toolkit.md)
+- Run one learned model on the cat and zone-plate inputs from Lessons 2–3, with CPU inference and a fixed checkpoint. Explain training only after inference works.
+- If the first model is SRCNN, reuse the bicubic image as its input. Introduce PixelShuffle later, with ESPCN.
+- Compare with bicubic visually and with PSNR, using the reporting habits from Lesson 3, and evaluate on a held-out image.
+- Try one real photo without a reference. Without an aligned original, discuss visible artifacts and whether the new detail looks plausible.
 
-**Q:** What do I need installed, and which images will every chapter reuse?
-
-- **Three recurring inputs.** One clean ×4 synthetic pair, one LR image with blur, noise, and JPEG compression, and one set of slightly shifted LR frames. Reuse the same crops across chapters so results stay comparable.
-- **Environment.** Python, NumPy, Pillow or OpenCV, scikit-image, matplotlib, and PyTorch. Later: BasicSR or KAIR for training, pyiqa for metrics, and diffusers for diffusion models.
-- **Reading images correctly.** `uint8` versus float, `[0, 1]` versus `[0, 255]`, RGB versus BGR (OpenCV), HWC versus CHW, 16-bit PNGs, EXIF orientation, and color profiles.
-- **The resize trap.** MATLAB `imresize`, Pillow, OpenCV, and PyTorch implement 'bicubic' differently (kernel parameter, antialiasing, pixel alignment). They produce different LR images and different scores. Pick one, record it, and never mix them.
-- **Reproducibility habits.** Fixed seeds, pinned package versions, one results folder per experiment, and a short README for every figure.
-
-**Lab.** Create the three running examples once, save them with a README describing exactly how they were generated, and reuse them throughout the notes. Downscale the same image with four libraries and measure how different the LR outputs are.
-
-**Read.** [XPixel Group (GitHub)](https://github.com/XPixelGroup/BasicSR) · [Chen et al. (GitHub)](https://github.com/chaofengc/IQA-PyTorch)
+**Read.** [Dong et al. (TPAMI 2016)](https://arxiv.org/abs/1501.00092) · [Shi et al. (CVPR 2016)](https://arxiv.org/abs/1609.05158)
 
 ## [Part I · Image formation and the inverse problem](../01-image-formation/index.md)
 
@@ -182,9 +172,9 @@ The complete outline of these notes: 12 parts (0 and I–XI), 60 chapters (0–5
 
 ### [6. Measuring quality: PSNR & SSIM](../02-classical/06-first-metrics.md)
 
-**Q:** How do we tell, with a number, whether one upscaled image is better than another?
+**Q:** Beyond PSNR: what does SSIM add, and which conventions make benchmark scores comparable?
 
-- MAE, MSE, and PSNR. Work through PSNR for one tiny example and show how the pixel range changes the formula.
+- Recap MAE, MSE, and PSNR from Lesson 3, and show how the pixel range changes the formula.
 - SSIM: luminance, contrast, and structure terms, window size, and why SSIM and PSNR can disagree.
 - A preview of benchmark conventions (Y channel, border shave, rounding to 8 bits), just enough to compare interpolation methods fairly. The full protocol comes in Part V.
 - Limits: very different distortions can have identical MSE.
@@ -429,24 +419,11 @@ The complete outline of these notes: 12 parts (0 and I–XI), 60 chapters (0–5
 
 **Read.** [Zhao et al. (IEEE TCI 2017)](https://arxiv.org/abs/1511.08861) · [Timofte et al. (CVPR 2016)](https://arxiv.org/abs/1511.02228) · [Zhang (GitHub)](https://github.com/cszn/KAIR)
 
-### [15. Where & how to upsample](../03-dl-foundations/15-upsampling-layers.md)
-
-**Q:** Should a network upsample at the start, at the end, gradually, or back and forth?
-
-- Compare pre-upsampling, late upsampling, progressive upsampling, and iterative up/down projection, and their cost on the LR versus HR grid.
-- Resize-and-convolve, transposed convolution, learned subpixel convolution (PixelShuffle), and a skip from an upsampled LR input.
-- Draw the PixelShuffle transformation from $Cr^2 \times H \times W$ to $C \times rH \times rW$.
-- Checkerboard and periodic artifacts, ICNR initialization, and boundary effects.
-
-**Lab.** Implement PixelShuffle with reshape and permute and check it against PyTorch. Visualize checkerboard artifacts from a randomly initialized transposed convolution.
-
-**Read.** [Odena, Dumoulin & Olah (Distill 2016)](https://distill.pub/2016/deconv-checkerboard/) · [Aitken et al. (2017)](https://arxiv.org/abs/1707.02937)
-
 ## [Part IV · CNN architectures for super-resolution](../04-cnn-architectures/index.md)
 
 *Why did later CNNs use new upsampling and feature extraction designs?*
 
-### [16. SRCNN](../04-cnn-architectures/16-srcnn.md)
+### [15. SRCNN](../04-cnn-architectures/15-srcnn.md)
 
 **Q:** Can one small CNN learn the whole patch-based pipeline end to end?
 
@@ -458,6 +435,19 @@ The complete outline of these notes: 12 parts (0 and I–XI), 60 chapters (0–5
 **Lab.** Train a small SRCNN and compare it against bicubic using the same input and metric implementation.
 
 **Read.** [Dong, Loy, He & Tang (ECCV 2014)](https://mlanthology.org/eccv/2014/dong2014eccv-learning/) · [Dong, Loy, He & Tang (TPAMI 2016)](https://pubmed.ncbi.nlm.nih.gov/26761735/)
+
+### [16. Where & how to upsample](../04-cnn-architectures/16-upsampling-layers.md)
+
+**Q:** Should a network upsample at the start, at the end, gradually, or back and forth?
+
+- Compare pre-upsampling, late upsampling, progressive upsampling, and iterative up/down projection, and their cost on the LR versus HR grid.
+- Resize-and-convolve, transposed convolution, learned subpixel convolution (PixelShuffle), and a skip from an upsampled LR input.
+- Draw the PixelShuffle transformation from $Cr^2 \times H \times W$ to $C \times rH \times rW$.
+- Checkerboard and periodic artifacts, ICNR initialization, and boundary effects.
+
+**Lab.** Implement PixelShuffle with reshape and permute and check it against PyTorch. Visualize checkerboard artifacts from a randomly initialized transposed convolution.
+
+**Read.** [Odena, Dumoulin & Olah (Distill 2016)](https://distill.pub/2016/deconv-checkerboard/) · [Aitken et al. (2017)](https://arxiv.org/abs/1707.02937)
 
 ### [17. Deeper & faster CNNs](../04-cnn-architectures/17-deeper-faster/index.md)
 
@@ -1584,7 +1574,13 @@ The complete outline of these notes: 12 parts (0 and I–XI), 60 chapters (0–5
 
 **Read.** [NTIRE (CVPR 2026)](https://cvlai.net/ntire/2026/) · [Wang (GitHub)](https://github.com/ChaofWang/Awesome-Super-Resolution)
 
-## [Appendices and reference pages](../appendix/index.md)
+## [Reference](../appendix/index.md)
+
+### [A short history](../appendix/history.md)
+
+**Q:** How did the field move from interpolation to diffusion models, and why in that order?
+
+**Read.** [Nasrollahi & Moeslund (Machine Vision and Applications 2014)](https://doi.org/10.1007/s00138-014-0623-4) · [Yang, Ma & Yang (ECCV 2014)](https://doi.org/10.1007/978-3-319-10593-2_25)
 
 ### [Math refresher](../appendix/math-refresher.md)
 
@@ -1604,6 +1600,20 @@ The complete outline of these notes: 12 parts (0 and I–XI), 60 chapters (0–5
 ### [Glossary](../appendix/glossary.md)
 
 **Q:** What does this term mean?
+
+### [Toolkit & reproducibility](../appendix/toolkit.md)
+
+**Q:** Which tools, file conventions, and habits keep super-resolution experiments correct and repeatable?
+
+- **Three recurring inputs.** One clean ×4 synthetic pair, one LR image with blur, noise, and JPEG compression, and one set of slightly shifted LR frames. Reuse the same crops across chapters so results stay comparable.
+- **Environment.** NumPy, Pillow or OpenCV, scikit-image, matplotlib, and PyTorch. Later: BasicSR or KAIR for training, pyiqa for metrics, and diffusers for diffusion models.
+- **Reading images correctly.** `uint8` versus float, `[0, 1]` versus `[0, 255]`, RGB versus BGR (OpenCV), HWC versus CHW, 16-bit PNGs, EXIF orientation, and color profiles.
+- **The resize trap.** MATLAB `imresize`, Pillow, OpenCV, and PyTorch implement 'bicubic' differently. They produce different LR images and different scores, so pick one, record it, and never mix them.
+- **Reproducibility habits.** Fixed seeds, pinned package versions, one results folder per experiment, and a short README for every figure.
+
+**Lab.** Create the three running examples once, save them with a README describing exactly how they were generated. Downscale the same image with four libraries and measure how different the LR outputs are.
+
+**Read.** [XPixel Group (GitHub)](https://github.com/XPixelGroup/BasicSR) · [Chen et al. (GitHub)](https://github.com/chaofengc/IQA-PyTorch)
 
 ### [Architecture atlas](../appendix/architecture-atlas.md)
 
@@ -1632,4 +1642,4 @@ The complete outline of these notes: 12 parts (0 and I–XI), 60 chapters (0–5
 
 ## Running lesson
 
-At every stage, ask where the proposed HR detail comes from. It may come from nearby observed pixels, multiple shifted measurements, repeated patterns, training examples, a reference image, or a learned generative prior.
+At every stage, ask where the proposed HR detail comes from: nearby observed pixels, multiple shifted measurements, repeated patterns, training examples, a reference image, or a learned generative prior.

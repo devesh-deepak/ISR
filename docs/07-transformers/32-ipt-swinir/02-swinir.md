@@ -5,50 +5,42 @@ status: planned
 
 # SwinIR: image restoration with Swin transformers
 
-**Guiding question.** How does a windowed transformer reconstruct pixels?
-{ .guiding-question }
+*How does a windowed transformer reconstruct pixels?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [32. IPT & SwinIR](index.md)
+{ .bb-prereq }
 
-    - **Builds on:** [32. IPT & SwinIR](index.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
 
-- Shallow convolutional features → residual Swin Transformer blocks → reconstruction head.
-- Shifted windows, padding, and two places where convolution still matters.
-- Classical, lightweight, and real-world variants, and Swin2SR as a follow-up.
+    **Learning goals**
 
-## Primary reading
+    - Shallow convolutional features → residual Swin Transformer blocks → reconstruction head.
+    - Shifted windows, padding, and two places where convolution still matters.
+    - Classical, lightweight, and real-world variants, and Swin2SR as a follow-up.
 
-- **Liang et al.** (ICCVW 2021) — [*SwinIR: image restoration using Swin transformer*](https://openaccess.thecvf.com/content/ICCV2021W/AIM/papers/Liang_SwinIR_Image_Restoration_Using_Swin_Transformer_ICCVW_2021_paper.pdf)
-- **Conde et al.** (ECCVW 2022) — [*Swin2SR: SwinV2 Transformer for Compressed Image Super-Resolution and Restoration*](https://arxiv.org/abs/2209.11345)
+??? note "Further reading"
+
+    - **Liang et al.** (ICCVW 2021) — [*SwinIR: image restoration using Swin transformer*](https://openaccess.thecvf.com/content/ICCV2021W/AIM/papers/Liang_SwinIR_Image_Restoration_Using_Swin_Transformer_ICCVW_2021_paper.pdf)
+    - **Conde et al.** (ECCVW 2022) — [*Swin2SR: SwinV2 Transformer for Compressed Image Super-Resolution and Restoration*](https://arxiv.org/abs/2209.11345)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

@@ -5,43 +5,48 @@ status: planned
 
 # Text-to-image diffusion priors for real-world SR
 
-**Guiding question.** Can a model trained on billions of images 'know' what the missing detail should look like?
-{ .guiding-question }
+*Can a model trained on billions of images 'know' what the missing detail should look like?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
-
-    - **Builds on:** [38. Conditional diffusion SR](../38-diffusion-sr/index.md) · [28. Modeling real degradations](../../06-perceptual-real-world/28-real-degradations/index.md)
-    - **Where the detail comes from:** A learned generative prior that samples plausible detail, which may not match the true scene.
-    - **Era:** 2023–2024
+**Before this:** [38. Conditional diffusion SR](../38-diffusion-sr/index.md) · [28. Modeling real degradations](../../06-perceptual-real-world/28-real-degradations/index.md)
+{ .bb-prereq }
 
 ## Pages in this chapter
 
 <!-- progress:here -->
 
-## Learning goals
+!!! plan "Plan for this page"
 
-- Adapting a pretrained latent diffusion model to restoration: ControlNet-style adapters, time-aware encoders, and feature wrapping.
-- Semantic prompts: tags and captions as extra conditioning.
-- Fidelity versus realism, color shifts, content consistency (CCSR), and data curation at scale (DreamClear).
-- The Stable Diffusion ×4 upscaler as a baseline.
+    **Where the detail comes from:** A learned generative prior that samples plausible detail, which may not match the true scene.
+    **Era:** 2023–2024
 
-## Primary reading
+    **Learning goals**
 
-- **Sun et al.** (arXiv 2023) — [*Improving the Stability and Efficiency of Diffusion Models for Content Consistent Super-Resolution*](https://arxiv.org/abs/2401.00877)
-- **Ai et al.** (NeurIPS 2024) — [*DreamClear: High-Capacity Real-World Image Restoration with Privacy-Safe Dataset Curation*](https://arxiv.org/abs/2410.18666)
+    - Adapting a pretrained latent diffusion model to restoration: ControlNet-style adapters, time-aware encoders, and feature wrapping.
+    - Semantic prompts: tags and captions as extra conditioning.
+    - Fidelity versus realism, color shifts, content consistency (CCSR), and data curation at scale (DreamClear).
+    - The Stable Diffusion ×4 upscaler as a baseline.
+
+??? note "Further reading"
+
+    - **Sun et al.** (arXiv 2023) — [*Improving the Stability and Efficiency of Diffusion Models for Content Consistent Super-Resolution*](https://arxiv.org/abs/2401.00877)
+    - **Ai et al.** (NeurIPS 2024) — [*DreamClear: High-Capacity Real-World Image Restoration with Privacy-Safe Dataset Curation*](https://arxiv.org/abs/2410.18666)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-Chapter overview pages tell the story that connects the pages listed above.
-Change `status: planned` to `status: draft` when you start, and to `status: done` when finished.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## The story of this chapter
+## <What to look for: name the example>
 
-## How the methods compare
-| Method | Year | Key idea | Cost | Main weakness |
-|---|---|---|---|---|
+## <Try it: name the action>
 
-## Quick check
-1.
-2.
+??? question "Quick check"
+
+## How it works
+
+## Common pitfalls
+
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

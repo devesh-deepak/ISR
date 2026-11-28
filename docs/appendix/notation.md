@@ -1,14 +1,11 @@
 ---
 description: "Which symbols mean what, everywhere in these notes?"
-status: draft
+status: done
 ---
 
 # Notation
 
-**Guiding question.** Which symbols mean what, everywhere in these notes?
-{ .guiding-question }
-
-Use these symbols on every page. When a paper uses different notation, translate it into this one.
+The same symbols are used on every page. When a paper uses different notation, translate it into this one.
 
 ## Images and operators
 
@@ -56,35 +53,6 @@ Use these symbols on every page. When a paper uses different notation, translate
 
 ## Conventions
 
-- Images are floating-point values in $[0, 1]$ unless stated, so PSNR uses a peak value of 1.
+- Images are floating-point values in $[0, 1]$ unless stated, so PSNR uses a peak value of 1. The first lessons use 8-bit images, with a peak of 255.
 - Unless stated, PSNR and SSIM are computed on the Y channel (BT.601) after removing $s$ pixels from each border.
-- "×4" means that each spatial dimension grows four times, so the pixel count grows sixteen times.
-
-<!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
-
-## Why it matters
-
-## The idea in plain language
-
-## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
-
-## Worked example
-
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
--->
+- "×4" means that each side grows four times, so the pixel count grows sixteen times.

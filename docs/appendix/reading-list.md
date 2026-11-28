@@ -1,11 +1,11 @@
 ---
-description: "Every paper cited in the notes, in chronological order."
+description: "Every paper cited in the course, in chronological order."
 ---
 
 # Reading list
 
-All 267 references cited across the notes, oldest first. The chips after each entry link to the pages that cite it.
-Every link was checked when the outline was written; tell me (or fix it) if one breaks.
+All 268 references cited in the course, oldest first. The numbers after each entry name the lessons and chapters that cite it; grey numbers belong to pages that are not published yet.
+{ .bb-lead }
 
 ## Before 2000
 
@@ -54,16 +54,17 @@ Every link was checked when the outline was written; tell me (or fix it) if one 
 
 ## 2014–2017
 
-- **Dong, Loy, He & Tang** (ECCV 2014) — [*Learning a deep convolutional network for image super-resolution*](https://mlanthology.org/eccv/2014/dong2014eccv-learning/) · [16](../04-cnn-architectures/16-srcnn.md)
+- **Dong, Loy, He & Tang** (ECCV 2014) — [*Learning a deep convolutional network for image super-resolution*](https://mlanthology.org/eccv/2014/dong2014eccv-learning/) · [15](../04-cnn-architectures/15-srcnn.md)
 - **Goodfellow et al.** (NeurIPS 2014) — [*Generative Adversarial Networks*](https://arxiv.org/abs/1406.2661) · [26](../06-perceptual-real-world/26-perceptual-gans/index.md)
-- **Nasrollahi & Moeslund** (Machine Vision and Applications 2014) — [*Super-resolution: a comprehensive survey*](https://doi.org/10.1007/s00138-014-0623-4) · [0.2](../00-start-here/02-history.md)
+- **Nasrollahi & Moeslund** (Machine Vision and Applications 2014) — [*Super-resolution: a comprehensive survey*](https://doi.org/10.1007/s00138-014-0623-4) · [A.0](history.md)
 - **Timofte, De Smet & Van Gool** (ACCV 2014) — [*A+: Adjusted anchored neighborhood regression for fast super-resolution*](https://doi.org/10.1007/978-3-319-16817-3_8) · [11.2](../02-classical/11-sparse-coding-regression/02-anr-aplus.md)
-- **Yang, Ma & Yang** (ECCV 2014) — [*Single-Image Super-Resolution: A Benchmark*](https://doi.org/10.1007/978-3-319-10593-2_25) · [0.2](../00-start-here/02-history.md)
+- **Yang, Ma & Yang** (ECCV 2014) — [*Single-Image Super-Resolution: A Benchmark*](https://doi.org/10.1007/978-3-319-10593-2_25) · [A.0](history.md)
 - **Huang, Singh & Ahuja** (CVPR 2015) — [*Single image super-resolution from transformed self-exemplars*](https://openaccess.thecvf.com/content_cvpr_2015/html/Huang_Single_Image_Super-Resolution_2015_CVPR_paper.html) · [10.3](../02-classical/10-example-based/03-self-similarity.md)
 - **Schulter, Leistner & Bischof** (CVPR 2015) — [*Fast and accurate image upscaling with super-resolution forests*](https://openaccess.thecvf.com/content_cvpr_2015/html/Schulter_Fast_and_Accurate_2015_CVPR_paper.html) · [11.3](../02-classical/11-sparse-coding-regression/03-sr-forests.md)
 - **Dai et al.** (WACV 2016) — [*Is Image Super-resolution Helpful for Other Vision Tasks?*](https://arxiv.org/abs/1509.07009) · [51](../09-specialized/51-task-driven.md)
+- **Dong et al.** (TPAMI 2016) — [*Image Super-Resolution Using Deep Convolutional Networks*](https://arxiv.org/abs/1501.00092) · [0.4](../00-start-here/04-first-learned-model.md)
 - **Dong et al.** (ECCV 2016) — [*Accelerating the Super-Resolution Convolutional Neural Network*](https://arxiv.org/abs/1608.00367) · [17.3](../04-cnn-architectures/17-deeper-faster/03-fsrcnn.md)
-- **Dong, Loy, He & Tang** (TPAMI 2016) — [*Image super-resolution using deep convolutional networks*](https://pubmed.ncbi.nlm.nih.gov/26761735/) · [16](../04-cnn-architectures/16-srcnn.md)
+- **Dong, Loy, He & Tang** (TPAMI 2016) — [*Image super-resolution using deep convolutional networks*](https://pubmed.ncbi.nlm.nih.gov/26761735/) · [15](../04-cnn-architectures/15-srcnn.md)
 - **Dumoulin & Visin** (2016) — [*A guide to convolution arithmetic for deep learning*](https://arxiv.org/abs/1603.07285) · [13](../03-dl-foundations/13-cnn-concepts.md)
 - **Goodfellow, Bengio & Courville** (MIT Press 2016) — [*Deep Learning, chapters 6–8*](https://www.deeplearningbook.org/) · [12](../03-dl-foundations/12-neural-networks.md)
 - **Hasinoff et al.** (ACM TOG 2016) — [*Burst photography for high dynamic range and low-light imaging on mobile cameras*](https://doi.org/10.1145/2980179.2980254) · [52.1](../10-video-deployment/52-burst/01-handheld.md)
@@ -73,11 +74,12 @@ Every link was checked when the outline was written; tell me (or fix it) if one 
 - **Kim, Lee & Lee** (CVPR 2016) — [*Accurate image super-resolution using very deep convolutional networks*](https://openaccess.thecvf.com/content_cvpr_2016/html/Kim_Accurate_Image_Super-Resolution_CVPR_2016_paper.html) · [17.1](../04-cnn-architectures/17-deeper-faster/01-vdsr.md)
 - **Luo et al.** (NeurIPS 2016) — [*Understanding the Effective Receptive Field in Deep Convolutional Neural Networks*](https://arxiv.org/abs/1701.04128) · [13](../03-dl-foundations/13-cnn-concepts.md)
 - **Masi, Cozzolino, Verdoliva & Scarpa** (Remote Sensing 2016) — [*Pansharpening by convolutional neural networks*](https://doi.org/10.3390/rs8070594) · [48](../09-specialized/48-remote-sensing.md)
-- **Odena, Dumoulin & Olah** (Distill 2016) — [*Deconvolution and checkerboard artifacts*](https://distill.pub/2016/deconv-checkerboard/) · [15](../03-dl-foundations/15-upsampling-layers.md)
+- **Odena, Dumoulin & Olah** (Distill 2016) — [*Deconvolution and checkerboard artifacts*](https://distill.pub/2016/deconv-checkerboard/) · [16](../04-cnn-architectures/16-upsampling-layers.md)
+- **Shi et al.** (CVPR 2016) — [*Real-Time Single Image and Video Super-Resolution Using an Efficient Sub-Pixel Convolutional Neural Network*](https://arxiv.org/abs/1609.05158) · [0.4](../00-start-here/04-first-learned-model.md)
 - **Shi et al.** (CVPR 2016) — [*Real-time single image and video super-resolution using an efficient sub-pixel convolutional neural network*](https://openaccess.thecvf.com/content_cvpr_2016/papers/Shi_Real-Time_Single_Image_CVPR_2016_paper.pdf) · [17.4](../04-cnn-architectures/17-deeper-faster/04-espcn.md)
 - **Timofte et al.** (CVPR 2016) — [*Seven ways to improve example-based single image super resolution*](https://arxiv.org/abs/1511.02228) · [14](../03-dl-foundations/14-training.md)
 - **Agustsson & Timofte** (CVPRW 2017) — [*NTIRE 2017 challenge on single image super-resolution: dataset and study (DIV2K)*](https://openaccess.thecvf.com/content_cvpr_2017_workshops/w12/html/Agustsson_NTIRE_2017_Challenge_CVPR_2017_paper.html) · [22](../05-evaluation/22-datasets.md)
-- **Aitken et al.** (2017) — [*Checkerboard artifact free sub-pixel convolution: A note on sub-pixel convolution, resize convolution and convolution resize*](https://arxiv.org/abs/1707.02937) · [15](../03-dl-foundations/15-upsampling-layers.md)
+- **Aitken et al.** (2017) — [*Checkerboard artifact free sub-pixel convolution: A note on sub-pixel convolution, resize convolution and convolution resize*](https://arxiv.org/abs/1707.02937) · [16](../04-cnn-architectures/16-upsampling-layers.md)
 - **Caballero et al.** (CVPR 2017) — [*Real-Time Video Super-Resolution with Spatio-Temporal Networks and Motion Compensation*](https://arxiv.org/abs/1611.05250) · [53.1](../10-video-deployment/53-video/01-sliding-window.md)
 - **Lai et al.** (CVPR 2017) — [*Deep Laplacian Pyramid Networks for Fast and Accurate Super-Resolution*](https://arxiv.org/abs/1704.03915) · [20.1](../04-cnn-architectures/20-progressive-feedback/01-lapsrn.md)
 - **Ledig et al.** (CVPR 2017) — [*Photo-Realistic Single Image Super-Resolution Using a Generative Adversarial Network*](https://openaccess.thecvf.com/content_cvpr_2017/html/Ledig_Photo-Realistic_Single_Image_CVPR_2017_paper.html) · [18.1](../04-cnn-architectures/18-residual-dense/01-srresnet.md) [26.2](../06-perceptual-real-world/26-perceptual-gans/02-srgan.md)
@@ -231,7 +233,6 @@ Every link was checked when the outline was written; tell me (or fix it) if one 
 - **Li et al.** (CVPRW 2023) — [*LSDIR: a large scale dataset for image restoration*](https://openaccess.thecvf.com/content/CVPR2023W/NTIRE/html/Li_LSDIR_A_Large_Scale_Dataset_for_Image_Restoration_CVPRW_2023_paper.html) · [22](../05-evaluation/22-datasets.md)
 - **Li et al.** (CVPR 2023) — [*Efficient and Explicit Modelling of Image Hierarchies for Image Restoration*](https://arxiv.org/abs/2303.00748) · [34.3](../07-transformers/34-transformer-family/03-srformer-grl.md)
 - **Lipman et al.** (ICLR 2023) — [*Flow Matching for Generative Modeling*](https://arxiv.org/abs/2210.02747) · [37](../08-generative/37-diffusion-basics.md)
-- **Moser et al.** (TPAMI 2023) — [*Hitchhiker's Guide to Super-Resolution: Introduction and Recent Advances*](https://arxiv.org/abs/2209.13131) · [0.1](../00-start-here/01-problem-statement.md)
 - **Peebles & Xie** (ICCV 2023) — [*Scalable Diffusion Models with Transformers*](https://arxiv.org/abs/2212.09748) · [42](../08-generative/42-dit-controllable/index.md)
 - **Song et al.** (ICML 2023) — [*Consistency Models*](https://arxiv.org/abs/2303.01469) · [41](../08-generative/41-fast-diffusion/index.md)
 - **Sun et al.** (ICCV 2023) — [*Spatially-Adaptive Feature Modulation for Efficient Image Super-Resolution*](https://arxiv.org/abs/2302.13800) · [21.4](../04-cnn-architectures/21-lightweight/04-modern-efficient.md)
@@ -288,12 +289,12 @@ Every link was checked when the outline was written; tell me (or fix it) if one 
 
 - **AMD** (GPUOpen) — [*FidelityFX Super Resolution 1 (FSR 1)*](https://gpuopen.com/fidelityfx-superresolution/) · [54](../10-video-deployment/54-real-time-upscaling.md)
 - **C2PA** (c2pa.org) — [*Coalition for Content Provenance and Authenticity*](https://c2pa.org/) · [57](../11-synthesis/57-trust-ethics.md)
-- **Chen et al.** (GitHub) — [*pyiqa: PyTorch toolbox for image quality assessment*](https://github.com/chaofengc/IQA-PyTorch) · [0.3](../00-start-here/03-toolkit.md)
+- **Chen et al.** (GitHub) — [*pyiqa: PyTorch toolbox for image quality assessment*](https://github.com/chaofengc/IQA-PyTorch) · [A.8](toolkit.md)
 - **NVIDIA** (nvidia.com) — [*DLSS technology overview*](https://www.nvidia.com/en-us/geforce/technologies/dlss/) · [54](../10-video-deployment/54-real-time-upscaling.md)
 - **OpenCV** (OpenCV docs) — [*DNN used for super resolution (dnn_superres)*](https://docs.opencv.org/4.x/d9/de0/group__dnn__superres.html) · [55](../10-video-deployment/55-deployment.md)
 - **Smith** (online book) — [*The Scientist and Engineer's Guide to DSP, chapter 3: ADC and DAC*](https://www.dspguide.com/ch3.htm) · [2](../01-image-formation/02-sampling-aliasing-blur.md)
 - **Wang** (GitHub) — [*Awesome Super-Resolution (curated paper list)*](https://github.com/ChaofWang/Awesome-Super-Resolution) · [59](../11-synthesis/59-reading-papers.md)
-- **XPixel Group** (GitHub) — [*BasicSR: open-source image and video restoration toolbox*](https://github.com/XPixelGroup/BasicSR) · [0.3](../00-start-here/03-toolkit.md)
+- **XPixel Group** (GitHub) — [*BasicSR: open-source image and video restoration toolbox*](https://github.com/XPixelGroup/BasicSR) · [A.8](toolkit.md)
 - **Zhang** (GitHub) — [*KAIR: image restoration toolbox*](https://github.com/cszn/KAIR) · [14](../03-dl-foundations/14-training.md)
 - **Zhang, Lipton, Li & Smola** (online book) — [*Dive into Deep Learning*](https://d2l.ai/) · [12](../03-dl-foundations/12-neural-networks.md)
 - **chaiNNer** (GitHub) — [*spandrel: load many SR and restoration architectures*](https://github.com/chaiNNer-org/spandrel) · [55](../10-video-deployment/55-deployment.md)

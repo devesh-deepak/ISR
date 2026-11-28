@@ -5,41 +5,46 @@ status: planned
 
 # Generative priors before diffusion
 
-**Guiding question.** Can a pretrained generator act as the prior that fills in missing detail?
-{ .guiding-question }
+*Can a pretrained generator act as the prior that fills in missing detail?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
-
-    - **Builds on:** [26. Perceptual losses & GANs](../26-perceptual-gans/index.md)
-    - **Where the detail comes from:** A learned generative prior that samples plausible detail, which may not match the true scene.
-    - **Era:** 2020–2022
+**Before this:** [26. Perceptual losses & GANs](../26-perceptual-gans/index.md)
+{ .bb-prereq }
 
 ## Pages in this chapter
 
 <!-- progress:here -->
 
-## Learning goals
+!!! plan "Plan for this page"
 
-- Use a pretrained GAN or a vector-quantized codebook as the image prior.
-- Explore the set of HR images that are consistent with one LR input (explorable SR).
-- Bias and identity risks when the prior dominates the evidence.
+    **Where the detail comes from:** A learned generative prior that samples plausible detail, which may not match the true scene.
+    **Era:** 2020–2022
 
-## Primary reading
+    **Learning goals**
 
-- **Bahat & Michaeli** (CVPR 2020) — [*Explorable Super Resolution*](https://arxiv.org/abs/1912.01839)
+    - Use a pretrained GAN or a vector-quantized codebook as the image prior.
+    - Explore the set of HR images that are consistent with one LR input (explorable SR).
+    - Bias and identity risks when the prior dominates the evidence.
+
+??? note "Further reading"
+
+    - **Bahat & Michaeli** (CVPR 2020) — [*Explorable Super Resolution*](https://arxiv.org/abs/1912.01839)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-Chapter overview pages tell the story that connects the pages listed above.
-Change `status: planned` to `status: draft` when you start, and to `status: done` when finished.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## The story of this chapter
+## <What to look for: name the example>
 
-## How the methods compare
-| Method | Year | Key idea | Cost | Main weakness |
-|---|---|---|---|---|
+## <Try it: name the action>
 
-## Quick check
-1.
-2.
+??? question "Quick check"
+
+## How it works
+
+## Common pitfalls
+
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

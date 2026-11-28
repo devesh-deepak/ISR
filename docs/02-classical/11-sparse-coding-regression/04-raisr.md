@@ -5,49 +5,41 @@ status: planned
 
 # RAISR: rapid and accurate image super-resolution
 
-**Guiding question.** How did learned filters reach phone users before deep SR could run on phones?
-{ .guiding-question }
+*How did learned filters reach phone users before deep SR could run on phones?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [11.2 ANR & A+](02-anr-aplus.md)
+{ .bb-prereq }
 
-    - **Builds on:** [11.2 ANR & A+](02-anr-aplus.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
 
-- Hashing patches by gradient angle, strength, and coherence.
-- Learning one small filter per hash bucket by least squares.
-- Census-transform blending to suppress artifacts, and deployment considerations.
+    **Learning goals**
 
-## Primary reading
+    - Hashing patches by gradient angle, strength, and coherence.
+    - Learning one small filter per hash bucket by least squares.
+    - Census-transform blending to suppress artifacts, and deployment considerations.
 
-- **Romano et al.** (IEEE TCI 2017) — [*RAISR: Rapid and Accurate Image Super Resolution*](https://arxiv.org/abs/1606.01299)
+??? note "Further reading"
+
+    - **Romano et al.** (IEEE TCI 2017) — [*RAISR: Rapid and Accurate Image Super Resolution*](https://arxiv.org/abs/1606.01299)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

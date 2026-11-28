@@ -5,40 +5,45 @@ status: planned
 
 # Modeling real-world degradations
 
-**Guiding question.** How do we synthesize training data that looks like the messy images people actually have?
-{ .guiding-question }
+*How do we synthesize training data that looks like the messy images people actually have?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
-
-    - **Builds on:** [27. Blind SR](../27-blind-sr/index.md)
-    - **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
-    - **Era:** 2020–2021
+**Before this:** [27. Blind SR](../27-blind-sr/index.md)
+{ .bb-prereq }
 
 ## Pages in this chapter
 
 <!-- progress:here -->
 
-## Learning goals
+!!! plan "Plan for this page"
 
-- Cover blur families, resize kernels, sensor and processed-image noise, JPEG compression, repeated resizing, ringing, and nonlinear camera processing.
-- Explain why the training degradation distribution affects performance on real images: the synthetic-to-real gap.
+    **Where the detail comes from:** External examples: LR–HR pairs learned from a training set.
+    **Era:** 2020–2021
 
-## Lab
+    **Learning goals**
 
-- Design a simple synthetic degradation generator, then compare its outputs with sampled real degraded images. Include ×2, ×4, and compound failure examples.
+    - Cover blur families, resize kernels, sensor and processed-image noise, JPEG compression, repeated resizing, ringing, and nonlinear camera processing.
+    - Explain why the training degradation distribution affects performance on real images: the synthetic-to-real gap.
+
+    **Lab**
+
+    - Design a simple synthetic degradation generator, then compare its outputs with sampled real degraded images. Include ×2, ×4, and compound failure examples.
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-Chapter overview pages tell the story that connects the pages listed above.
-Change `status: planned` to `status: draft` when you start, and to `status: done` when finished.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## The story of this chapter
+## <What to look for: name the example>
 
-## How the methods compare
-| Method | Year | Key idea | Cost | Main weakness |
-|---|---|---|---|---|
+## <Try it: name the action>
 
-## Quick check
-1.
-2.
+??? question "Quick check"
+
+## How it works
+
+## Common pitfalls
+
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->

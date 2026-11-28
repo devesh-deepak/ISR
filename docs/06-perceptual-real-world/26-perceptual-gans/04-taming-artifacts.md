@@ -5,53 +5,45 @@ status: planned
 
 # Taming GAN artifacts: SFTGAN, RankSRGAN, SPSR, and LDL
 
-**Guiding question.** How do we keep the realistic texture but lose the strange artifacts?
-{ .guiding-question }
+*How do we keep the realistic texture but lose the strange artifacts?*
+{ .bb-lead }
 
-!!! abstract "At a glance"
+**Before this:** [26.3 ESRGAN](03-esrgan.md)
+{ .bb-prereq }
 
-    - **Builds on:** [26.3 ESRGAN](03-esrgan.md)
-    - **Where the detail comes from:** A learned generative prior that samples plausible detail, which may not match the true scene.
+!!! plan "Plan for this page"
 
-## Learning goals
+    **Where the detail comes from:** A learned generative prior that samples plausible detail, which may not match the true scene.
 
-- Semantic priors with spatial feature transforms (SFTGAN), and the OST dataset.
-- Optimizing toward a learned ranker of perceptual metrics (RankSRGAN).
-- Gradient guidance to preserve structure (SPSR).
-- Locally discriminative learning with an artifact map (LDL).
+    **Learning goals**
 
-## Primary reading
+    - Semantic priors with spatial feature transforms (SFTGAN), and the OST dataset.
+    - Optimizing toward a learned ranker of perceptual metrics (RankSRGAN).
+    - Gradient guidance to preserve structure (SPSR).
+    - Locally discriminative learning with an artifact map (LDL).
 
-- **Wang et al.** (CVPR 2018) — [*Recovering Realistic Texture in Image Super-resolution by Deep Spatial Feature Transform*](https://arxiv.org/abs/1804.02815)
-- **Zhang et al.** (ICCV 2019) — [*RankSRGAN: Generative Adversarial Networks with Ranker for Image Super-Resolution*](https://arxiv.org/abs/1908.06382)
-- **Ma et al.** (CVPR 2020) — [*Structure-Preserving Super Resolution with Gradient Guidance*](https://arxiv.org/abs/2003.13081)
-- **Liang et al.** (CVPR 2022) — [*Details or Artifacts: A Locally Discriminative Learning Approach to Realistic Image Super-Resolution*](https://arxiv.org/abs/2203.09195)
+??? note "Further reading"
+
+    - **Wang et al.** (CVPR 2018) — [*Recovering Realistic Texture in Image Super-resolution by Deep Spatial Feature Transform*](https://arxiv.org/abs/1804.02815)
+    - **Zhang et al.** (ICCV 2019) — [*RankSRGAN: Generative Adversarial Networks with Ranker for Image Super-Resolution*](https://arxiv.org/abs/1908.06382)
+    - **Ma et al.** (CVPR 2020) — [*Structure-Preserving Super Resolution with Gradient Guidance*](https://arxiv.org/abs/2003.13081)
+    - **Liang et al.** (CVPR 2022) — [*Details or Artifacts: A Locally Discriminative Learning Approach to Realistic Image Super-Resolution*](https://arxiv.org/abs/2203.09195)
 
 <!--
-WRITING SCAFFOLD (invisible on the website)
-1. When you start this page, change `status: planned` to `status: draft` in the front matter.
-2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
-3. When the page is finished, set `status: done` and add an entry to the study log.
+WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
+Only pages with `status: done` are published. Set `status: draft` while you write.
+The plan box above is an author note: it is never published, so keep it or delete it.
 
-## Why it matters
+## <What to look for: name the example>
 
-## The idea in plain language
+## <Try it: name the action>
+
+??? question "Quick check"
 
 ## How it works
-Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
 
-## Worked example
+## Common pitfalls
 
-## Minimal code
-
-## Strengths and failure modes
-
-## Quick check
-1.
-2.
-3.
-
-## Where does the detail come from?
-
-## Notes and open questions
+**Next →** [Next page](../path.md)
+{ .bb-next }
 -->
