@@ -120,6 +120,18 @@
   letter-spacing: -0.01em;
 }
 
+/* The logo shows on wide screens only. There, the theme leaves 35px between the mark and the site name;
+   about 12px makes them read as one unit. The logo keeps its full clickable padding. */
+@media screen and (min-width: 76.25em) {
+  .md-header__button.md-logo {
+    margin-right: 0;
+  }
+
+  [dir="ltr"] .md-header__title {
+    margin-left: 0.1rem;
+  }
+}
+
 [data-md-color-scheme="default"] .md-search__form {
   background-color: rgba(0, 0, 0, 0.05);
 }
@@ -444,10 +456,6 @@
 
 .md-typeset .bb-actions .md-button {
   margin: 0;
-}
-
-.md-typeset .bb-hero .bb-note {
-  margin-top: 0;
 }
 
 .md-typeset .bb-lessons ol {

@@ -193,3 +193,29 @@ Not adopted:
 - **A new title.** "Image super-resolution for beginners" names the audience; the introduction now promises the rest.
 - **A starter zip of lesson files.** Lessons 2 and 3 use two images each, downloaded where they are needed. A zip is
   worth adding when later lessons bring model weights and more files.
+
+## Logo revision (v2.4)
+
+Two reviews of the logo found that the pixel idea did not survive at real sizes: in the 24-pixel header and the
+16-pixel browser tab, the small steps disappeared and the mark read as a rounded "D".
+
+| Finding | Change |
+| --- | --- |
+| The pixel steps were too small to see (2–3 pixels at actual size) | The left half is drawn with larger pixels: steps 6 units deep on the 32-unit grid instead of 4, on a mark that fills more of the icon (4.5 pixels in the header instead of 3) |
+| Nothing separated the pixelated half from the smooth half | A narrow vertical gap between the two halves, so the mark reads as before and after |
+| 35 pixels between the mark and the site name | About 12 pixels, so they read as one unit. The logo link keeps its full clickable area |
+
+The header logo and the favicon are the same single-color shape in `#d97757`. Candidates were compared at 16, 24,
+and 48 pixels on white, light grey, and charcoal before choosing.
+
+Not adopted:
+
+- **Separated pixel squares in two tones.** At 16 pixels the squares merged into texture, and the lighter tone
+  nearly vanished on white. One bold silhouette stays readable and also works in black and white.
+- **A dark tile behind the favicon.** It shrank the mark and almost disappeared on dark browser tabs. The bare mark
+  stayed clearly visible on light tabs in the same test.
+- **The logo in the phone and tablet header.** The site name already identifies the site there, and the space is
+  needed for long lesson titles. The logo still appears in the navigation drawer and the browser tab.
+
+The note under the home page buttons ("Lesson 1 takes about 10 minutes…") was removed; the lesson list shows what
+each lesson needs and how long it takes.

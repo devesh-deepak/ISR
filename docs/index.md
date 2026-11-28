@@ -17,9 +17,6 @@ From there, the course builds up to the methods behind modern upscalers: CNNs, t
 [Browse lessons](#lessons){ .md-button }
 { .bb-actions }
 
-Lesson 1 takes about 10 minutes and needs only a browser.
-{ .bb-note }
-
 </div>
 
 <figure class="bb-gallery bb-gallery--two" style="--item: 240px" markdown>
