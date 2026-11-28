@@ -1,0 +1,5 @@
+# Site generator for the notes. MkDocs 2.x is a different, incompatible project; stay on 1.x.
+mkdocs>=1.6.1,<2
+mkdocs-material>=9.8,<10
+mkdocs-glightbox>=0.5,<1
+mkdocs-git-revision-date-localized-plugin>=1.7,<2

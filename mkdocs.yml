@@ -1,0 +1,366 @@
+# Beyond Bicubic: a beginner-to-advanced guide to image super-resolution
+# Local preview:  pip install -r requirements.txt && mkdocs serve
+# Deployment:     push to `main`; .github/workflows/deploy.yml builds and publishes to GitHub Pages.
+
+site_name: Beyond Bicubic
+site_description: >-
+  A beginner-to-advanced guide to image super-resolution, from sampling theory and
+  interpolation to CNNs, transformers, and diffusion models.
+# These four are filled in automatically by the GitHub Actions workflow. Locally they are unset,
+# which simply hides the repository link and the "edit this page" button.
+site_url: !ENV SITE_URL
+repo_url: !ENV REPO_URL
+repo_name: !ENV REPO_NAME
+edit_uri: !ENV [EDIT_URI, ""]
+copyright: Beyond Bicubic · open study notes on image super-resolution
+
+theme:
+  name: material
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme)"
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Follow the system theme
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.path
+    - navigation.prune
+    - navigation.footer
+    - navigation.top
+    - navigation.tracking
+    - navigation.instant
+    - navigation.instant.progress
+    - search.suggest
+    - search.highlight
+    - search.share
+    - toc.follow
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+    - content.action.edit
+
+plugins:
+  - search
+  - glightbox:
+      skip_classes:
+        - no-lightbox
+  - git-revision-date-localized:
+      # "Last updated" dates need the git history, so they are only computed in CI.
+      enabled: !ENV [CI, false]
+      type: date
+      fallback_to_build_date: true
+      exclude:
+        - index.md
+
+hooks:
+  - hooks/progress.py
+
+watch:
+  - hooks
+  - includes
+
+extra:
+  status:
+    planned: Planned
+    draft: Draft, notes in progress
+    done: Complete
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+  - javascripts/extra.js
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.snippets:
+      auto_append:
+        - includes/abbreviations.md
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+# The navigation mirrors the syllabus. To add a page: create the .md file, then add one line here.
+nav:
+  - Home: index.md
+  - "Start Here":
+      - 00-start-here/index.md
+      - "Chapter 0 · The problem":
+          - "0.1 What is super-resolution?": 00-start-here/01-problem-statement.md
+          - "0.2 A short history": 00-start-here/02-history.md
+          - "0.3 Toolkit & running examples": 00-start-here/03-toolkit.md
+      - "Plan your study":
+          - "Roadmap & reading tracks": 00-start-here/roadmap.md
+          - "Full syllabus": 00-start-here/syllabus.md
+          - "Progress": 00-start-here/progress.md
+          - "Study log": 00-start-here/study-log.md
+  - "Foundations":
+      - "Part I · Image formation":
+          - 01-image-formation/index.md
+          - "1. Images as sampled signals": 01-image-formation/01-images-as-signals.md
+          - "2. Sampling, aliasing & blur": 01-image-formation/02-sampling-aliasing-blur.md
+          - "3. The forward degradation model": 01-image-formation/03-degradation-model.md
+          - "4. The inverse problem & taxonomy": 01-image-formation/04-inverse-problem.md
+      - "Part II · Classical methods":
+          - 02-classical/index.md
+          - "5. Interpolation":
+              - 02-classical/05-interpolation/index.md
+              - "5.1 Nearest & bilinear": 02-classical/05-interpolation/01-nearest-bilinear.md
+              - "5.2 Bicubic": 02-classical/05-interpolation/02-bicubic.md
+              - "5.3 Lanczos, splines & sinc": 02-classical/05-interpolation/03-lanczos-splines.md
+              - "5.4 Edge-directed interpolation": 02-classical/05-interpolation/04-edge-directed.md
+          - "6. Measuring quality: PSNR & SSIM": 02-classical/06-first-metrics.md
+          - "7. Multi-frame reconstruction": 02-classical/07-multiframe-reconstruction.md
+          - "8. Spatial-domain reconstruction":
+              - 02-classical/08-spatial-reconstruction/index.md
+              - "8.1 Iterative back-projection": 02-classical/08-spatial-reconstruction/01-ibp.md
+              - "8.2 Projection onto convex sets": 02-classical/08-spatial-reconstruction/02-pocs.md
+              - "8.3 MAP estimation & regularization": 02-classical/08-spatial-reconstruction/03-map-regularization.md
+              - "8.4 Robust multi-frame SR": 02-classical/08-spatial-reconstruction/04-robust-multiframe.md
+              - "8.5 Motion-free reconstruction": 02-classical/08-spatial-reconstruction/05-motion-free.md
+          - "9. Priors & the limits of reconstruction": 02-classical/09-priors-and-limits.md
+          - "10. Example-based SR":
+              - 02-classical/10-example-based/index.md
+              - "10.1 Example-based SR (Freeman)": 02-classical/10-example-based/01-freeman-markov.md
+              - "10.2 Neighbor embedding": 02-classical/10-example-based/02-neighbor-embedding.md
+              - "10.3 Internal self-similarity": 02-classical/10-example-based/03-self-similarity.md
+          - "11. Sparse coding & regression":
+              - 02-classical/11-sparse-coding-regression/index.md
+              - "11.1 Sparse coding": 02-classical/11-sparse-coding-regression/01-sparse-coding.md
+              - "11.2 ANR & A+": 02-classical/11-sparse-coding-regression/02-anr-aplus.md
+              - "11.3 Super-resolution forests": 02-classical/11-sparse-coding-regression/03-sr-forests.md
+              - "11.4 RAISR": 02-classical/11-sparse-coding-regression/04-raisr.md
+  - "Deep Learning":
+      - "Part III · Deep learning foundations":
+          - 03-dl-foundations/index.md
+          - "12. Neural networks in one chapter": 03-dl-foundations/12-neural-networks.md
+          - "13. CNN concepts SR uses": 03-dl-foundations/13-cnn-concepts.md
+          - "14. Training an SR model": 03-dl-foundations/14-training.md
+          - "15. Where & how to upsample": 03-dl-foundations/15-upsampling-layers.md
+      - "Part IV · CNN architectures":
+          - 04-cnn-architectures/index.md
+          - "16. SRCNN": 04-cnn-architectures/16-srcnn.md
+          - "17. Deeper & faster CNNs":
+              - 04-cnn-architectures/17-deeper-faster/index.md
+              - "17.1 VDSR": 04-cnn-architectures/17-deeper-faster/01-vdsr.md
+              - "17.2 Recursive networks": 04-cnn-architectures/17-deeper-faster/02-recursive.md
+              - "17.3 FSRCNN": 04-cnn-architectures/17-deeper-faster/03-fsrcnn.md
+              - "17.4 ESPCN": 04-cnn-architectures/17-deeper-faster/04-espcn.md
+          - "18. Residual & dense backbones":
+              - 04-cnn-architectures/18-residual-dense/index.md
+              - "18.1 SRResNet": 04-cnn-architectures/18-residual-dense/01-srresnet.md
+              - "18.2 EDSR & MDSR": 04-cnn-architectures/18-residual-dense/02-edsr-mdsr.md
+              - "18.3 RDN": 04-cnn-architectures/18-residual-dense/03-rdn.md
+          - "19. Attention inside CNNs":
+              - 04-cnn-architectures/19-attention-cnns/index.md
+              - "19.1 RCAN": 04-cnn-architectures/19-attention-cnns/01-rcan.md
+              - "19.2 SAN & HAN": 04-cnn-architectures/19-attention-cnns/02-san-han.md
+              - "19.3 Non-local attention": 04-cnn-architectures/19-attention-cnns/03-non-local.md
+          - "20. Progressive & feedback networks":
+              - 04-cnn-architectures/20-progressive-feedback/index.md
+              - "20.1 LapSRN": 04-cnn-architectures/20-progressive-feedback/01-lapsrn.md
+              - "20.2 DBPN": 04-cnn-architectures/20-progressive-feedback/02-dbpn.md
+              - "20.3 SRFBN": 04-cnn-architectures/20-progressive-feedback/03-srfbn.md
+          - "21. Lightweight & mobile SR":
+              - 04-cnn-architectures/21-lightweight/index.md
+              - "21.1 CARN": 04-cnn-architectures/21-lightweight/01-carn.md
+              - "21.2 Feature distillation family": 04-cnn-architectures/21-lightweight/02-distillation.md
+              - "21.3 Re-parameterization": 04-cnn-architectures/21-lightweight/03-reparameterization.md
+              - "21.4 SAFMN, SPAN & beyond": 04-cnn-architectures/21-lightweight/04-modern-efficient.md
+      - "Part V · Data, metrics & evaluation":
+          - 05-evaluation/index.md
+          - "22. Datasets & benchmarks": 05-evaluation/22-datasets.md
+          - "23. Quality metrics in depth": 05-evaluation/23-metrics.md
+          - "24. A reproducible protocol": 05-evaluation/24-protocol.md
+  - "Modern SR":
+      - "Part VI · Perceptual & real-world SR":
+          - 06-perceptual-real-world/index.md
+          - "25. Why PSNR-optimal looks blurry": 06-perceptual-real-world/25-perception-distortion.md
+          - "26. Perceptual losses & GANs":
+              - 06-perceptual-real-world/26-perceptual-gans/index.md
+              - "26.1 Perceptual & texture losses": 06-perceptual-real-world/26-perceptual-gans/01-perceptual-loss.md
+              - "26.2 SRGAN": 06-perceptual-real-world/26-perceptual-gans/02-srgan.md
+              - "26.3 ESRGAN": 06-perceptual-real-world/26-perceptual-gans/03-esrgan.md
+              - "26.4 Taming GAN artifacts": 06-perceptual-real-world/26-perceptual-gans/04-taming-artifacts.md
+          - "27. Blind SR":
+              - 06-perceptual-real-world/27-blind-sr/index.md
+              - "27.1 SRMD": 06-perceptual-real-world/27-blind-sr/01-srmd.md
+              - "27.2 ZSSR": 06-perceptual-real-world/27-blind-sr/02-zssr.md
+              - "27.3 Kernel estimation": 06-perceptual-real-world/27-blind-sr/03-kernel-estimation.md
+              - "27.4 Degradation representations": 06-perceptual-real-world/27-blind-sr/04-degradation-representations.md
+          - "28. Modeling real degradations":
+              - 06-perceptual-real-world/28-real-degradations/index.md
+              - "28.1 BSRGAN": 06-perceptual-real-world/28-real-degradations/01-bsrgan.md
+              - "28.2 Real-ESRGAN": 06-perceptual-real-world/28-real-degradations/02-real-esrgan.md
+              - "28.3 Kernel & noise injection": 06-perceptual-real-world/28-real-degradations/03-kernel-noise-injection.md
+          - "29. Other formulations":
+              - 06-perceptual-real-world/29-other-formulations/index.md
+              - "29.1 Capturing real pairs": 06-perceptual-real-world/29-other-formulations/01-real-pairs.md
+              - "29.2 Unpaired learning": 06-perceptual-real-world/29-other-formulations/02-unpaired.md
+              - "29.3 Plug-and-play & unfolding": 06-perceptual-real-world/29-other-formulations/03-pnp-unfolding.md
+          - "30. Generative priors before diffusion":
+              - 06-perceptual-real-world/30-generative-priors/index.md
+              - "30.1 PULSE & GLEAN": 06-perceptual-real-world/30-generative-priors/01-gan-priors.md
+              - "30.2 Codebook priors": 06-perceptual-real-world/30-generative-priors/02-codebook-priors.md
+      - "Part VII · Transformers & beyond":
+          - 07-transformers/index.md
+          - "31. Attention from first principles": 07-transformers/31-attention-basics.md
+          - "32. IPT & SwinIR":
+              - 07-transformers/32-ipt-swinir/index.md
+              - "32.1 IPT": 07-transformers/32-ipt-swinir/01-ipt.md
+              - "32.2 SwinIR": 07-transformers/32-ipt-swinir/02-swinir.md
+          - "33. HAT & interpretability":
+              - 07-transformers/33-hat-lam/index.md
+              - "33.1 Local attribution maps": 07-transformers/33-hat-lam/01-lam.md
+              - "33.2 HAT": 07-transformers/33-hat-lam/02-hat.md
+          - "34. The SR transformer family":
+              - 07-transformers/34-transformer-family/index.md
+              - "34.1 Efficient transformers": 07-transformers/34-transformer-family/01-efficient.md
+              - "34.2 CAT, DAT & ART": 07-transformers/34-transformer-family/02-cat-dat-art.md
+              - "34.3 SRFormer & GRL": 07-transformers/34-transformer-family/03-srformer-grl.md
+              - "34.4 DRCT & ATD": 07-transformers/34-transformer-family/04-drct-atd.md
+          - "35. State-space models": 07-transformers/35-state-space-models.md
+      - "Part VIII · Generative SR":
+          - 08-generative/index.md
+          - "36. SR as sampling: flows": 08-generative/36-flows-diverse-sr.md
+          - "37. Diffusion models from scratch": 08-generative/37-diffusion-basics.md
+          - "38. Conditional diffusion SR":
+              - 08-generative/38-diffusion-sr/index.md
+              - "38.1 SR3": 08-generative/38-diffusion-sr/01-sr3.md
+              - "38.2 SRDiff": 08-generative/38-diffusion-sr/02-srdiff.md
+          - "39. Training-free diffusion solvers":
+              - 08-generative/39-zero-shot-diffusion/index.md
+              - "39.1 ILVR": 08-generative/39-zero-shot-diffusion/01-ilvr.md
+              - "39.2 DDRM & DDNM": 08-generative/39-zero-shot-diffusion/02-ddrm-ddnm.md
+              - "39.3 DPS": 08-generative/39-zero-shot-diffusion/03-dps.md
+          - "40. Text-to-image priors":
+              - 08-generative/40-t2i-priors/index.md
+              - "40.1 StableSR": 08-generative/40-t2i-priors/01-stablesr.md
+              - "40.2 DiffBIR": 08-generative/40-t2i-priors/02-diffbir.md
+              - "40.3 PASD & SeeSR": 08-generative/40-t2i-priors/03-semantic-guidance.md
+              - "40.4 SUPIR": 08-generative/40-t2i-priors/04-supir.md
+          - "41. Fewer steps":
+              - 08-generative/41-fast-diffusion/index.md
+              - "41.1 ResShift": 08-generative/41-fast-diffusion/01-resshift.md
+              - "41.2 SinSR": 08-generative/41-fast-diffusion/02-sinsr.md
+              - "41.3 OSEDiff": 08-generative/41-fast-diffusion/03-osediff.md
+              - "41.4 TSD-SR & other one-step models": 08-generative/41-fast-diffusion/04-one-step-family.md
+          - "42. Diffusion transformers & control":
+              - 08-generative/42-dit-controllable/index.md
+              - "42.1 DiT4SR": 08-generative/42-dit-controllable/01-dit4sr.md
+              - "42.2 ODTSR": 08-generative/42-dit-controllable/02-odtsr.md
+          - "43. Hallucination & uncertainty": 08-generative/43-hallucination-uncertainty.md
+  - "Beyond":
+      - "Part IX · Arbitrary scale & domains":
+          - 09-specialized/index.md
+          - "44. Arbitrary-scale SR":
+              - 09-specialized/44-arbitrary-scale/index.md
+              - "44.1 Meta-SR & ArbSR": 09-specialized/44-arbitrary-scale/01-meta-sr-arbsr.md
+              - "44.2 LIIF": 09-specialized/44-arbitrary-scale/02-liif.md
+              - "44.3 After LIIF": 09-specialized/44-arbitrary-scale/03-after-liif.md
+              - "44.4 Gaussian-splatting SR": 09-specialized/44-arbitrary-scale/04-gaussian-splatting.md
+          - "45. Reference-based SR": 09-specialized/45-reference-based.md
+          - "46. Faces": 09-specialized/46-faces.md
+          - "47. Text & documents": 09-specialized/47-text-documents.md
+          - "48. Remote sensing": 09-specialized/48-remote-sensing.md
+          - "49. Medical & scientific imaging": 09-specialized/49-medical-scientific.md
+          - "50. Depth, thermal, stereo & more": 09-specialized/50-other-modalities.md
+          - "51. Task-driven SR": 09-specialized/51-task-driven.md
+      - "Part X · Burst, video & deployment":
+          - 10-video-deployment/index.md
+          - "52. Burst & multi-frame SR":
+              - 10-video-deployment/52-burst/index.md
+              - "52.1 Handheld multi-frame SR": 10-video-deployment/52-burst/01-handheld.md
+              - "52.2 Deep burst SR": 10-video-deployment/52-burst/02-deep-burst.md
+          - "53. Video SR":
+              - 10-video-deployment/53-video/index.md
+              - "53.1 Sliding-window methods": 10-video-deployment/53-video/01-sliding-window.md
+              - "53.2 Recurrent methods": 10-video-deployment/53-video/02-recurrent.md
+              - "53.3 Video transformers": 10-video-deployment/53-video/03-video-transformers.md
+              - "53.4 Real-world & generative VSR": 10-video-deployment/53-video/04-real-world-vsr.md
+          - "54. Real-time upscaling": 10-video-deployment/54-real-time-upscaling.md
+          - "55. Deployment": 10-video-deployment/55-deployment.md
+      - "Part XI · Synthesis":
+          - 11-synthesis/index.md
+          - "56. Capstone project": 11-synthesis/56-capstone.md
+          - "57. Trust & ethics": 11-synthesis/57-trust-ethics.md
+          - "58. Open problems": 11-synthesis/58-open-problems.md
+          - "59. How to read SR papers": 11-synthesis/59-reading-papers.md
+  - "Reference":
+      - appendix/index.md
+      - "Math refresher": appendix/math-refresher.md
+      - "Notation": appendix/notation.md
+      - "Glossary": appendix/glossary.md
+      - "Architecture atlas": appendix/architecture-atlas.md
+      - "Benchmark recipes": appendix/benchmark-recipes.md
+      - "Troubleshooting": appendix/troubleshooting.md
+      - "Exercise solutions": appendix/exercise-solutions.md
+      - "Reading list": appendix/reading-list.md
+      - "Resources": appendix/resources.md
+      - "Style guide": appendix/style-guide.md

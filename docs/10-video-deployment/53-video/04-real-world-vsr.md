@@ -1,0 +1,59 @@
+---
+description: "How do we restore real, compressed videos and keep generated detail stable over time?"
+status: planned
+---
+
+# Real-world and generative video SR
+
+**Guiding question.** How do we restore real, compressed videos and keep generated detail stable over time?
+{ .guiding-question }
+
+!!! abstract "At a glance"
+
+    - **Builds on:** [53.2 Recurrent methods](02-recurrent.md) · [40. Text-to-image priors](../../08-generative/40-t2i-priors/index.md)
+    - **Where the detail comes from:** A learned generative prior that samples plausible detail, which may not match the true scene.
+
+## Learning goals
+
+- Temporal coherence for GANs (TecoGAN) and the trade-offs of real-world VSR (RealBasicVSR).
+- Diffusion-based VSR: Upscale-A-Video and motion-guided latent diffusion (MGLD-VSR).
+- Text-to-video priors (STAR) and diffusion-transformer video restoration (SeedVR, SeedVR2).
+
+## Primary reading
+
+- **Chu et al.** (ACM TOG 2020) — [*Learning Temporal Coherence via Self-Supervision for GAN-based Video Generation*](https://arxiv.org/abs/1811.09393)
+- **Chan et al.** (CVPR 2022) — [*Investigating Tradeoffs in Real-World Video Super-Resolution*](https://arxiv.org/abs/2111.12704)
+- **Zhou et al.** (CVPR 2024) — [*Upscale-A-Video: Temporal-Consistent Diffusion Model for Real-World Video Super-Resolution*](https://arxiv.org/abs/2312.06640)
+- **Yang et al.** (ECCV 2024) — [*Motion-Guided Latent Diffusion for Temporally Consistent Real-world Video Super-resolution*](https://arxiv.org/abs/2312.00853)
+- **Xie et al.** (ICCV 2025) — [*STAR: Spatial-Temporal Augmentation with Text-to-Video Models for Real-World Video Super-Resolution*](https://arxiv.org/abs/2501.02976)
+- **Wang et al.** (CVPR 2025) — [*SeedVR: Seeding Infinity in Diffusion Transformer Towards Generic Video Restoration*](https://arxiv.org/abs/2501.01320)
+- **Wang et al.** (ICLR 2026) — [*SeedVR2: One-Step Video Restoration via Diffusion Adversarial Post-Training*](https://arxiv.org/abs/2506.05301)
+
+<!--
+WRITING SCAFFOLD (invisible on the website)
+1. When you start this page, change `status: planned` to `status: draft` in the front matter.
+2. Move the sections you need above this comment and fill them in. Delete the ones you don't need.
+3. When the page is finished, set `status: done` and add an entry to the study log.
+
+## Why it matters
+
+## The idea in plain language
+
+## How it works
+Inputs and outputs, assumptions, processing flow. Equations or tensor shapes.
+
+## Worked example
+
+## Minimal code
+
+## Strengths and failure modes
+
+## Quick check
+1.
+2.
+3.
+
+## Where does the detail come from?
+
+## Notes and open questions
+-->
