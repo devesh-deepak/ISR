@@ -46,7 +46,7 @@ The complete outline: 12 parts (0 and I–XI), 60 chapters, 4 beginner lessons, 
 - If the first model is SRCNN, reuse the bicubic image as its input. Introduce PixelShuffle later, with ESPCN.
 - Compare with bicubic visually and with PSNR, using the reporting habits from Lesson 3, and evaluate on a held-out image.
 - Try one real photo without a reference. Without an aligned original, discuss visible artifacts and whether the new detail looks plausible.
-- When you publish this lesson, rewrite the end of Lesson 3 ("You've finished the available lessons") into a Next block that points here. The home page lists the lesson automatically.
+- When you publish this lesson, rewrite the end of Lesson 3 ("You've finished the available lessons") into a Next block that points here. The home page lists the lesson automatically; add `needs:` (for example "Python and PyTorch") and `time:` (for example "20 min") to the front matter to show them there.
 
 **Read.** [Dong et al. (TPAMI 2016)](https://arxiv.org/abs/1501.00092) · [Shi et al. (CVPR 2016)](https://arxiv.org/abs/1609.05158)
 

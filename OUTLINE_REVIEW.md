@@ -168,3 +168,28 @@ Not adopted:
 - **Making Lesson 1 the home page.** A short index serves new and returning readers alike, and it grows with the
   course without moving Lesson 1 again.
 - **Keeping the previous text font.** One review asked to keep it; the new design replaced it.
+
+## Home page revision (v2.3)
+
+Two reviews of the new home page found it calm but without a way in: no button was visible without scrolling, and the
+introduction sounded like a short resizing tutorial rather than a course. Changes made in response:
+
+| Finding | Change |
+| --- | --- |
+| No action on the first screen; the first lesson link sat 760–860 pixels down | A "Start Lesson 1" button and a "Browse lessons" button under the introduction, with "Lesson 1 takes about 10 minutes and needs only a browser." Both are visible without scrolling on a 320-pixel phone and a 1366 × 768 laptop |
+| The introduction undersold the course | Two sentences: what the first lessons do, then where the course goes (CNNs, transformers, and diffusion models) |
+| The whisker crops were small, and their caption explained instead of asking | Crops at 240 pixels (3×, sharp), with one question: "Look at the whiskers in the lower left. Which image still shows the fine strands?" |
+| Nothing showed what each lesson needs or how long it takes | Each lesson in the list shows both, for example "Python and Pillow · 15 min", from the new front matter fields `needs:` and `time:` |
+| No sign of what comes after Lesson 3 | A short "Where the course goes" section: the core course and the advanced topics, and a button to the full course plan |
+| The lesson number 1 (white on terracotta, 3.1:1) and the "Start here" badge (4.0:1) failed contrast | The number is ink on terracotta (5.9:1). The badge is gone, since the button now marks where to start. Accent text is darker (`#a5492b`, 5.9:1 on white) |
+| The title wrapped to three lines on phones | Title at 2.4em on larger screens and 2em on phones: two lines from 390 pixels up |
+
+Not adopted:
+
+- **A "Jump to Python" button to Lesson 2.** "Browse lessons" jumps to the list instead. It also serves returning
+  readers, and the list shows what each lesson needs, so readers who want code pick Lesson 2 there.
+- **The comparison slider on the home page.** It opens Lesson 1, one click away; showing it twice in a row repeats
+  the same moment. The home page keeps the larger crops.
+- **A new title.** "Image super-resolution for beginners" names the audience; the introduction now promises the rest.
+- **A starter zip of lesson files.** Lessons 2 and 3 use two images each, downloaded where they are needed. A zip is
+  worth adding when later lessons bring model weights and more files.

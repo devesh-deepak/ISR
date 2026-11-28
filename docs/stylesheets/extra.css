@@ -10,7 +10,7 @@
 :root {
   --bb-serif: "Newsreader", "Source Serif 4", Georgia, "Times New Roman", serif;
   --bb-clay: #d97757;          /* accent for marks, rules, and badges */
-  --bb-clay-strong: #ba5b3c;   /* accent for text on white (4.5:1) */
+  --bb-clay-strong: #a5492b;   /* accent for text on light backgrounds (5.9:1 on white) */
   --bb-text: 0.82rem;          /* body text */
   --bb-text-small: 0.75rem;    /* captions, callouts, tables, notes */
   --bb-prose: 27rem;           /* about 74 characters per line of body text */
@@ -421,15 +421,33 @@
 
 /* ---------------------------------------------------------------- home page */
 .md-typeset .bb-hero h1 {
-  font-size: 2.3em;
+  font-size: 2em;
   letter-spacing: -0.02em;
   margin: 0.3em 0 0.4em;
 }
 
 @media screen and (min-width: 45em) {
   .md-typeset .bb-hero h1 {
-    font-size: 2.75em;
+    font-size: 2.4em;
   }
+}
+
+/* A row of buttons and links, such as the home page's way in */
+.md-typeset .bb-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.1rem;
+  margin-bottom: 0.8em;
+  margin-top: 1.3em;
+}
+
+.md-typeset .bb-actions .md-button {
+  margin: 0;
+}
+
+.md-typeset .bb-hero .bb-note {
+  margin-top: 0;
 }
 
 .md-typeset .bb-lessons ol {
@@ -468,21 +486,17 @@
   width: 1.6rem;
 }
 
+/* Ink on terracotta (5.9:1): white on it would be only 3.1:1 */
 .md-typeset .bb-lessons ol li:first-child::before {
   background-color: var(--bb-clay);
   border-color: var(--bb-clay);
-  color: #ffffff;
+  color: #141413;
 }
 
-.md-typeset .bb-tag {
-  background-color: var(--md-accent-fg-color--transparent);
-  border-radius: 999px;
-  color: var(--md-accent-fg-color);
-  font-size: 0.68rem;
-  font-weight: 600;
-  margin-left: 0.4em;
-  padding: 0.1em 0.55em;
-  white-space: nowrap;
+/* What a lesson needs and how long it takes (front matter `needs:` and `time:`) */
+.md-typeset .bb-meta {
+  color: var(--md-default-fg-color--light);
+  font-size: var(--bb-text-small);
 }
 
 .md-typeset .bb-links {

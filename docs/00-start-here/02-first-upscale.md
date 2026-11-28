@@ -1,6 +1,8 @@
 ---
 description: "Enlarge a small image four times with bicubic interpolation in a few lines of Python, and see what it can and cannot do."
 status: done
+needs: Python and Pillow       # shown with the lesson on the home page
+time: 15 min
 hide:
   - footer
 ---

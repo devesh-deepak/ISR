@@ -1,6 +1,8 @@
 ---
 description: "Score an enlargement against the original with PSNR, and learn what the number does and does not tell you."
 status: done
+needs: Python, Pillow, and NumPy       # shown with the lesson on the home page
+time: 20 min
 hide:
   - footer
 ---

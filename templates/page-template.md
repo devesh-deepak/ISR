@@ -1,6 +1,9 @@
 ---
 description: "One sentence: what the reader will learn or do on this page."
 status: draft      # planned | draft | done. Only `done` pages are published.
+# Start-here lessons only: shown under the lesson on the home page.
+# needs: Python and Pillow
+# time: 15 min
 hide:
   - footer         # lessons end with one Next block instead of the footer link
 ---

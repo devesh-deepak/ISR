@@ -72,7 +72,8 @@ mkdocs.yml                       site configuration and the full navigation
 ## Adding a page
 
 Copy `templates/page-template.md` into the right folder under `docs/`, then add one line for it under `nav:` in
-`mkdocs.yml`. It stays private until its status is `done`.
+`mkdocs.yml`. It stays private until its status is `done`. A Start-here lesson also sets `needs:` and `time:` in its
+front matter (for example `needs: Python and Pillow` and `time: 15 min`); the home page shows them under the lesson.
 
 ## Good to know
 

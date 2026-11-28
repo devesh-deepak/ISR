@@ -13,7 +13,7 @@ Author view: `mkdocs serve` (or `BB_PREVIEW=1 mkdocs build`) shows every page, w
 the `!!! plan` boxes, and the progress views. Plan boxes are author notes and are removed from the published site.
 
 Markers (an HTML comment on a line of its own) that this hook replaces with generated Markdown:
-  progress:lessons  the Start-here lessons (home page)
+  progress:lessons  the Start-here lessons (home page), each with its `needs:` and `time:` front matter if set
   progress:plan     every part and chapter; unpublished titles in grey (course plan)
   progress:here     the pages below the current part or chapter (landing pages)
   progress:summary  progress bar and next page (author progress page)
@@ -121,9 +121,10 @@ def _lessons(from_uri: str) -> str:
             continue
         icon = f"{ICON[_status[uri]]} " if _author_view else ""
         title = re.sub(r"^Lesson \d+ · ", "", _label(page))
-        tag = ' <span class="bb-tag">Start here</span>' if not lines else ""
-        lines.append(f"1. {icon}**[{title}]({_rel(uri, from_uri)})**{tag}  \n"
-                     f'   <span class="bb-desc">{_desc(uri)}</span>')
+        # Optional front matter: what the lesson needs and how long it takes, e.g. "Python and Pillow · 15 min".
+        info = " · ".join(str(_meta[uri][key]).strip() for key in ("needs", "time") if _meta.get(uri, {}).get(key))
+        entry = f"1. {icon}**[{title}]({_rel(uri, from_uri)})**  \n   <span class=\"bb-desc\">{_desc(uri)}</span>"
+        lines.append(entry + (f'  \n   <span class="bb-meta">{info}</span>' if info else ""))
     return "\n".join(['<div class="bb-lessons" markdown>', ""] + lines + ["", "</div>"]) if lines else ""
 
 

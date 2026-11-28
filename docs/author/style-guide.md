@@ -18,12 +18,14 @@ Every component below shows its source, then the result. The blank lesson templa
 
 Readers should meet the title, a two-sentence lead, and then the first example or action. Add `hide: [footer]` to a
 lesson's front matter and end it with one Next block. Keep "Before this" only when the page needs a file or an idea
-from an earlier one.
+from an earlier one. Start-here lessons also set `needs:` and `time:`, which the home page shows under the lesson.
 
 ```markdown
 ---
 description: "Enlarge a small image four times with bicubic interpolation."
 status: done
+needs: Python and Pillow
+time: 15 min
 hide:
   - footer
 ---

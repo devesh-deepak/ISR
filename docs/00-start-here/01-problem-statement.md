@@ -1,6 +1,8 @@
 ---
 description: "See what a small image loses when it is enlarged, and why several originals can produce the same small image."
 status: done
+needs: Browser only       # shown with the lesson on the home page
+time: 10 min
 hide:
   - footer
 ---
