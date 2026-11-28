@@ -86,7 +86,7 @@ def _item(page: Page, from_uri: str, with_desc: bool = False) -> str:
     uri = page.file.src_uri
     label = _label(page)
     visible = _author_view or uri in _published
-    text = f"[{label}]({_rel(uri, from_uri)})" if visible else f'<span class="bb-soon" title="Not published yet">{label}</span>'
+    text = f"[{label}]({_rel(uri, from_uri)})" if visible else f'<span class="bb-soon">{label}</span>'
     if _author_view:
         text = f"{ICON.get(_status.get(uri), ICON['author'])} {text}"
     desc = _desc(uri) if with_desc else ""
@@ -120,7 +120,10 @@ def _lessons(from_uri: str) -> str:
         if not (_author_view or uri in _published):
             continue
         icon = f"{ICON[_status[uri]]} " if _author_view else ""
-        lines.append(f"- {icon}**[{_label(page)}]({_rel(uri, from_uri)})**  \n  {_desc(uri)}")
+        title = re.sub(r"^Lesson \d+ · ", "", _label(page))
+        tag = ' <span class="bb-tag">Start here</span>' if not lines else ""
+        lines.append(f"1. {icon}**[{title}]({_rel(uri, from_uri)})**{tag}  \n"
+                     f'   <span class="bb-desc">{_desc(uri)}</span>')
     return "\n".join(['<div class="bb-lessons" markdown>', ""] + lines + ["", "</div>"]) if lines else ""
 
 
@@ -144,11 +147,19 @@ def _plan(from_uri: str) -> str:
                     lines += entries(children, depth + 1)
         return lines
 
+    upcoming = [p for p in _order
+                if p.file.src_uri in _status and p.file.src_uri not in _published
+                and not p.file.src_uri.startswith(("appendix/", AUTHOR_DIR))][:3]
+    # Both lists name unpublished pages; keep them out of search so searches land on real lessons.
     out = []
+    if upcoming:
+        out += ["## Coming up", "", '<div class="bb-outline" data-search-exclude="true" markdown>', ""]
+        out += ["- " + _item(p, from_uri) for p in upcoming] + ["", "</div>", ""]
+    out += ["## Full outline", "", '<div class="bb-outline" data-search-exclude="true" markdown>', ""]
     for node in _tree:
         if node[0] != "section" or node[1] not in PLAN_GROUPS:
             continue
-        out += [f"## {node[1]}", ""]
+        out += [f"### {node[1]}", ""]
         if node[1] == "Start here":
             out += [line for line in entries(node[2], 0)] + [""]
             continue
@@ -163,6 +174,7 @@ def _plan(from_uri: str) -> str:
             if index is not None and (_author_view or index.file.src_uri in _published):
                 out += [f"    [Open this part]({_rel(index.file.src_uri, from_uri)})", ""]
             out += ["    " + line for line in entries(children[1:] if index is not None else children, 0)] + [""]
+    out += ["</div>", ""]
     return "\n".join(out)
 
 
@@ -339,7 +351,10 @@ def on_page_markdown(markdown, page, config, files):
                 return match.group(0)
             resolved = posixpath.normpath(posixpath.join(base, target))
             if resolved in _meta and resolved not in _published:
-                return f'<span class="bb-soon" title="Not published yet">{label}</span>'
+                grey = f'<span class="bb-soon">{label}</span>'
+                line = markdown[markdown.rfind("\n", 0, match.start()) + 1:match.start()]
+                in_list_or_table = re.match(r"\s*([-*+]|\d+\.|:|\|)\s", line) is not None
+                return grey if in_list_or_table else grey + ' <span class="bb-soon-note">(coming soon)</span>'
             return match.group(0)
 
         markdown = MD_LINK.sub(unlink, markdown)

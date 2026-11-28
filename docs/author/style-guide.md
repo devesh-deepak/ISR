@@ -4,35 +4,38 @@ description: "Writing components used in the course, with copy-ready source."
 
 # Style guide
 
-Every component below shows its source, then the result. The
-blank lesson template is `templates/page-template.md`.
+Every component below shows its source, then the result. The blank lesson template is `templates/page-template.md`.
 
 ## Publishing rules
 
 - `status: done` publishes a page. `planned` and `draft` pages appear only in `mkdocs serve`.
-- Links to unpublished pages turn into grey text on the published site, so you can link ahead freely.
+- Links to unpublished pages become grey text on the published site, with "(coming soon)" when they sit in running
+  text, so you can link ahead freely.
 - `!!! plan` boxes are author notes. They show in `mkdocs serve` and are removed from the published site.
 - Files in `docs/author/` are never published.
 
 ## Lesson opening
 
-Start with the plain-language answer, then one short prerequisite line.
+Readers should meet the title, a two-sentence lead, and then the first example or action. Add `hide: [footer]` to a
+lesson's front matter and end it with one Next block. Keep "Before this" only when the page needs a file or an idea
+from an earlier one.
 
 ```markdown
+---
+description: "Enlarge a small image four times with bicubic interpolation."
+status: done
+hide:
+  - footer
+---
+
 # Run your first upscale
 
-You will enlarge a 64 × 64 image to 256 × 256 with bicubic interpolation and compare it with the original.
+You will enlarge a 64 × 64 image to 256 × 256 and compare it with the original.
 { .bb-lead }
-
-**Before this:** [Lesson 1 · What is super-resolution?](../00-start-here/01-problem-statement.md)
-{ .bb-prereq }
 ```
 
-You will enlarge a 64 × 64 image to 256 × 256 with bicubic interpolation and compare it with the original.
+You will enlarge a 64 × 64 image to 256 × 256 and compare it with the original.
 { .bb-lead }
-
-**Before this:** [Lesson 1 · What is super-resolution?](../00-start-here/01-problem-statement.md)
-{ .bb-prereq }
 
 ## Plan box (author only)
 
@@ -44,91 +47,52 @@ You will enlarge a 64 × 64 image to 256 × 256 with bicubic interpolation and c
 !!! plan "Plan for this page"
     - Compare nearest, bilinear, and bicubic on the same crop.
 
-## Quick checks and further reading
+## Code and downloads
 
-Put self-checks right after the example they test, and papers at the very end, collapsed.
-
-```markdown
-??? question "Why can't bicubic restore the whiskers?"
-    The small image only keeps their average. Interpolation has nothing else to work with.
-
-??? note "Further reading"
-    - **Keys** (IEEE TASSP 1981) — [*Cubic convolution interpolation*](https://doi.org/10.1109/TASSP.1981.1163711)
-```
-
-??? question "Why can't bicubic restore the whiskers?"
-    The small image only keeps their average. Interpolation has nothing else to work with.
-
-??? note "Further reading"
-    - **Keys** (IEEE TASSP 1981) — [*Cubic convolution interpolation*](https://doi.org/10.1109/TASSP.1981.1163711)
-
-## Next step
-
-End every lesson by naming the next useful task.
-
-```markdown
-**Next →** [Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md): put a number on how close you got.
-{ .bb-next }
-```
-
-**Next →** [Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md): put a number on how close you got.
-{ .bb-next }
-
-## Math
-
-```markdown
-$$
-\mathrm{PSNR} = 10 \log_{10} \frac{\text{peak}^2}{\mathrm{MSE}}
-$$
-```
-
-$$
-\mathrm{PSNR} = 10 \log_{10} \frac{\text{peak}^2}{\mathrm{MSE}}
-$$
-
-## Code
-
-Keep beginner code under about 60 characters per line so it fits a phone screen, and show the expected output right after it.
+Keep lesson code in `docs/assets/code/` and include it, so the page and the download can never disagree. Keep lines
+under about 46 characters (38 inside a collapsible box) so they fit a phone without scrolling; on a laptop a
+block widens for lines of up to about 85 characters. Show the exact output right after the code.
 
 ````markdown
-```python title="upscale.py"
-from PIL import Image
+Save this as `upscale.py`, or [download it](../assets/code/upscale.py){ download="upscale.py" }:
 
-small = Image.open("cat-small.png")
-big = small.resize((256, 256), Image.Resampling.BICUBIC)
-print(big.size)
+```python title="upscale.py"
+;--8<-- "assets/code/upscale.py"
 ```
 ````
 
-```python title="upscale.py"
-from PIL import Image
+Remove the leading `;` in your page: it only stops this example from being included here.
 
-small = Image.open("cat-small.png")
-big = small.resize((256, 256), Image.Resampling.BICUBIC)
-print(big.size)
-```
+## Gallery
 
-## Figures
+Images side by side at the same crop and scale. Set `--item` to an exact multiple of the image size so pixels stay
+sharp. Galleries of three become a swipeable row on phones.
 
-Put images in `docs/assets/img/<topic>/`. Show compared images at the same crop and the same display size.
-
-```markdown
-<figure markdown="span">
-  ![Zone plate](../assets/img/lessons/zoneplate-hr.png){ width="256" }
-  <figcaption>A zone plate: the rings get finer away from the center.</figcaption>
+```html
+<figure class="bb-gallery bb-gallery--three" style="--item: 240px" markdown>
+<div class="bb-gallery__row" markdown>
+<div class="bb-gallery__item" markdown="span">![Nearest](../assets/img/lessons/cat-whiskers-nearest.png){ width="240" height="240" }<span class="bb-gallery__label">Nearest</span></div>
+<div class="bb-gallery__item" markdown="span">![Bicubic](../assets/img/lessons/cat-whiskers-bicubic.png){ width="240" height="240" }<span class="bb-gallery__label">Bicubic</span></div>
+<div class="bb-gallery__item" markdown="span">![Original](../assets/img/lessons/cat-whiskers-original.png){ width="240" height="240" }<span class="bb-gallery__label">Original</span></div>
+</div>
+<figcaption>The same 80 × 80 region, enlarged three times.</figcaption>
 </figure>
 ```
 
-<figure markdown="span">
-  ![Zone plate](../assets/img/lessons/zoneplate-hr.png){ width="256" }
-  <figcaption>A zone plate: the rings get finer away from the center.</figcaption>
+<figure class="bb-gallery bb-gallery--three" style="--item: 240px" markdown>
+<div class="bb-gallery__row" markdown>
+<div class="bb-gallery__item" markdown="span">![Nearest](../assets/img/lessons/cat-whiskers-nearest.png){ width="240" height="240" }<span class="bb-gallery__label">Nearest</span></div>
+<div class="bb-gallery__item" markdown="span">![Bicubic](../assets/img/lessons/cat-whiskers-bicubic.png){ width="240" height="240" }<span class="bb-gallery__label">Bicubic</span></div>
+<div class="bb-gallery__item" markdown="span">![Original](../assets/img/lessons/cat-whiskers-original.png){ width="240" height="240" }<span class="bb-gallery__label">Original</span></div>
+</div>
+<figcaption>The same 80 × 80 region, enlarged three times.</figcaption>
 </figure>
 
 ## Before and after comparison
 
-Drag the handle or use the arrow keys. Without JavaScript, readers see both images side by side, so the caption should
-name the left and right image. Both images need the `no-lightbox` class and the same size. The `src` paths are relative
-to the page's URL, which is one folder deeper than the Markdown file.
+Drag the handle or use the arrow keys. Without JavaScript, readers see both images side by side, so the caption names
+the left and right image; the script adds the drag instruction itself. Both images need the `no-lightbox` class and
+the same size. The `src` paths are relative to the page's URL, which is one folder deeper than the Markdown file.
 
 ```html
 <figure class="bb-compare" markdown="0">
@@ -138,7 +102,7 @@ to the page's URL, which is one folder deeper than the Markdown file.
     <img class="no-lightbox" src="../../assets/img/lessons/cat-original.png"
          alt="Original" data-label="Original" width="256" height="256">
   </div>
-  <figcaption>Left: bicubic ×4. Right: the original.</figcaption>
+  <figcaption><span>Left: bicubic ×4. Right: the original.</span></figcaption>
 </figure>
 ```
 
@@ -147,14 +111,47 @@ to the page's URL, which is one folder deeper than the Markdown file.
     <img class="no-lightbox" src="../../assets/img/lessons/cat-bicubic.png" alt="Bicubic enlargement" data-label="Bicubic ×4" width="256" height="256">
     <img class="no-lightbox" src="../../assets/img/lessons/cat-original.png" alt="Original" data-label="Original" width="256" height="256">
   </div>
-  <figcaption>Left: bicubic ×4. Right: the original.</figcaption>
+  <figcaption><span>Left: bicubic ×4. Right: the original.</span></figcaption>
 </figure>
 
-## Tables
+## Quick checks, next step, and further reading
 
-Keep tables to three or four short columns so they fit a phone screen.
+```markdown
+??? question "Why can't bicubic restore the whiskers?"
+    The small image only keeps their average. Interpolation has nothing else to work with.
 
-## Diagrams
+**Next →** [Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md): put a number on how close you got.
+{ .bb-next }
+
+??? note "Further reading"
+    - **Keys** (IEEE TASSP 1981) — [*Cubic convolution interpolation*](https://doi.org/10.1109/TASSP.1981.1163711)
+```
+
+??? question "Why can't bicubic restore the whiskers?"
+    The small image only keeps their average. Interpolation has nothing else to work with.
+
+**Next →** [Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md): put a number on how close you got.
+{ .bb-next }
+
+??? note "Further reading"
+    - **Keys** (IEEE TASSP 1981) — [*Cubic convolution interpolation*](https://doi.org/10.1109/TASSP.1981.1163711)
+
+## Math
+
+```markdown
+$$
+\mathrm{PSNR} = 10 \log_{10} \frac{\mathrm{peak}^2}{\mathrm{MSE}}
+$$
+```
+
+$$
+\mathrm{PSNR} = 10 \log_{10} \frac{\mathrm{peak}^2}{\mathrm{MSE}}
+$$
+
+## Tables and diagrams
+
+Keep tables to three or four short columns so they fit a phone screen. Put numbers that readers must read in HTML or
+Markdown text rather than inside an image, so they keep their size on small screens.
 
 ````markdown
 ```mermaid

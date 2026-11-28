@@ -11,4 +11,3 @@ Pages to keep open while you read.
 
 - [Reading list](reading-list.md) — every paper cited in the course, oldest first
 - [Resources](resources.md) — surveys, toolboxes, pretrained models, challenges, and courses
-- [Course plan](../00-start-here/course-plan.md) — every part and chapter of the course

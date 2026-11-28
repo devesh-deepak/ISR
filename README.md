@@ -43,6 +43,7 @@ mkdocs serve            # http://127.0.0.1:8000: every page, with plans, status 
 2. Set `status: draft` in that page's front matter. Its plan box lists what to cover.
 3. Write it with the structure in `templates/page-template.md`: the plain answer first, then an example to look at,
    something to try, a quick check, and the next step. The **Style guide** shows every component with copy-ready source.
+   Put lesson scripts in `docs/assets/code/` and include them in the page, so the page and the download always match.
 4. When it reads well on a phone, set `status: done` and add an entry to the study log.
 5. Commit and push: `git add -A && git commit -m "Lesson: 5.1 Nearest & bilinear" && git push`.
 
@@ -59,6 +60,9 @@ docs/
   appendix/                      reference: history, notation, glossary, reading list, resources
   author/                        author tools (never published)
   assets/img/                    images; lesson files readers download live in assets/img/lessons/
+  assets/code/                   lesson scripts, included in pages and offered as downloads
+  stylesheets/extra.css          the site's look: palette, fonts, layout, lesson components
+  javascripts/extra.js           comparison slider and keyboard access to scrolling regions
 hooks/publishing.py              publishing rules and progress views
 templates/page-template.md       blank lesson
 mkdocs.yml                       site configuration and the full navigation
@@ -75,6 +79,8 @@ Copy `templates/page-template.md` into the right folder under `docs/`, then add 
 - `requirements.txt` pins MkDocs below 2.0, because MkDocs 2.x is an incompatible rewrite.
 - Material for MkDocs reaches end of life on 5 May 2027 and receives security fixes until then; a built site keeps
   working afterwards. Its successor, Zensical, reads the same `mkdocs.yml`; only `hooks/publishing.py` would need porting.
+- The fonts are open-source and load from Google Fonts: Newsreader for titles, Hanken Grotesk for text, and
+  JetBrains Mono for code.
 - The lesson photo is "Chelsea the cat" by Stefan van der Walt (CC0), from the scikit-image sample images.
 - `OUTLINE_REVIEW.md` records how the outline evolved from the original draft
   (`Image_Super_Resolution_Web_Notes_Outline.md`).

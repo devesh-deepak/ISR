@@ -134,3 +134,37 @@ Changes made in response:
 Not adopted: one finding said `anchor_linenums` adds line numbers to every code block. It only affects blocks that
 already have line numbers, and none do; the unused setting was removed anyway. Where two findings disagreed on
 the track order, the pedagogical argument won: SRCNN enlarges with bicubic first, so PixelShuffle is taught after it.
+
+## Second revision after the site reviews (v2.2)
+
+A second pair of reviews measured the lessons on phones, tablets, and laptops. Changes made in response:
+
+| Finding | Change |
+| --- | --- |
+| Unclear whether the site needs a home page | A compact course index: title, one-line lead, a matching bicubic / original crop, the lessons as a numbered list (Lesson 1 marked "Start here"), what you need, and links to the course plan, glossary, and reference. No sidebar on the home page |
+| Text column too narrow for figures on laptops, but too wide on tablets | Text and tables keep about 74 characters per line at every width. Figures use a 40rem column. Code lines up with the text and widens, centered, only for long lines |
+| Three-image galleries shrank 256-pixel images to 109–176 pixels | Galleries show matching crops at an exact multiple of their size, with sharp pixels and links to the full images. On phones, a gallery of three becomes a row you swipe |
+| The comparison slider enlarged its images in the browser | Sharp pixels at 2× (512 pixels at most). The 64 × 64 input sits in the caption. The drag hint appears only when the slider works |
+| First action far down the page on phones | Two-sentence leads in the body color, tighter title spacing, and a cue above each figure. Lesson 3's lead previews the two scores it reproduces |
+| Diagram labels too small on phones | The pixel-averaging diagram is HTML with real text, described for screen readers |
+| Lessons repeated their next step; Lesson 3 ended on an unpublished lesson | One Next block per lesson and no theme footer. Lesson 3 ends with a task to try (score the cat's eye), a hidden answer, and the course plan |
+| Unpublished titles looked like broken links and filled search results | Grey text, with "(coming soon)" in running prose. The course plan shows the next three pages; unpublished titles are kept out of search |
+| Lesson 3's optional experiment was hard to follow | Marked optional; full images with the scored region boxed, then the scored centers at 4× with their scores |
+| Glossary entries pointed to lessons by number only | References to published lessons link to the section that explains the term |
+| Wording and code: averaging in Lesson 1, `pip` in Lesson 2, aligned images and identical images in Lesson 3 | Corrected. Scripts live in `docs/assets/code/`, are included in the pages, are offered as downloads, and fit a 360-pixel phone without scrolling. Each was run to confirm the printed output |
+| Links that relied on color, low-contrast code colors, an unnamed progress bar, scrolling regions out of keyboard reach | Underlined links, new code colors, no progress bar, focusable scrolling regions. axe-core reports no violations on any published page in light or dark mode |
+| 267 papers in one list | The reading list is grouped by topic, with a jump line and a "Good first reads" section |
+| The template did not match the lessons | Template and style guide updated: two-sentence lead, optional "Before this", included code, galleries, one Next block |
+
+The site also has a new look, at the author's request: white or near-black pages, thin rules, one terracotta
+accent, quiet callouts, and open fonts (Newsreader for titles, Hanken Grotesk for text, JetBrains Mono for code).
+
+Not adopted:
+
+- **Turning off `navigation.sections`.** The concern was that every part would expand as the course grows. Parts stay
+  collapsed until you open one (`navigation.expand` is off), and `navigation.prune` keeps each page's menu small.
+- **Body text at 0.85rem.** The other review measured 0.82rem as comfortable on phones, so the size stays; the line
+  height (1.7 → 1.65) and the measure changed instead.
+- **Making Lesson 1 the home page.** A short index serves new and returning readers alike, and it grows with the
+  course without moving Lesson 1 again.
+- **Keeping the previous text font.** One review asked to keep it; the new design replaced it.

@@ -21,7 +21,7 @@ theme:
   logo: assets/logo.svg
   favicon: assets/favicon.svg
   font:
-    text: Inter
+    text: Hanken Grotesk
     code: JetBrains Mono
   icon:
     repo: fontawesome/brands/github
@@ -56,7 +56,6 @@ theme:
     - navigation.top
     - navigation.tracking
     - navigation.instant
-    - navigation.instant.progress
     - toc.integrate
     - toc.follow
     - search.suggest
@@ -123,6 +122,11 @@ markdown_extensions:
       pygments_lang_class: true
   - pymdownx.inlinehilite
   - pymdownx.keys
+  - pymdownx.snippets:
+      # Lesson code lives in docs/assets/code/ and is included into the pages, so the code
+      # readers see and the file they download are always the same.
+      base_path: [docs]
+      check_paths: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid

@@ -1,30 +1,35 @@
 ---
 description: "One sentence: what the reader will learn or do on this page."
 status: draft      # planned | draft | done. Only `done` pages are published.
+hide:
+  - footer         # lessons end with one Next block instead of the footer link
 ---
 
 # What the reader will learn or do
 
-The plain-language answer in one or two sentences, before any detail.
+The plain-language answer in two short sentences. Readers should reach the first example or action right after this.
 { .bb-lead }
 
-**Before this:** [Previous lesson](../path/to/previous.md)
+<!-- Optional. Keep it only if this page needs a file or an idea from an earlier one:
+**Before this:** [Lesson N](../path/to/previous.md) makes the files you will use.
 { .bb-prereq }
+-->
 
 ## What to look for in the example
-<!-- Name this heading after the example, e.g. "Compare the diagonal edge". Show one figure or worked example
-     whose caption names the feature to inspect. Compared images: same crop, same display size. -->
+<!-- Name this heading after the example, e.g. "Compare the whiskers". Say what to look at above the figure.
+     Compared images: the same crop at the same size (see the gallery in the style guide). -->
 
 ## Try it
-<!-- Name this heading after the action, e.g. "Run bicubic upscaling". Give the inputs (downloadable),
-     one short script (lines under ~60 characters), and the exact expected output right after it. -->
+<!-- Name this heading after the action, e.g. "Run bicubic upscaling". Downloadable inputs; the script in
+     docs/assets/code/ (lines under ~46 characters, ~38 inside a collapsible box), included with the snippet syntax shown in the style guide;
+     the exact expected output right after it. -->
 
 ??? question "Quick check: …"
     The question in the title, the answer here.
 
 ## How it works
-<!-- Optional. Minimal math or tensor shapes, in short paragraphs. Explain a failure next to the example
-     that shows it. Introduce where the new detail comes from once, where the reader can see its effect. -->
+<!-- Optional. Minimal math or tensor shapes, in short paragraphs. Explain a failure next to the example that
+     shows it. Introduce where the new detail comes from once, where the reader can see its effect. -->
 
 ## Common pitfalls
 <!-- Optional. What goes wrong in practice. -->

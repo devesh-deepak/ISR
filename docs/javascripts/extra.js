@@ -1,16 +1,21 @@
-// Before/after image comparison.
+// Page enhancements for Beyond Bicubic.
 //
-// Markup (see the style guide):
-//   <figure class="bb-compare" markdown="0">
-//     <div class="bb-compare__stage">
-//       <img class="no-lightbox" src="…" alt="…" data-label="Bicubic ×4">   (left of the divider)
-//       <img class="no-lightbox" src="…" alt="…" data-label="Original">     (right of the divider)
-//     </div>
-//     <figcaption>Left: … Right: …</figcaption>
-//   </figure>
+// 1. Before/after comparison. Markup (see the style guide):
+//      <figure class="bb-compare" markdown="0">
+//        <div class="bb-compare__stage">
+//          <img class="no-lightbox" src="…" alt="…" data-label="Bicubic ×4">   (left of the divider)
+//          <img class="no-lightbox" src="…" alt="…" data-label="Original">     (right of the divider)
+//        </div>
+//        <figcaption>…</figcaption>
+//      </figure>
+//    Without JavaScript the two images sit side by side. With it, they are stacked, with labels and a handle that
+//    readers drag (mouse, pen, or touch) or move with the arrow keys. Vertical swipes still scroll the page.
 //
-// Without JavaScript the two images simply sit side by side. This script stacks them, adds labels and a handle,
-// and lets readers drag (mouse, pen, or touch) or use the arrow keys. Vertical swipes still scroll the page.
+// 2. Scrolling regions (wide code, tables, swipeable galleries) become keyboard-focusable, so keyboard users can
+//    scroll them too.
+//
+// 3. Screen-reader fixes for the theme's landmarks: names for the search dialog and for the navigation of a
+//    section that has its own index page, and no "navigation" landmark around each code block's copy button.
 (function () {
   var HANDLE_SVG =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" ' +
@@ -23,7 +28,7 @@
     return node;
   }
 
-  function enhance(figure) {
+  function enhanceComparison(figure) {
     var stage = figure.querySelector(".bb-compare__stage");
     var images = stage ? stage.querySelectorAll("img") : [];
     if (!stage || images.length < 2 || figure.classList.contains("bb-compare--js")) return;
@@ -47,6 +52,13 @@
     stage.appendChild(span("bb-compare__label bb-compare__label--left", leftLabel));
     stage.appendChild(span("bb-compare__label bb-compare__label--right", rightLabel));
     stage.appendChild(range);
+
+    // The instruction only makes sense once the slider works, so it is added here rather than in the page.
+    var caption = figure.querySelector("figcaption");
+    if (caption) {
+      var target = caption.querySelector("span") || caption;
+      target.appendChild(document.createTextNode(" Drag the handle, or select it and use the arrow keys."));
+    }
 
     function setPosition(percent) {
       var p = Math.max(0, Math.min(100, percent));
@@ -80,9 +92,48 @@
     setPosition(50);
   }
 
-  function init() {
-    document.querySelectorAll(".bb-compare").forEach(enhance);
+  function makeScrollRegionsFocusable() {
+    var selector = ".md-typeset pre > code, .md-typeset__scrollwrap, .bb-gallery__row";
+    document.querySelectorAll(selector).forEach(function (region) {
+      var scrolls = region.scrollWidth > region.clientWidth + 1;
+      if (scrolls && !region.hasAttribute("tabindex")) {
+        region.setAttribute("tabindex", "0");
+        if (!region.hasAttribute("aria-label")) {
+          var label = region.classList.contains("bb-gallery__row") ? "Images, scroll sideways" : "Scrollable content";
+          region.setAttribute("aria-label", label);
+          if (!region.hasAttribute("role")) region.setAttribute("role", "region");
+        }
+      }
+    });
   }
+
+  function nameLandmarks() {
+    var search = document.querySelector(".md-search[role='dialog']");
+    if (search && !search.hasAttribute("aria-label")) search.setAttribute("aria-label", "Search");
+    document.querySelectorAll("nav.md-nav[aria-labelledby]").forEach(function (nav) {
+      var label = document.getElementById(nav.getAttribute("aria-labelledby"));
+      var title = nav.querySelector(".md-nav__title");
+      if (label && !label.textContent.trim() && title && title.textContent.trim()) {
+        nav.removeAttribute("aria-labelledby");
+        nav.setAttribute("aria-label", title.textContent.trim());
+      }
+    });
+    document.querySelectorAll("nav.md-code__nav:not([role])").forEach(function (nav) {
+      nav.setAttribute("role", "none");
+    });
+  }
+
+  function init() {
+    document.querySelectorAll(".bb-compare").forEach(enhanceComparison);
+    makeScrollRegionsFocusable();
+    nameLandmarks();
+  }
+
+  var resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(makeScrollRegionsFocusable, 200);
+  });
 
   if (typeof document$ !== "undefined") {
     document$.subscribe(init); // Material's instant navigation

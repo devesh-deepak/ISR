@@ -16,6 +16,8 @@ The complete outline: 12 parts (0 and I–XI), 60 chapters, 4 beginner lessons, 
 - Understand why many different originals shrink to the same small image (two 2 × 2 patches that both average 100).
 - Name three sources of new detail: neighboring pixels, more photos of the scene, and learned knowledge of what images look like.
 
+**Read.** [Moser et al. (TPAMI 2023)](https://arxiv.org/abs/2209.13131)
+
 ### [Lesson 2 · Your first upscale](../00-start-here/02-first-upscale.md)
 
 **Q:** Enlarge a small image four times with bicubic interpolation in a few lines of Python, and inspect what it can and cannot do.
@@ -23,6 +25,8 @@ The complete outline: 12 parts (0 and I–XI), 60 chapters, 4 beginner lessons, 
 - Run nearest-neighbor and bicubic enlargement with Pillow on a CPU.
 - Compare the results with the original at the same crop and scale.
 - Explain why interpolation cannot restore detail that was lost when the image was shrunk.
+
+**Read.** [Keys (IEEE TASSP 1981)](https://doi.org/10.1109/TASSP.1981.1163711)
 
 ### [Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md)
 
@@ -32,6 +36,8 @@ The complete outline: 12 parts (0 and I–XI), 60 chapters, 4 beginner lessons, 
 - Score nearest-neighbor and bicubic results against the same original.
 - See the ranking flip between the full zone plate and its center crop, and report range, channels, and crop with every score.
 
+**Read.** [Wang & Bovik (IEEE Signal Processing Magazine 2009)](https://doi.org/10.1109/MSP.2008.930649)
+
 ### [Lesson 4 · Your first learned model](../00-start-here/04-first-learned-model.md)
 
 **Q:** What does a trained network add over bicubic on the same images?
@@ -40,6 +46,7 @@ The complete outline: 12 parts (0 and I–XI), 60 chapters, 4 beginner lessons, 
 - If the first model is SRCNN, reuse the bicubic image as its input. Introduce PixelShuffle later, with ESPCN.
 - Compare with bicubic visually and with PSNR, using the reporting habits from Lesson 3, and evaluate on a held-out image.
 - Try one real photo without a reference. Without an aligned original, discuss visible artifacts and whether the new detail looks plausible.
+- When you publish this lesson, rewrite the end of Lesson 3 ("You've finished the available lessons") into a Next block that points here. The home page lists the lesson automatically.
 
 **Read.** [Dong et al. (TPAMI 2016)](https://arxiv.org/abs/1501.00092) · [Shi et al. (CVPR 2016)](https://arxiv.org/abs/1609.05158)
 

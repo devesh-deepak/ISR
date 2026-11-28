@@ -19,6 +19,7 @@ status: planned
     - If the first model is SRCNN, reuse the bicubic image as its input. Introduce PixelShuffle later, with ESPCN.
     - Compare with bicubic visually and with PSNR, using the reporting habits from Lesson 3, and evaluate on a held-out image.
     - Try one real photo without a reference. Without an aligned original, discuss visible artifacts and whether the new detail looks plausible.
+    - When you publish this lesson, rewrite the end of Lesson 3 ("You've finished the available lessons") into a Next block that points here. The home page lists the lesson automatically.
 
 ??? note "Further reading"
 
@@ -29,6 +30,9 @@ status: planned
 WRITING TEMPLATE (invisible on the site; the full template is in templates/page-template.md)
 Only pages with `status: done` are published. Set `status: draft` while you write.
 The plan box above is an author note: it is never published, so keep it or delete it.
+Lessons add `hide: [footer]` to the front matter and end with one Next block. Readers should meet the title, a
+two-sentence lead, and then the first example or action; keep "Before this" only if the page needs a file or idea
+from an earlier one.
 
 ## <What to look for: name the example>
 
