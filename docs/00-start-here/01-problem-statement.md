@@ -94,10 +94,6 @@ There are three ways to supply pixel values on the denser grid.
   to choose a plausible fine-scale pattern. This expectation about likely images is called a *prior*. Several choices
   can fit the same small image, so the model can draw a convincing strand in the wrong place.
 
-**Next →** [Lesson 2 · Run your first upscale](02-first-upscale.md) and calculate one pixel by hand with three
-interpolation methods.
-{ .bb-next }
-
 ??? note "Further reading"
     - Wikipedia, [*Super-resolution imaging*](https://en.wikipedia.org/wiki/Super-resolution_imaging): a short overview,
       including optical techniques that this course does not cover.
@@ -106,3 +102,5 @@ interpolation methods.
 
 *Photo: "Chelsea the cat" by Stefan van der Walt, released under CC0, from the scikit-image sample images.*
 { .bb-prereq }
+
+[**Next** Lesson 2 · Run your first upscale](02-first-upscale.md){ .bb-next }

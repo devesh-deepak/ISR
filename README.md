@@ -65,6 +65,7 @@ docs/
   stylesheets/extra.css          the site's look: palette, fonts, layout, lesson components
   javascripts/extra.js           comparison slider and keyboard access to scrolling regions
   assets/diagrams/               SVG diagrams that lessons include inline, drawn by tools/
+  assets/notebooks/              Colab notebooks for the lessons (Colab opens them from GitHub)
 hooks/publishing.py              publishing rules and progress views
 tools/interpolation_diagrams.py  draws the Lesson 2 interpolation diagrams; rerun it after changing the example
 templates/page-template.md       blank lesson

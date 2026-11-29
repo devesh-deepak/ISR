@@ -13,6 +13,12 @@ You will enlarge a 64 × 64 image to 256 × 256 using nearest-neighbor, bilinear
 methods use the same input pixels and differ in how they choose each new value.
 { .bb-lead }
 
+No Python on your computer? The lesson's notebook runs every step in Google Colab, including the hand calculation.
+
+[:simple-googlecolab: Open in Colab](https://colab.research.google.com/github/devesh-deepak/ISR/blob/main/docs/assets/notebooks/lesson-2-first-upscale.ipynb){ .md-button }
+[Download the notebook](../assets/notebooks/lesson-2-first-upscale.ipynb){ download="lesson-2-first-upscale.ipynb" }
+{ .bb-actions }
+
 ## Get the two images
 
 Download both into a new folder.
@@ -172,10 +178,9 @@ range, creating a light or dark halo. The weights sum to one, so a flat patch ke
   was made with `original.resize((64, 64), Image.Resampling.BICUBIC)`. See
   [Chapter 2 · Sampling, aliasing & blur](../01-image-formation/02-sampling-aliasing-blur.md).
 
-**Next →** [Lesson 3 · Measure it with PSNR](03-measure-psnr.md) and score each enlargement against the original.
-{ .bb-next }
-
 ??? note "Further reading"
     - [Chapter 5 · Interpolation](../02-classical/05-interpolation/index.md) goes deeper into the math behind these methods.
     - Keys derives the cubic convolution weights in [*Cubic convolution interpolation for digital image processing*](https://doi.org/10.1109/TASSP.1981.1163711).
     - Pillow describes the filters used in this lesson in its [filter documentation](https://pillow.readthedocs.io/en/stable/handbook/concepts.html#filters).
+
+[**Next** Lesson 3 · Measure it with PSNR](03-measure-psnr.md){ .bb-next }

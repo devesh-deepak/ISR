@@ -160,12 +160,12 @@ Does the ranking stay the same? How much does the gap between nearest neighbor a
     The ranking stays the same. The gap grows from 1.72 dB on the whole image to 3.03 dB in the crop. At this
     scale, compare the curved edge of the eye, where nearest neighbor turns a smooth contour into steps.
 
-Lesson 4, which runs a trained network on these same images, is being written. The
-[course plan](course-plan.md) shows what comes after it.
-{ .bb-next }
+Lesson 4, which runs a trained network on these same images, is being written.
 
 ??? note "Further reading"
     - **Wang & Bovik** (IEEE Signal Processing Magazine 2009) — [*Mean squared error: Love it or leave it?*](https://doi.org/10.1109/MSP.2008.930649):
       why pixel error can mislead.
     - scikit-image, [*peak_signal_noise_ratio*](https://scikit-image.org/docs/stable/api/skimage.metrics.html#skimage.metrics.peak_signal_noise_ratio):
       a library version of the same score.
+
+[**Next** Course plan](course-plan.md){ .bb-next }

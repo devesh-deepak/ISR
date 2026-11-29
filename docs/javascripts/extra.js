@@ -16,6 +16,8 @@
 //
 // 3. Screen-reader fixes for the theme's landmarks: names for the search dialog and for the navigation of a
 //    section that has its own index page, and no "navigation" landmark around each code block's copy button.
+//
+// 4. The site name in the header links to the home page, like the logo next to it.
 (function () {
   var HANDLE_SVG =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" ' +
@@ -123,10 +125,22 @@
     });
   }
 
+  function linkSiteName() {
+    var logo = document.querySelector(".md-header__button.md-logo");
+    var name = document.querySelector(".md-header__title .md-header__topic:first-child .md-ellipsis");
+    if (!logo || !name || name.querySelector("a")) return;
+    var link = document.createElement("a");
+    link.className = "bb-site-name";
+    link.href = logo.getAttribute("href");
+    while (name.firstChild) link.appendChild(name.firstChild);
+    name.appendChild(link);
+  }
+
   function init() {
     document.querySelectorAll(".bb-compare").forEach(enhanceComparison);
     makeScrollRegionsFocusable();
     nameLandmarks();
+    linkSiteName();
   }
 
   var resizeTimer;

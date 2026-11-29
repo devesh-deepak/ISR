@@ -13,7 +13,7 @@
   --bb-clay-strong: #a5492b;   /* accent for text on light backgrounds (5.9:1 on white) */
   --bb-text: 0.82rem;          /* body text */
   --bb-text-small: 0.75rem;    /* captions, callouts, tables, notes */
-  --bb-prose: 27rem;           /* about 74 characters per line of body text */
+  --bb-prose: 29rem;           /* about 79 characters per line of body text */
   --bb-wide: 40rem;            /* figures, and code with long lines, may use this width */
   --bb-radius: 0.6rem;
 }
@@ -122,6 +122,16 @@
   letter-spacing: -0.01em;
 }
 
+/* The site name links to the home page, like the logo (extra.js adds the link). */
+.md-header__title .bb-site-name {
+  color: inherit;
+  transition: color 125ms;
+}
+
+.md-header__title .bb-site-name:is(:focus-visible, :hover) {
+  color: var(--bb-clay);
+}
+
 /* The logo shows on wide screens only. There, the theme leaves 35px between the mark and the site name;
    about 12px makes them read as one unit. The logo keeps its full clickable padding. */
 @media screen and (min-width: 76.25em) {
@@ -170,6 +180,31 @@
   line-height: 1.65;
 }
 
+/* Running text is justified on tablets and laptops, where hyphenation keeps every word gap under twice a normal
+   space. Phones keep ragged-right text: at about 40 characters per line, justified lines open gaps of up to four
+   spaces. Code is never hyphenated. */
+@media screen and (min-width: 45em) {
+  .md-typeset :is(p, li) {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    text-align: justify;
+  }
+}
+
+.md-typeset :is(code, kbd, a) {
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+
+/* Headings turn the logo's color under the pointer. */
+.md-typeset :is(h1, h2, h3, h4, h5, h6) {
+  transition: color 125ms;
+}
+
+.md-typeset :is(h1, h2, h3, h4, h5, h6):hover {
+  color: var(--bb-clay);
+}
+
 .md-typeset h1 {
   color: var(--md-default-fg-color);
   font-family: var(--bb-serif);
@@ -209,7 +244,7 @@
 }
 
 /* ---------------------------------------------------------------- layout
-   One centered column. Text and tables keep a measure of about 74 characters per line (27rem) at
+   One centered column. Text and tables keep a measure of about 79 characters per line (29rem) at
    every screen width. Code blocks are at least as wide as the text and grow, centered, up to the
    full column (40rem) only when their lines need it; figures may use the full column. The [dir]
    prefix outranks the theme's own list margins, so lists line up with the text. */
@@ -263,7 +298,7 @@
 }
 
 /* ---------------------------------------------------------------- links, buttons, code, callouts, tables */
-.md-typeset a:not(.md-button):not(.headerlink):not(.md-annotation__index) {
+.md-typeset a:not(.md-button):not(.headerlink):not(.md-annotation__index):not(.bb-next) {
   font-weight: 500;
   text-decoration: underline;
   text-decoration-color: var(--bb-clay);
@@ -271,7 +306,7 @@
   text-underline-offset: 0.22em;
 }
 
-.md-typeset a:not(.md-button):not(.headerlink):hover {
+.md-typeset a:not(.md-button):not(.headerlink):not(.bb-next):hover {
   color: var(--md-accent-fg-color);
   text-decoration-thickness: 2px;
 }
@@ -402,12 +437,46 @@
   font-size: var(--bb-text-small);
 }
 
-.md-typeset .bb-next {
-  background-color: var(--md-accent-fg-color--transparent);
-  border-left: 0.2rem solid var(--bb-clay);
-  border-radius: 0 var(--bb-radius) var(--bb-radius) 0;
-  margin: 2em auto 1.5em;
-  padding: 0.75em 1em;
+/* The next lesson: one link in the bottom right corner, the last thing on the page.
+   Source: [**Next** Lesson 3 · Measure it with PSNR](03-measure-psnr.md){ .bb-next } */
+.md-typeset a.bb-next {
+  border: 1px solid var(--bb-border);
+  border-radius: var(--bb-radius);
+  color: var(--md-default-fg-color);
+  display: block;
+  font-weight: 500;
+  margin: 2.4em 0 0.4em auto;
+  max-width: 100%;
+  padding: 0.55em 2.6em 0.6em 1.1em;
+  position: relative;
+  text-align: right;
+  transition: border-color 125ms, color 125ms;
+  width: fit-content;
+}
+
+.md-typeset a.bb-next strong {
+  color: var(--md-default-fg-color--light);
+  display: block;
+  font-size: var(--bb-text-small);
+  font-weight: 500;
+}
+
+.md-typeset a.bb-next::after {
+  background-color: currentcolor;
+  content: "";
+  height: 1.1em;
+  -webkit-mask: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z'/></svg>") center / contain no-repeat;
+  position: absolute;
+  right: 0.9em;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.1em;
+}
+
+.md-typeset a.bb-next:is(:focus, :hover) {
+  border-color: var(--bb-clay);
+  color: var(--md-accent-fg-color);
 }
 
 /* Titles of pages that are not published yet, in place of a link */

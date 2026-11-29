@@ -5,7 +5,7 @@ status: draft      # planned | draft | done. Only `done` pages are published.
 # needs: Python and Pillow
 # time: 15 min
 hide:
-  - footer         # lessons end with one Next block instead of the footer link
+  - footer         # lessons end with one Next link instead of the footer link
 ---
 
 # What the reader will learn or do
@@ -38,10 +38,10 @@ The plain-language answer in two short sentences. Readers should reach the first
 ## Common pitfalls
 <!-- Optional. What goes wrong in practice. -->
 
-**Next →** [Name the next useful task](../path/to/next.md)
-{ .bb-next }
-
 ??? note "Further reading"
     - **Author et al.** (Venue Year) — [*Paper title*](https://…): one line on why to read it.
+
+<!-- The last line: the next lesson's title only. It appears in the bottom right corner. -->
+[**Next** Lesson N · Title](../path/to/next.md){ .bb-next }
 
 <!-- To publish: set `status: done`. If the page is new, also add one line for it under `nav:` in mkdocs.yml. -->

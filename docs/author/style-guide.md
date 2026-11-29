@@ -72,6 +72,20 @@ Save this as `upscale.py`, or [download it](../assets/code/upscale.py){ download
 
 Remove the leading `;` in your page: it only stops this example from being included here.
 
+### Colab notebook
+
+A lesson that runs code can offer the same steps as a notebook, for readers without Python. Save it in
+`docs/assets/notebooks/`, start it by downloading the lesson's files from the site, and run every cell once before
+publishing. Colab opens the notebook straight from GitHub, so the button works after the next push.
+
+```markdown
+No Python on your computer? The lesson's notebook runs every step in Google Colab.
+
+[:simple-googlecolab: Open in Colab](https://colab.research.google.com/github/devesh-deepak/ISR/blob/main/docs/assets/notebooks/lesson-2-first-upscale.ipynb){ .md-button }
+[Download the notebook](../assets/notebooks/lesson-2-first-upscale.ipynb){ download="lesson-2-first-upscale.ipynb" }
+{ .bb-actions }
+```
+
 ## Gallery
 
 Images side by side at the same crop and scale. Set `--item` to an exact multiple of the image size so pixels stay
@@ -129,21 +143,22 @@ the same size. The `src` paths are relative to the page's URL, which is one fold
 ??? question "Why can't bicubic restore the whiskers?"
     The small image only keeps their average. Interpolation has nothing else to work with.
 
-**Next →** [Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md): put a number on how close you got.
-{ .bb-next }
-
 ??? note "Further reading"
     - **Keys** (IEEE TASSP 1981) — [*Cubic convolution interpolation*](https://doi.org/10.1109/TASSP.1981.1163711)
+
+[**Next** Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md){ .bb-next }
 ```
 
 ??? question "Why can't bicubic restore the whiskers?"
     The small image only keeps their average. Interpolation has nothing else to work with.
 
-**Next →** [Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md): put a number on how close you got.
-{ .bb-next }
-
 ??? note "Further reading"
     - **Keys** (IEEE TASSP 1981) — [*Cubic convolution interpolation*](https://doi.org/10.1109/TASSP.1981.1163711)
+
+[**Next** Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md){ .bb-next }
+
+End every lesson with the Next link: the next lesson's title only, as the last line of the page. It sits in
+the bottom right corner.
 
 ## Math
 
