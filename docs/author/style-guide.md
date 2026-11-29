@@ -86,6 +86,14 @@ No Python on your computer? The lesson's notebook runs every step in Google Cola
 { .bb-actions }
 ```
 
+## Figure numbers
+
+Every figure with a caption on a lesson or chapter page is numbered when the site is built, after the number in the
+page's title: Lesson 2 has Figure 2.1, 2.2, and so on, and 5.2 Bicubic has Figure 5.2.1. Write only the caption; the
+number is added in front of it. Each figure also gets an anchor, so the text can point to it:
+`[Figure 2.3](#figure-2-3)`. Numbers follow the order of the figures on the page, so adding a figure renumbers
+the ones after it.
+
 ## Gallery
 
 Images side by side at the same crop and scale. Set `--item` to an exact multiple of the image size so pixels stay

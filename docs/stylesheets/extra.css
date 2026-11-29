@@ -666,6 +666,13 @@
   max-width: var(--bb-prose);
 }
 
+/* Figure numbers, added by hooks/publishing.py from the lesson or chapter number */
+.md-typeset figcaption .bb-fignum {
+  color: var(--md-default-fg-color);
+  font-style: normal;
+  font-weight: 600;
+}
+
 /* ---------------------------------------------------------------- comparison slider
    Without JavaScript: the two images side by side. With JavaScript (extra.js adds .bb-compare--js):
    one image over the other, a handle you can drag, labels, and arrow-key support. Images are drawn

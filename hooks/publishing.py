@@ -19,6 +19,8 @@ Markers (an HTML comment on a line of its own) that this hook replaces with gene
   progress:summary  progress bar and next page (author progress page)
   progress:table    every page grouped by part, with status icons (author progress page)
 
+Figures with a caption on lesson and chapter pages are numbered after the page's number (Figure 2.1, 2.2, …).
+
 To publish a page you only change its front matter to `status: done`; nothing in this file needs editing.
 """
 from __future__ import annotations
@@ -57,6 +59,8 @@ MARKER = re.compile(r"^<!-- progress:(lessons|plan|here|summary|table) -->[ \t]*
 PLAN_BLOCK = re.compile(r"^(?:!!!|\?\?\?\+?)[ \t]+plan\b[^\n]*(?:\n|\Z)(?:[ \t]*\n|(?: {4}|\t)[^\n]*(?:\n|\Z))*", re.MULTILINE)
 TEMPLATE_COMMENT = re.compile(r"<!--\s*WRITING TEMPLATE.*?-->", re.DOTALL)
 MD_LINK = re.compile(r"(?<!!)\[([^\]\n]+)\]\(([^)\s#]+\.md)(#[^)\s]*)?\)")
+FIGURE = re.compile(r"<figure\b([^>]*)>(.*?)</figure>", re.DOTALL)
+CHAPTER_NUMBER = re.compile(r"^(?:Lesson\s+)?(\d+(?:\.\d+)*)\.?\s")  # "Lesson 2 · …", "1. …", "5.2 …"
 
 _author_view = False
 _meta: dict[str, dict] = {}       # src_uri -> front matter, for every documentation page
@@ -362,9 +366,37 @@ def on_page_markdown(markdown, page, config, files):
     return markdown
 
 
+def _number_figures(html: str, prefix: str) -> str:
+    """Start every figure caption with "Figure <chapter>.<n>" and give the figure a matching id, e.g. figure-2-3."""
+    count = 0
+
+    def number(match: re.Match) -> str:
+        nonlocal count
+        attrs, body = match.group(1), match.group(2)
+        caption = re.search(r"<figcaption\b[^>]*>", body)
+        if caption is None:
+            return match.group(0)
+        count += 1
+        at = caption.end()
+        thumb = re.match(r"\s*<img\b[^>]*>\s*<span\b[^>]*>", body[at:])  # a caption that starts with a thumbnail
+        if thumb:
+            at += thumb.end()
+        if not re.search(r"\sid=", attrs):
+            attrs += f' id="figure-{prefix.replace(".", "-")}-{count}"'
+        label = f'<span class="bb-fignum">Figure {prefix}.{count}.</span> '
+        return f"<figure{attrs}>{body[:at]}{label}{body[at:]}</figure>"
+
+    return FIGURE.sub(number, html)
+
+
 def on_page_content(html, page, config, files):
     # With toc.integrate, Material shows the page contents in the navigation even when the page sets
     # `hide: [toc]`; honor the setting (used on the home page).
     if "toc" in (page.meta.get("hide") or []):
         page.toc = TableOfContents([])
+    # Number the figures of lessons and chapters after the number in the page's title: "Lesson 2 · …" gives
+    # Figure 2.1, 2.2, …; "5.2 Bicubic" gives Figure 5.2.1, …. Other pages keep plain captions.
+    number = CHAPTER_NUMBER.match(_label(page))
+    if number:
+        html = _number_figures(html, number.group(1))
     return html
