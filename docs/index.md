@@ -1,5 +1,5 @@
 ---
-description: "Image super-resolution for beginners: see what bicubic interpolation loses, run it in Python, and measure the result, then build up to CNNs, transformers, and diffusion models."
+description: "Learn image super-resolution by comparing three interpolation methods in Python and measuring their accuracy against the original."
 hide:
   - navigation
   - toc
@@ -9,8 +9,9 @@ hide:
 
 # Image super-resolution for beginners
 
-See what gets lost when a photo shrinks, then enlarge it in Python and measure how close you get to the original.
-From there, the course builds up to the methods behind modern upscalers: CNNs, transformers, and diffusion models.
+Resize a low-resolution photo in Python with three interpolation methods and measure how closely each output
+matches the original. The course then covers learned super-resolution methods such as convolutional networks,
+transformers, and diffusion models.
 { .bb-lead }
 
 [Start Lesson 1 <span aria-hidden="true">→</span>](00-start-here/01-problem-statement.md){ .md-button .md-button--primary }
@@ -21,31 +22,30 @@ From there, the course builds up to the methods behind modern upscalers: CNNs, t
 
 <figure class="bb-gallery bb-gallery--two" style="--item: 240px" markdown>
 <div class="bb-gallery__row" markdown>
-<div class="bb-gallery__item" markdown="span">![Whiskers in a small copy of the photo, enlarged four times with bicubic interpolation: a smooth blur](assets/img/lessons/cat-whiskers-bicubic.png){ .no-lightbox width="240" height="240" }<span class="bb-gallery__label">Bicubic ×4</span></div>
-<div class="bb-gallery__item" markdown="span">![The same whiskers in the original photo: fine white strands](assets/img/lessons/cat-whiskers-original.png){ .no-lightbox width="240" height="240" }<span class="bb-gallery__label">Original</span></div>
+<div class="bb-gallery__item" markdown="span">![Crop of the bicubic ×4 output with faint whiskers](assets/img/lessons/cat-whiskers-bicubic.png){ .no-lightbox width="240" height="240" }<span class="bb-gallery__label">Bicubic ×4</span></div>
+<div class="bb-gallery__item" markdown="span">![Matching crop of the original with distinct white whiskers](assets/img/lessons/cat-whiskers-original.png){ .no-lightbox width="240" height="240" }<span class="bb-gallery__label">Original</span></div>
 </div>
-<figcaption>Look at the whiskers in the lower left. Which image still shows the fine strands?</figcaption>
+<figcaption>The two images have the same pixel dimensions. Compare the fine whiskers in the lower left of each crop.</figcaption>
 </figure>
 
 ## Lessons
 
-No machine-learning background needed: school-level math is enough.
+The first three lessons use school-level math and introduce the image-processing terms as you go.
 { .bb-note }
 
 <!-- progress:lessons -->
 
 ## Where the course goes
 
-After these lessons, the course continues in two stages. They are being written, and the course plan links each
-chapter as soon as it is published.
+The course plan shows which chapters are available and what comes next.
 
 <!-- Kept out of search, which should lead to written lessons rather than to this preview. -->
 <div class="bb-outline" data-search-exclude="true" markdown>
 
-- **Core course:** how images are formed and degraded, classical reconstruction, the deep-learning basics, and CNNs
-  from SRCNN to EDSR and RCAN, with fair ways to compare them.
-- **Advanced topics:** realistic textures with GANs, real-world photos, transformers such as SwinIR, diffusion models,
-  enlargement to any scale, video, and deployment.
+- **Core course** covers image formation, classical reconstruction, convolutional neural networks (CNNs), and
+  reproducible evaluation.
+- **Advanced topics** include perceptual quality, real-world image degradation, transformers, diffusion models,
+  super-resolution at arbitrary scale factors, video, and deployment.
 
 </div>
 

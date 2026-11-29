@@ -1,5 +1,5 @@
 ---
-description: "See how shrinking hides fine detail and why several originals can produce the same small image."
+description: "See what downsampling removes and why different high-resolution images can produce the same input."
 status: done
 needs: Browser only       # shown with the lesson on the home page
 time: 10 min
@@ -9,37 +9,35 @@ hide:
 
 # What is image super-resolution?
 
-Image super-resolution estimates a high-resolution (HR) image from a low-resolution (LR) input. The goal is to
-estimate fine detail on a denser pixel grid, even though several different originals can produce the same input.
+Image super-resolution (SR) estimates a high-resolution (HR) image from one or more low-resolution (LR) inputs.
+When you have just one LR image, several different originals can explain the same observed pixels.
 { .bb-lead }
 
-## See what was lost
+## What downsampling removes { #see-what-was-lost }
 
-Look at the whiskers below the nose. On the left, a 64 × 64 photo has been enlarged to 256 × 256 using *bicubic
-interpolation*, which estimates each output pixel using nearby input pixels. On the right is the original photo
-before it was shrunk.
+Look at the whiskers below the nose. The 64 × 64 input was made by *downsampling* the 256 × 256 original. On the
+left, *bicubic interpolation* upsamples it back to the original dimensions by estimating each output value from
+nearby input pixels.
 
 <figure class="bb-compare" markdown="0">
   <div class="bb-compare__stage">
-    <img class="no-lightbox" src="../../assets/img/lessons/cat-bicubic.png" alt="The 64 × 64 input enlarged four times with bicubic interpolation: soft, with the whiskers gone" data-label="Bicubic ×4" width="256" height="256">
-    <img class="no-lightbox" src="../../assets/img/lessons/cat-original.png" alt="The original 256 × 256 photo, with sharp whiskers and fur" data-label="Original" width="256" height="256">
+    <img class="no-lightbox" src="../../assets/img/lessons/cat-bicubic.png" alt="Bicubic ×4 output with faint whiskers and blurred fur" data-label="Bicubic ×4" width="256" height="256">
+    <img class="no-lightbox" src="../../assets/img/lessons/cat-original.png" alt="The original 256 × 256 photo with distinct whiskers and fine fur texture" data-label="Original" width="256" height="256">
   </div>
   <figcaption>
     <img class="bb-compare__thumb no-lightbox" src="../../assets/img/lessons/cat-small.png" alt="The 64 × 64 input" width="64" height="64">
-    <span>Left: bicubic enlargement of this 64 × 64 input. Right: the 256 × 256 original.</span>
+    <span>The bicubic output on the left uses the 64 × 64 input shown here. The 256 × 256 original is on the right.</span>
   </figcaption>
 </figure>
 
-The enlarged image has four times as many rows and columns, or 16 times as many pixels. Interpolation fills those
-65,536 positions using the 4,096 pixels recorded in the small image. During shrinking, a thin whisker and the darker
-fur beside it contributed to the same input pixels. Their brightness values were mixed together, and the precise
-position of the whisker became hard to distinguish. In [Lesson 2](02-first-upscale.md) you will see how interpolation
-fills the denser grid.
+The *scale factor* is 4 along each axis, so the output has $4^2 = 16$ times as many pixels as the input.
+Downsampling combined values from the bright whiskers and dark fur into the same LR pixels. This makes the exact
+positions of thin whiskers ambiguous.
 
 ## One gray pixel, two different originals
 
-Use a simple rule for shrinking. Replace each 2 × 2 block with one pixel equal to the average of its four values.
-Here are two blocks of gray values, where 0 is black and 255 is white.
+To downsample by a factor of two, replace each non-overlapping 2 × 2 block with its mean. The example uses 8-bit
+grayscale values, with 0 for black and 255 for white.
 
 <figure class="bb-patches" markdown="0">
   <div class="bb-patches__row" role="img" aria-label="Patch A has four pixels of value 100. Patch B is a checkerboard of two pixels of value 0 and two of value 200. Each averages to one pixel of value 100.">
@@ -66,33 +64,30 @@ Here are two blocks of gray values, where 0 is black and 255 is white.
       <span class="bb-patch__name">Patch B</span>
     </div>
   </div>
-  <figcaption>Each arrow takes an average. Patch A: (100 + 100 + 100 + 100) / 4 = 100. Patch B: (0 + 200 + 200 + 0) / 4 = 100. Both give the same gray pixel.</figcaption>
+  <figcaption>Both patches average to 100. Patch A gives (100 + 100 + 100 + 100) / 4 and patch B gives (0 + 200 + 200 + 0) / 4.</figcaption>
 </figure>
 
-??? question "The small image has one pixel of value 100. Which block did it come from?"
-    Either one. Both fit the evidence exactly. So does a checkerboard made with 80 and 120, because each increase
-    above 100 is balanced by an equal decrease below it.
+??? question "Can you tell which patch produced the LR value of 100?"
+    Either patch could have produced it. A checkerboard with values of 80 and 120 also averages to 100 because
+    the two increases of 20 balance the two decreases of 20.
 
-If the four unknown values are $a$, $b$, $c$, and $d$, the observed pixel tells us that $a + b + c + d = 400$.
-That is one equation for four values. It fixes their sum while leaving room for different patterns. Pillow's bicubic
-downsampling uses a wider, weighted combination of pixels, and it too can map different originals to the same input.
+If the four unknown values are $a$, $b$, $c$, and $d$, the observed mean implies $a + b + c + d = 400$. This
+one equation fixes the sum and allows many different patterns. The rule that maps the HR image to the LR
+observation is the *degradation model*. Here it is block averaging. The cat example uses bicubic downsampling.
 
-Going from the small image back to a possible original is an *inverse problem*. It is *ill-posed* here because there
-is no unique answer. Shrinking an estimate and checking that it matches the input is called *data consistency*.
-Both patches pass that check, even though one is flat gray and the other has a checkerboard.
+Estimating the HR image from the LR observation is an *inverse problem*. In this example it is *ill-posed* because
+the answer is ambiguous. An estimate is *data-consistent* if applying the same degradation model reproduces the
+observed LR image. Both patches meet that condition.
 
-## Where can new detail come from?
+## What can an SR method use? { #where-can-new-detail-come-from }
 
-There are three ways to supply pixel values on the denser grid.
-
-- **Interpolate within one image.** Use the input pixels as samples, or known values at positions on a grid.
-  Estimate values between them by copying the closest sample or combining several neighbors. This works well when
-  brightness changes gradually and tends to smooth thin features.
-- **Combine several images of the same scene.** Two slightly shifted shots sample the scene at different positions.
-  Once the shots are aligned, a sample from one shot can help fill a gap between samples from another.
-- **Use patterns learned from other images.** A trained model can use patterns it has seen, such as strands in fur,
-  to choose a plausible fine-scale pattern. This expectation about likely images is called a *prior*. Several choices
-  can fit the same small image, so the model can draw a convincing strand in the wrong place.
+- **Interpolation** uses the LR pixels as samples, or known values on a grid. It estimates values between those
+  samples by copying the closest one or combining nearby values.
+- **Multi-frame super-resolution** uses several images of the same scene. Slight shifts give each frame samples
+  at different positions. After aligning the frames, samples from one can fill gaps in another.
+- **Learned super-resolution** uses patterns learned from training images. A learned *image prior* helps the model
+  favor plausible details, such as fine strands in fur. A predicted strand can look natural even when the LR
+  input leaves its exact position uncertain.
 
 ??? note "Further reading"
     - Wikipedia, [*Super-resolution imaging*](https://en.wikipedia.org/wiki/Super-resolution_imaging): a short overview,

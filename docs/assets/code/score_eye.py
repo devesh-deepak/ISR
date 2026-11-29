@@ -2,7 +2,7 @@ import numpy as np
 from PIL import Image
 from psnr import psnr
 
-# rows and columns 30-109: left eye
+# Eye on the left side of the image
 eye = (slice(30, 110), slice(30, 110))
 orig = Image.open("cat-original.png")
 b = np.asarray(orig)
