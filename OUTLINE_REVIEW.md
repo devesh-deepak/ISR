@@ -219,3 +219,14 @@ Not adopted:
 
 The note under the home page buttons ("Lesson 1 takes about 10 minutes…") was removed; the lesson list shows what
 each lesson needs and how long it takes.
+
+## Logo redesign (v2.5)
+
+The split half-circle was legible but plain. The new mark is a circle whose top-left quarter is still pixels: the
+exact pixel version of that quarter at 4 units per pixel, set apart from the smooth three quarters by a thin gap. One
+shape tells the course's story, low resolution becoming high resolution, and the pixel quarter sits where an image
+starts, at the top left. Seven concepts were compared at 16, 24, 48, and 96 pixels, beside the wordmark, in both
+themes, and on browser tabs. The logo and the favicon stay one color, `#d97757`.
+
+Not adopted: a two-tone version with deeper-colored pixels. It read as a highlighted pie-chart slice and turned
+muddy on the dark theme.

@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#d97757">
-  <!-- A circle in two halves: on the left in large pixels, on the right smooth. The gap separates before and after. -->
-  <path d="M8 2h6v28H8zM2 8h6v16H2z"/>
-  <path d="M16 2a14 14 0 0 1 0 28z"/>
+  <!-- A circle, three quarters smooth; the top-left quarter is still pixels (the exact 4-unit pixel version of that
+       quarter), set apart by a thin gap: low resolution becoming high resolution. -->
+  <path d="M16 2a14 14 0 1 1-14 14h14z"/>
+  <path d="M10 2h4v12h-4zM6 6h4v8H6zM2 10h4v4H2z"/>
 </svg>
