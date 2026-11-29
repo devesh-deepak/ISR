@@ -43,6 +43,7 @@ mkdocs serve            # http://127.0.0.1:8000: every page, with plans, status 
 2. Set `status: draft` in that page's front matter. Its plan box lists what to cover.
 3. Write it with the structure in `templates/page-template.md`: the plain answer first, then an example to look at,
    something to try, a quick check, and the next step. The **Style guide** shows every component with copy-ready source.
+   Introduce each method with a worked example, as described in the [style guide](docs/author/style-guide.md#explain-every-method-intuitively).
    Put lesson scripts in `docs/assets/code/` and include them in the page, so the page and the download always match.
 4. When it reads well on a phone, set `status: done` and add an entry to the study log.
 5. Commit and push: `git add -A && git commit -m "Lesson: 5.1 Nearest & bilinear" && git push`.

@@ -1,10 +1,10 @@
 ---
-description: "Writing components used in the course, with copy-ready source."
+description: "Course writing rules and components, with copy-ready source."
 ---
 
 # Style guide
 
-Every component below shows its source, then the result. The blank lesson template is `templates/page-template.md`.
+The blank lesson template is `templates/page-template.md`. The component examples show both the source and the result.
 
 ## Publishing rules
 
@@ -39,6 +39,13 @@ You will enlarge a 64 × 64 image to 256 × 256 and compare it with the original
 You will enlarge a 64 × 64 image to 256 × 256 and compare it with the original.
 { .bb-lead }
 
+## Explain every method intuitively
+
+Start with what the method receives and what it computes. Describe the operation in everyday language, then work
+through a small example a reader can follow by hand. When you introduce a formula, define its symbols and show how
+they correspond to the example. Connect the operation to a visible result or a concrete failure case. When comparing
+methods, use the same input so readers can see which step changes the output.
+
 ## Plan box (author only)
 
 ```markdown
@@ -68,7 +75,7 @@ Remove the leading `;` in your page: it only stops this example from being inclu
 ## Gallery
 
 Images side by side at the same crop and scale. Set `--item` to an exact multiple of the image size so pixels stay
-sharp. Galleries of three become a swipeable row on phones.
+sharp. Galleries of three or four become a swipeable row on phones.
 
 ```html
 <figure class="bb-gallery bb-gallery--three" style="--item: 240px" markdown>

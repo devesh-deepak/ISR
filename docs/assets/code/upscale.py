@@ -2,13 +2,14 @@ from PIL import Image
 
 small = Image.open("cat-small.png")
 print("input size: ", small.size)
-size = (256, 256)
+size = tuple(4 * side for side in small.size)
+print("output size:", size)
 
-# Bicubic: blend the 4 x 4 nearest pixels
-bicubic = small.resize(size, Image.BICUBIC)
-bicubic.save("cat-bicubic.png")
-print("output size:", bicubic.size)
-
-# Nearest neighbor: copy the closest pixel
-nearest = small.resize(size, Image.NEAREST)
-nearest.save("cat-nearest.png")
+methods = {
+    "nearest": Image.Resampling.NEAREST,
+    "bilinear": Image.Resampling.BILINEAR,
+    "bicubic": Image.Resampling.BICUBIC,
+}
+for name, method in methods.items():
+    big = small.resize(size, method)
+    big.save(f"cat-{name}.png")

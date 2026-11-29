@@ -31,8 +31,9 @@ The plain-language answer in two short sentences. Readers should reach the first
     The question in the title, the answer here.
 
 ## How it works
-<!-- Optional. Minimal math or tensor shapes, in short paragraphs. Explain a failure next to the example that
-     shows it. Introduce where the new detail comes from once, where the reader can see its effect. -->
+<!-- Every method needs an intuitive explanation. Name its input and output, describe what it does in plain
+     language, and work through a small example. Define the symbols in any formula and connect the steps to
+     the visible result or failure shown in the lesson. See docs/author/style-guide.md#explain-every-method-intuitively. -->
 
 ## Common pitfalls
 <!-- Optional. What goes wrong in practice. -->

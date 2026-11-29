@@ -514,7 +514,7 @@
 /* ---------------------------------------------------------------- figures
    .bb-gallery: images side by side at the same crop and scale, each with a label. --item sets the
    display size (use an exact multiple of the image size, so pixels stay sharp). On phones, galleries
-   of three become a row you can swipe. */
+   of three or four become a row you can swipe. */
 .md-typeset .bb-gallery {
   display: block;
   margin: 1.6em auto 1.4em;
@@ -531,6 +531,10 @@
 
 .md-typeset .bb-gallery--two .bb-gallery__row {
   --cols: 2;
+}
+
+.md-typeset .bb-gallery--four .bb-gallery__row {
+  --cols: 4;
 }
 
 .md-typeset .bb-gallery__item {
@@ -570,7 +574,7 @@
 }
 
 @media screen and (max-width: 44.984375em) {
-  .md-typeset .bb-gallery--three .bb-gallery__row {
+  .md-typeset :is(.bb-gallery--three, .bb-gallery--four) .bb-gallery__row {
     grid-auto-columns: 74%;
     grid-auto-flow: column;
     grid-template-columns: none;
@@ -581,7 +585,7 @@
     scroll-snap-type: x mandatory;
   }
 
-  .md-typeset .bb-gallery--three .bb-gallery__item {
+  .md-typeset :is(.bb-gallery--three, .bb-gallery--four) .bb-gallery__item {
     scroll-snap-align: center;
   }
 }

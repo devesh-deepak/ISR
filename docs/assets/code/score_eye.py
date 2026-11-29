@@ -6,7 +6,12 @@ from psnr import psnr
 eye = (slice(30, 110), slice(30, 110))
 orig = Image.open("cat-original.png")
 b = np.asarray(orig)
-for method in ["nearest", "bicubic"]:
+methods = (
+    "nearest",
+    "bilinear",
+    "bicubic",
+)
+for method in methods:
     name = f"cat-{method}.png"
     a = np.asarray(Image.open(name))
     score = psnr(a[eye], b[eye])

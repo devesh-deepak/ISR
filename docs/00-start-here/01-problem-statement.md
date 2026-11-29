@@ -1,5 +1,5 @@
 ---
-description: "See what a small image loses when it is enlarged, and why several originals can produce the same small image."
+description: "See how shrinking hides fine detail and why several originals can produce the same small image."
 status: done
 needs: Browser only       # shown with the lesson on the home page
 time: 10 min
@@ -9,14 +9,15 @@ hide:
 
 # What is image super-resolution?
 
-Super-resolution estimates a larger, sharper image from a smaller one. Several originals can produce the same small
-image, so the exact detail can be ambiguous.
+Image super-resolution estimates a high-resolution (HR) image from a low-resolution (LR) input. The goal is to
+estimate fine detail on a denser pixel grid, even though several different originals can produce the same input.
 { .bb-lead }
 
 ## See what was lost
 
-Look at the whiskers below the nose. On the left, a 64 × 64 photo has been enlarged four times with *bicubic
-interpolation*, the standard way to resize an image. On the right is the original it was made from.
+Look at the whiskers below the nose. On the left, a 64 × 64 photo has been enlarged to 256 × 256 using *bicubic
+interpolation*, which estimates each output pixel using nearby input pixels. On the right is the original photo
+before it was shrunk.
 
 <figure class="bb-compare" markdown="0">
   <div class="bb-compare__stage">
@@ -29,14 +30,16 @@ interpolation*, the standard way to resize an image. On the right is the origina
   </figcaption>
 </figure>
 
-In the original, the whiskers and the striped fur are sharp. In the enlargement they are smooth or gone: bicubic
-interpolation restored the size of the image, but not its detail. In [Lesson 2](02-first-upscale.md) you will make
-this enlargement yourself.
+The enlarged image has four times as many rows and columns, or 16 times as many pixels. Interpolation fills those
+65,536 positions using the 4,096 pixels recorded in the small image. During shrinking, a thin whisker and the darker
+fur beside it contributed to the same input pixels. Their brightness values were mixed together, and the precise
+position of the whisker became hard to distinguish. In [Lesson 2](02-first-upscale.md) you will see how interpolation
+fills the denser grid.
 
 ## One gray pixel, two different originals
 
-For this example, shrink each 2 × 2 block of pixels by taking its average. Here are two blocks of gray values, where 0
-is black and 255 is white:
+Use a simple rule for shrinking. Replace each 2 × 2 block with one pixel equal to the average of its four values.
+Here are two blocks of gray values, where 0 is black and 255 is white.
 
 <figure class="bb-patches" markdown="0">
   <div class="bb-patches__row" role="img" aria-label="Patch A has four pixels of value 100. Patch B is a checkerboard of two pixels of value 0 and two of value 200. Each averages to one pixel of value 100.">
@@ -67,30 +70,32 @@ is black and 255 is white:
 </figure>
 
 ??? question "The small image has one pixel of value 100. Which block did it come from?"
-    Either one. Both fit the evidence exactly, and so do countless other blocks whose four values average to 100.
-    The small image keeps the average and loses everything else, so any method that enlarges it has to choose what to
-    put back.
+    Either one. Both fit the evidence exactly. So does a checkerboard made with 80 and 120, because each increase
+    above 100 is balanced by an equal decrease below it.
 
-Real resizing, such as Pillow's bicubic, uses a weighted average over more pixels, but the problem is the same: many
-different large images shrink to the same small one. That is why super-resolution is called *ill-posed*. A method can
-check that its answer shrinks back to the input, and still be wrong about the details.
+If the four unknown values are $a$, $b$, $c$, and $d$, the observed pixel tells us that $a + b + c + d = 400$.
+That is one equation for four values. It fixes their sum while leaving room for different patterns. Pillow's bicubic
+downsampling uses a wider, weighted combination of pixels, and it too can map different originals to the same input.
+
+Going from the small image back to a possible original is an *inverse problem*. It is *ill-posed* here because there
+is no unique answer. Shrinking an estimate and checking that it matches the input is called *data consistency*.
+Both patches pass that check, even though one is flat gray and the other has a checkerboard.
 
 ## Where can new detail come from?
 
-If the detail is not in the small image, a method has to bring it from somewhere else. The course follows three
-answers:
+There are three ways to supply pixel values on the denser grid.
 
-- **Neighboring pixels.** Interpolation, such as bicubic, spreads the pixels the image already has. It adds no new
-  information, which is why the whiskers disappeared.
-- **More photos of the same scene.** Several slightly shifted shots record the scene at different points, so together
-  they contain real extra detail. Phone cameras use this when you zoom.
-- **Knowledge of what images look like.** A model trained on many photos learns, for example, that fur has fine strands,
-  and draws them in. The result looks sharper, but the new detail is an educated guess, not a measurement.
+- **Interpolate within one image.** Use the input pixels as samples, or known values at positions on a grid.
+  Estimate values between them by copying the closest sample or combining several neighbors. This works well when
+  brightness changes gradually and tends to smooth thin features.
+- **Combine several images of the same scene.** Two slightly shifted shots sample the scene at different positions.
+  Once the shots are aligned, a sample from one shot can help fill a gap between samples from another.
+- **Use patterns learned from other images.** A trained model can use patterns it has seen, such as strands in fur,
+  to choose a plausible fine-scale pattern. This expectation about likely images is called a *prior*. Several choices
+  can fit the same small image, so the model can draw a convincing strand in the wrong place.
 
-Each answer trades faithfulness to the input against realism in its own way. The course starts with the simplest one.
-
-**Next →** [Lesson 2 · Run your first upscale](02-first-upscale.md): reproduce the enlargement above on your own
-computer.
+**Next →** [Lesson 2 · Run your first upscale](02-first-upscale.md) and calculate one pixel by hand with three
+interpolation methods.
 { .bb-next }
 
 ??? note "Further reading"

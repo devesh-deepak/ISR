@@ -10,21 +10,21 @@ The complete outline: 12 parts (0 and I–XI), 60 chapters, 4 beginner lessons, 
 
 ### [Lesson 1 · What is super-resolution?](../00-start-here/01-problem-statement.md)
 
-**Q:** See what a small image loses when it is enlarged, and why no method can bring that detail back exactly.
+**Q:** Why can several larger images fit the same small input?
 
 - See the detail lost between a 64 × 64 image and its 256 × 256 original.
 - Understand why many different originals shrink to the same small image (two 2 × 2 patches that both average 100).
-- Name three sources of new detail: neighboring pixels, more photos of the scene, and learned knowledge of what images look like.
+- Distinguish estimates from neighboring pixels, extra samples from shifted shots, and patterns learned from other images.
 
 **Read.** [Moser et al. (TPAMI 2023)](https://arxiv.org/abs/2209.13131)
 
 ### [Lesson 2 · Your first upscale](../00-start-here/02-first-upscale.md)
 
-**Q:** Enlarge a small image four times with bicubic interpolation in a few lines of Python, and inspect what it can and cannot do.
+**Q:** How do nearest neighbor, bilinear, and bicubic choose values on a denser grid?
 
-- Run nearest-neighbor and bicubic enlargement with Pillow on a CPU.
+- Run all three enlargements with Pillow on a CPU.
 - Compare the results with the original at the same crop and scale.
-- Explain why interpolation cannot restore detail that was lost when the image was shrunk.
+- Calculate the same output pixel by hand with each method and relate the weights to edge appearance.
 
 **Read.** [Keys (IEEE TASSP 1981)](https://doi.org/10.1109/TASSP.1981.1163711)
 
@@ -33,7 +33,7 @@ The complete outline: 12 parts (0 and I–XI), 60 chapters, 4 beginner lessons, 
 **Q:** Score an enlargement against the original with PSNR, and see why the region you score can change which method wins.
 
 - Compute MSE and PSNR by hand and with NumPy.
-- Score nearest-neighbor and bicubic results against the same original.
+- Score the nearest-neighbor, bilinear, and bicubic cat images against the same original.
 - See the ranking flip between the full zone plate and its center crop, and report range, channels, and crop with every score.
 
 **Read.** [Wang & Bovik (IEEE Signal Processing Magazine 2009)](https://doi.org/10.1109/MSP.2008.930649)
