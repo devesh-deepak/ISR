@@ -87,11 +87,23 @@ row  1  80   80  208  208
 row  2  80   80  208  208
 ```
 
+Each method below comes with three drawings of this example: how the method computes the target, how much weight it
+gives a pixel at each distance, and the brightness it draws along row 0.
+
 ### Nearest neighbor copies one pixel
 
 Pick the closest row and column and copy their pixel value. Here both round to 0, so the result is **16**. When
 the target crosses halfway to the next input pixel, the value jumps. At ×4, copies of each original pixel form a
 4 × 4 block, which makes a slanted edge look like stairs.
+
+<figure class="bb-diagram" markdown="0">
+  <div class="bb-diagram__panels" data-search-exclude="true">
+--8<-- "assets/diagrams/nearest-closest.svg"
+--8<-- "assets/diagrams/nearest-weights.svg"
+--8<-- "assets/diagrams/nearest-row.svg"
+  </div>
+  <figcaption><strong>Copy the closest pixel:</strong> the target lies in the region of the pixel 16, so it becomes 16. <strong>Weight by distance:</strong> the closest pixel gets all the weight and every other pixel none. <strong>Along row 0:</strong> the copies form flat steps that jump halfway between pixels.</figcaption>
+</figure>
 
 ### Bilinear blends four pixels in two steps
 
@@ -104,6 +116,15 @@ value gets three quarters of the weight and the farther value gets one quarter.
 
 The result is **64**. The name *bilinear* describes the two straight-line blends, one along each axis. The gradual
 blend softens an abrupt change in brightness.
+
+<figure class="bb-diagram" markdown="0">
+  <div class="bb-diagram__panels" data-search-exclude="true">
+--8<-- "assets/diagrams/bilinear-blend.svg"
+--8<-- "assets/diagrams/bilinear-weights.svg"
+--8<-- "assets/diagrams/bilinear-row.svg"
+  </div>
+  <figcaption><strong>Blend rows, then columns:</strong> step 1 gives 48 and 112, a quarter of the way along each row; step 2 gives 64, a quarter of the way down. <strong>Weight by distance:</strong> the weight falls in a straight line, so the nearer pixel gets ¾ and the farther one ¼. <strong>Along row 0:</strong> a straight ramp joins neighboring pixels, which softens the edge.</figcaption>
+</figure>
 
 ### Bicubic blends up to sixteen pixels with curved weights
 
@@ -126,6 +147,15 @@ $$
 The result is **55**. On this darker side of the step, the cubic blend stays darker than bilinear's 64. That helps
 keep the edge crisp. Near a strong edge, the negative weights can also push a value outside the nearby brightness
 range, creating a light or dark halo. The weights sum to one, so a flat patch keeps its original brightness.
+
+<figure class="bb-diagram" markdown="0">
+  <div class="bb-diagram__panels" data-search-exclude="true">
+--8<-- "assets/diagrams/bicubic-passes.svg"
+--8<-- "assets/diagrams/bicubic-weights.svg"
+--8<-- "assets/diagrams/bicubic-row.svg"
+  </div>
+  <figcaption><strong>Two passes over 16 pixels:</strong> pass 1 blends each row with the column weights at the top, and pass 2 blends the four results with the row weights at the left, all in 128ths. <strong>Weight by distance:</strong> a smooth curve that dips below zero between one and two pixels away. <strong>Along row 0</strong>, continued with 16 to the left and 144 to the right: an S-shaped curve, steeper than bilinear's ramp, that dips to 8 before the edge and rises to 152 after it. That dip and rise are the halos.</figcaption>
+</figure>
 
 ??? question "Why are fine whiskers still hard to see after interpolation?"
     Shrinking mixed the brightness of thin whiskers with the fur around them. All three methods use those same

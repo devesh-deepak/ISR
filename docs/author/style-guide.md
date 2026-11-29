@@ -173,3 +173,27 @@ flowchart LR
 flowchart LR
   HR["Original"] --> B["blur"] --> D["shrink"] --> N["noise"] --> LR["Small image"]
 ```
+
+### Drawn diagrams
+
+For a diagram with exact numbers or curves, draw SVG panels with a script and include them inline, so their colors
+follow the light or dark theme. `tools/interpolation_diagrams.py` draws the Lesson 2 panels into
+`docs/assets/diagrams/`; reuse its helpers for a new diagram, and color everything with its `bbd-*` classes. Put up to
+three panels in a figure: they sit side by side on wide screens and stack on phones, so name each panel by its title in
+the caption rather than by its position.
+
+````markdown
+<figure class="bb-diagram" markdown="0">
+  <div class="bb-diagram__panels" data-search-exclude="true">
+;--8<-- "assets/diagrams/bilinear-weights.svg"
+  </div>
+  <figcaption><strong>Weight by distance:</strong> the nearer pixel gets ¾ and the farther one ¼.</figcaption>
+</figure>
+````
+
+<figure class="bb-diagram" markdown="0">
+  <div class="bb-diagram__panels" data-search-exclude="true">
+--8<-- "assets/diagrams/bilinear-weights.svg"
+  </div>
+  <figcaption><strong>Weight by distance:</strong> the nearer pixel gets ¾ and the farther one ¼.</figcaption>
+</figure>

@@ -64,7 +64,9 @@ docs/
   assets/code/                   lesson scripts, included in pages and offered as downloads
   stylesheets/extra.css          the site's look: palette, fonts, layout, lesson components
   javascripts/extra.js           comparison slider and keyboard access to scrolling regions
+  assets/diagrams/               SVG diagrams that lessons include inline, drawn by tools/
 hooks/publishing.py              publishing rules and progress views
+tools/interpolation_diagrams.py  draws the Lesson 2 interpolation diagrams; rerun it after changing the example
 templates/page-template.md       blank lesson
 mkdocs.yml                       site configuration and the full navigation
 .github/workflows/deploy.yml     build and publish to GitHub Pages

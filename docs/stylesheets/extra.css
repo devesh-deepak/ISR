@@ -2,7 +2,7 @@
    A quiet, editorial look: white (or near-black) pages, thin rules, a serif for titles, a sans for reading,
    and one terracotta accent. Sections: fonts and palette · header and navigation · type · layout ·
    links, buttons, code, callouts, tables · lesson furniture · home page · figures · comparison slider ·
-   patch diagram · math · author view */
+   patch diagram · diagrams · math · author view */
 
 @import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap");
 
@@ -60,6 +60,7 @@
   --bb-ok: #2f7a4f;
   --bb-warn: #ba5b3c;
   --bb-muted: #6f6f6f;
+  --bb-cool: #41679b;          /* negative weights in diagrams */
 }
 
 [data-md-color-scheme="slate"] {
@@ -104,6 +105,7 @@
   --bb-ok: #6fcf97;
   --bb-warn: #e8956f;
   --bb-muted: #a0a0a0;
+  --bb-cool: #8fb3e0;
 }
 
 /* ---------------------------------------------------------------- header and navigation */
@@ -788,6 +790,69 @@
   color: var(--md-default-fg-color--light);
   font-size: 1.1rem;
   margin-bottom: 1.6rem;
+}
+
+/* ---------------------------------------------------------------- diagrams
+   .bb-diagram: explanatory drawings made by tools/interpolation_diagrams.py. Lessons include the SVG files inline
+   (--8<--), so the bbd-* classes below color them for the light or dark theme. Panels sit side by side and stack on
+   phones. */
+.md-typeset .bb-diagram {
+  display: block;
+  margin: 1.6em auto 1.4em;
+  max-width: none;
+  width: 100%;
+}
+
+.md-typeset .bb-diagram__panels {
+  display: grid;
+  gap: 1rem 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+
+.md-typeset .bb-diagram svg {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+  max-width: 20rem;
+  width: 100%;
+}
+
+.md-typeset .bbd text {
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset .bbd .bbd-title,
+.md-typeset .bbd .bbd-muted {
+  fill: var(--md-default-fg-color--light);
+}
+
+.md-typeset .bbd .bbd-label {
+  fill: var(--md-default-fg-color);
+}
+
+.md-typeset .bbd :is(.bbd-axis, .bbd-guide, .bbd-pixel) {
+  stroke: var(--md-default-fg-color--lighter);
+}
+
+.md-typeset .bbd :is(.bbd-line, .bbd-ring) {
+  stroke: var(--bb-clay);
+}
+
+.md-typeset .bbd .bbd-dot {
+  fill: var(--bb-clay);
+}
+
+.md-typeset .bbd .bbd-accent {
+  fill: var(--md-accent-fg-color);
+}
+
+.md-typeset .bbd .bbd-cool {
+  fill: var(--bb-cool);
+}
+
+.md-typeset .bbd .bbd-zone {
+  fill: var(--bb-clay);
+  fill-opacity: 0.13;
 }
 
 /* ---------------------------------------------------------------- math
