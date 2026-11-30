@@ -8,7 +8,7 @@ status: planned
 *What if we don't know the blur kernel or the noise that produced the LR image?*
 { .bb-lead }
 
-**Before this:** [3. The forward degradation model](../../01-image-formation/03-degradation-model.md) · [18. Residual & dense backbones](../../04-cnn-architectures/18-residual-dense/index.md)
+**Before this:** [3. The degradation model](../../01-image-formation/03-degradation-model.md) · [18. Residual & dense backbones](../../04-cnn-architectures/18-residual-dense/index.md)
 { .bb-prereq }
 
 ## Pages in this chapter

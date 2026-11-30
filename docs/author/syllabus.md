@@ -52,11 +52,11 @@ The complete outline: 12 parts (0 and I–XI), 60 chapters, 4 beginner lessons, 
 
 ## [Part I · Image formation and the inverse problem](../01-image-formation/index.md)
 
-*What information does a low-resolution image retain?*
+*What does a low-resolution image keep from the scene, and what does it lose?*
 
 ### [1. Images as sampled signals](../01-image-formation/01-images-as-signals.md)
 
-**Q:** What exactly is a digital image, and what does 'resolution' really mean?
+**Q:** What does a digital image store, and what does resolution measure?
 
 - Pixels, channels, tensors, and image dimensions. Resolution versus sharpness, and spatial versus intensity resolution.
 - Grayscale, RGB, luminance and chroma (YCbCr, the color space behind the 'Y-channel PSNR' that SR papers report), pixel ranges, and bit depth.
@@ -68,9 +68,9 @@ The complete outline: 12 parts (0 and I–XI), 60 chapters, 4 beginner lessons, 
 
 **Read.** Gonzalez & Woods (4th ed., 2018) · Poynton (2nd ed., 2012)
 
-### [2. Sampling, aliasing & blur](../01-image-formation/02-sampling-aliasing-blur.md)
+### [2. Sampling, aliasing, and blur](../01-image-formation/02-sampling-aliasing-blur.md)
 
-**Q:** Why do fine patterns turn into moiré, and what happens to a scene before it ever becomes pixels?
+**Q:** Why do fine patterns turn into moiré, and what happens to a scene before it becomes pixels?
 
 - Continuous scenes, spatial frequency, and the Fourier transform. Use a 1D example before the 2D frequency-domain explanation.
 - The Nyquist idea and signal bandwidth. Why sampling below the Nyquist rate folds high frequencies into false low ones (aliasing).
@@ -82,9 +82,9 @@ The complete outline: 12 parts (0 and I–XI), 60 chapters, 4 beginner lessons, 
 
 **Read.** [Shannon (Proc. IRE 1949)](https://doi.org/10.1109/JRPROC.1949.232969) · [Smith (online book)](https://www.dspguide.com/ch3.htm)
 
-### [3. The forward degradation model](../01-image-formation/03-degradation-model.md)
+### [3. The degradation model](../01-image-formation/03-degradation-model.md)
 
-**Q:** How do we write down, precisely, what turned the HR scene into the LR image?
+**Q:** Which steps turn an HR image into an LR image, and how do we write them as one model?
 
 - Write a simplified single-image model as $y = (x \ast k)\downarrow_s + n$, with HR image $x$, kernel $k$, downsampling factor $s$, and noise $n$. Add compression as a separate operator when needed.
 - Write the same model as one linear operator, $y = Ax + n$, and meet its adjoint $A^\top$ ('upsample, then blur'). Every reconstruction method later uses $A$ and $A^\top$.
@@ -97,9 +97,9 @@ The complete outline: 12 parts (0 and I–XI), 60 chapters, 4 beginner lessons, 
 
 **Read.** [Elad & Feuer (IEEE TIP 1997)](https://doi.org/10.1109/83.650118) · [Liu et al. (TPAMI 2022)](https://arxiv.org/abs/2107.03055)
 
-### [4. The inverse problem & taxonomy](../01-image-formation/04-inverse-problem.md)
+### [4. The inverse problem and types of super-resolution](../01-image-formation/04-inverse-problem.md)
 
-**Q:** If many HR images explain the same LR image, what does it mean to 'solve' super-resolution?
+**Q:** If many HR images fit the same LR image, which one should a method return?
 
 - Ill-posedness (existence, uniqueness, stability), underdetermination, and identifiability.
 - The null space of the degradation operator. Every HR estimate is a part fixed by the LR image plus a part the LR image cannot see; super-resolution is about filling in the second part.

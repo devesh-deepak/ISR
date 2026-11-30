@@ -8,7 +8,7 @@ status: planned
 *How do we turn 'the estimate must explain every observation' into an algorithm?*
 { .bb-lead }
 
-**Before this:** [4. The inverse problem & taxonomy](../../01-image-formation/04-inverse-problem.md) · [7. Multi-frame reconstruction](../07-multiframe-reconstruction.md)
+**Before this:** [4. The inverse problem and types of super-resolution](../../01-image-formation/04-inverse-problem.md) · [7. Multi-frame reconstruction](../07-multiframe-reconstruction.md)
 { .bb-prereq }
 
 ## Pages in this chapter

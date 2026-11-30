@@ -8,7 +8,7 @@ status: planned
 *How do assumptions about natural images turn an ill-posed problem into a solvable one?*
 { .bb-lead }
 
-**Before this:** [8. Spatial-domain reconstruction](index.md) · [4. The inverse problem & taxonomy](../../01-image-formation/04-inverse-problem.md)
+**Before this:** [8. Spatial-domain reconstruction](index.md) · [4. The inverse problem and types of super-resolution](../../01-image-formation/04-inverse-problem.md)
 { .bb-prereq }
 
 !!! plan "Plan for this page"

@@ -1,14 +1,14 @@
 ---
-description: "If many HR images explain the same LR image, what does it mean to 'solve' super-resolution?"
+description: "Learn why many HR images fit the same LR image, how an image prior helps choose among them, and how the types of super-resolution differ."
 status: planned
 ---
 
-# The inverse problem and the task taxonomy
+# The inverse problem and types of super-resolution
 
-*If many HR images explain the same LR image, what does it mean to 'solve' super-resolution?*
+*If many HR images fit the same LR image, which one should a method return?*
 { .bb-lead }
 
-**Before this:** [3. The forward degradation model](03-degradation-model.md)
+**Before this:** [3. The degradation model](03-degradation-model.md)
 { .bb-prereq }
 
 !!! plan "Plan for this page"

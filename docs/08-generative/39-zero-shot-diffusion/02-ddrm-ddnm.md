@@ -8,7 +8,7 @@ status: planned
 *If the operator is linear, can we decompose it and generate only what it hides?*
 { .bb-lead }
 
-**Before this:** [39. Training-free diffusion solvers](index.md) · [4. The inverse problem & taxonomy](../../01-image-formation/04-inverse-problem.md)
+**Before this:** [39. Training-free diffusion solvers](index.md) · [4. The inverse problem and types of super-resolution](../../01-image-formation/04-inverse-problem.md)
 { .bb-prereq }
 
 !!! plan "Plan for this page"

@@ -8,7 +8,7 @@ status: planned
 *How far can we get by only spreading the pixels we already have?*
 { .bb-lead }
 
-**Before this:** [1. Images as sampled signals](../../01-image-formation/01-images-as-signals.md) · [2. Sampling, aliasing & blur](../../01-image-formation/02-sampling-aliasing-blur.md)
+**Before this:** [1. Images as sampled signals](../../01-image-formation/01-images-as-signals.md) · [2. Sampling, aliasing, and blur](../../01-image-formation/02-sampling-aliasing-blur.md)
 { .bb-prereq }
 
 ## Pages in this chapter

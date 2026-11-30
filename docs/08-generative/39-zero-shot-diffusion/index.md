@@ -8,7 +8,7 @@ status: planned
 *Can an unconditional diffusion model solve SR without ever being trained for SR?*
 { .bb-lead }
 
-**Before this:** [37. Diffusion models from scratch](../37-diffusion-basics.md) · [4. The inverse problem & taxonomy](../../01-image-formation/04-inverse-problem.md)
+**Before this:** [37. Diffusion models from scratch](../37-diffusion-basics.md) · [4. The inverse problem and types of super-resolution](../../01-image-formation/04-inverse-problem.md)
 { .bb-prereq }
 
 ## Pages in this chapter

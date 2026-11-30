@@ -8,7 +8,7 @@ status: planned
 *Can several slightly shifted low-resolution photos contain more detail than any one of them?*
 { .bb-lead }
 
-**Before this:** [3. The forward degradation model](../01-image-formation/03-degradation-model.md) · [4. The inverse problem & taxonomy](../01-image-formation/04-inverse-problem.md)
+**Before this:** [3. The degradation model](../01-image-formation/03-degradation-model.md) · [4. The inverse problem and types of super-resolution](../01-image-formation/04-inverse-problem.md)
 { .bb-prereq }
 
 !!! plan "Plan for this page"

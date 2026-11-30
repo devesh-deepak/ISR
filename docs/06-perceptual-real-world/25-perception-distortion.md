@@ -8,7 +8,7 @@ status: planned
 *Why does minimizing pixel error produce smooth results, and what is the price of realism?*
 { .bb-lead }
 
-**Before this:** [4. The inverse problem & taxonomy](../01-image-formation/04-inverse-problem.md) · [23. Quality metrics in depth](../05-evaluation/23-metrics.md)
+**Before this:** [4. The inverse problem and types of super-resolution](../01-image-formation/04-inverse-problem.md) · [23. Quality metrics in depth](../05-evaluation/23-metrics.md)
 { .bb-prereq }
 
 !!! plan "Plan for this page"

@@ -1,11 +1,11 @@
 ---
-description: "Why do fine patterns turn into moiré, and what happens to a scene before it ever becomes pixels?"
+description: "See why fine patterns turn into moiré when they are sampled too coarsely, and how blur changes a scene before it becomes pixels."
 status: planned
 ---
 
-# Sampling, aliasing, and optical blur
+# Sampling, aliasing, and blur
 
-*Why do fine patterns turn into moiré, and what happens to a scene before it ever becomes pixels?*
+*Why do fine patterns turn into moiré, and what happens to a scene before it becomes pixels?*
 { .bb-lead }
 
 **Before this:** [1. Images as sampled signals](01-images-as-signals.md)

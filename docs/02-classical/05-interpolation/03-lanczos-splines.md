@@ -8,7 +8,7 @@ status: planned
 *If the sinc is the 'perfect' reconstruction filter, why don't we use it?*
 { .bb-lead }
 
-**Before this:** [5.2 Bicubic](02-bicubic.md) · [2. Sampling, aliasing & blur](../../01-image-formation/02-sampling-aliasing-blur.md)
+**Before this:** [5.2 Bicubic](02-bicubic.md) · [2. Sampling, aliasing, and blur](../../01-image-formation/02-sampling-aliasing-blur.md)
 { .bb-prereq }
 
 !!! plan "Plan for this page"

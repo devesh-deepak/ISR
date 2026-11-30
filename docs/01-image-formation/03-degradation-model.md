@@ -1,14 +1,14 @@
 ---
-description: "How do we write down, precisely, what turned the HR scene into the LR image?"
+description: "Combine blur, downsampling, noise, and compression into one degradation model, then compare benchmark degradations with real camera pipelines."
 status: planned
 ---
 
-# The forward degradation model
+# The degradation model
 
-*How do we write down, precisely, what turned the HR scene into the LR image?*
+*Which steps turn an HR image into an LR image, and how do we write them as one model?*
 { .bb-lead }
 
-**Before this:** [2. Sampling, aliasing & blur](02-sampling-aliasing-blur.md)
+**Before this:** [2. Sampling, aliasing, and blur](02-sampling-aliasing-blur.md)
 { .bb-prereq }
 
 !!! plan "Plan for this page"

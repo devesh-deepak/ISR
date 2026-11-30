@@ -1,11 +1,11 @@
 ---
-description: "What exactly is a digital image, and what does 'resolution' really mean?"
+description: "Learn what a digital image stores and what resolution measures, from pixels and color to gamma and pixel coordinates."
 status: planned
 ---
 
 # Images as sampled signals
 
-*What exactly is a digital image, and what does 'resolution' really mean?*
+*What does a digital image store, and what does resolution measure?*
 { .bb-lead }
 
 **Before this:** [Lesson 3 · Compare upscaling methods with PSNR](../00-start-here/03-measure-psnr.md)

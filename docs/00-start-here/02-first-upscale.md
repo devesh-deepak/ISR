@@ -195,7 +195,7 @@ keeps its original value.
 - **Antialiasing.** When downsampling with bicubic, Pillow uses a wider filter to suppress fine patterns that could
   otherwise appear as false, coarser patterns (*aliasing*). The LR cat input was generated with
   `original.resize((64, 64), Image.Resampling.BICUBIC)`. See
-  [Chapter 2 · Sampling, aliasing & blur](../01-image-formation/02-sampling-aliasing-blur.md).
+  [Chapter 2 · Sampling, aliasing, and blur](../01-image-formation/02-sampling-aliasing-blur.md).
 
 ??? note "Further reading"
     - [Chapter 5 · Interpolation](../02-classical/05-interpolation/index.md) goes deeper into the math behind these methods.

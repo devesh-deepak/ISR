@@ -10,7 +10,7 @@ hide:
 # What is image super-resolution?
 
 Image super-resolution (SR) starts with a low-resolution (LR) image $y$ and estimates how the same scene would
-look on a finer pixel grid. We denote the high-resolution (HR) original $x$ and its estimate $\hat{x}$, read “x hat.”
+look on a finer pixel grid. We denote the high-resolution (HR) original $x$ and its estimate $\hat{x}$.
 { .bb-lead }
 
 ## What is downsampling?
