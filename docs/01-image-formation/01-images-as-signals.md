@@ -8,7 +8,7 @@ status: planned
 *What exactly is a digital image, and what does 'resolution' really mean?*
 { .bb-lead }
 
-**Before this:** [Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md)
+**Before this:** [Lesson 3 · Compare upscaling methods with PSNR](../00-start-here/03-measure-psnr.md)
 { .bb-prereq }
 
 !!! plan "Plan for this page"

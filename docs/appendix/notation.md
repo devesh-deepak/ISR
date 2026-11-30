@@ -11,7 +11,7 @@ The same symbols are used on every page. When a paper uses different notation, t
 
 | Symbol | Meaning |
 | --- | --- |
-| $x$ | Unknown high-resolution (HR) image |
+| $x$ | High-resolution (HR) image, used as the reference when available |
 | $y$ | Observed low-resolution (LR) image |
 | $\hat{x}$ | Estimate of $x$ produced by a method |
 | $s$ | Scale factor (×2, ×4, …) |

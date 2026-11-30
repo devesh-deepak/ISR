@@ -1,5 +1,5 @@
 ---
-description: "Upsample an image with nearest-neighbor, bilinear, and bicubic interpolation, then calculate a pixel by hand."
+description: "See why nearest-neighbor, bilinear, and bicubic interpolation produce different edges when they upscale the same image."
 status: done
 needs: Python and Pillow or Google Colab       # shown with the lesson on the home page
 time: 20 min
@@ -7,24 +7,24 @@ hide:
   - footer
 ---
 
-# Run your first upscale
+# One image, three upscaling methods { #run-your-first-upscale }
 
-Use nearest-neighbor, bilinear, and bicubic interpolation to upsample a 64 × 64 image to 256 × 256. Compare the same
-crop in each output, then calculate one pixel by hand to see how the three methods use their neighbors.
+Why does one enlargement look blocky and another look blurred? Upscale the same photo with nearest-neighbor,
+bilinear, and bicubic interpolation, then see how each method calculates one pixel.
 { .bb-lead }
 
-The Google Colab notebook runs the Python examples and checks the worked pixel calculation in your browser.
+The notebook runs the examples in your browser and checks the hand calculation.
 
-[:simple-googlecolab: Open in Colab](https://colab.research.google.com/github/devesh-deepak/ISR/blob/main/docs/assets/notebooks/lesson-2-first-upscale.ipynb){ .md-button }
+[:simple-googlecolab: Open notebook in Google Colab](https://colab.research.google.com/github/devesh-deepak/ISR/blob/main/docs/assets/notebooks/lesson-2-first-upscale.ipynb){ .md-button .bb-colab }
 [Download the notebook](../assets/notebooks/lesson-2-first-upscale.ipynb){ download="lesson-2-first-upscale.ipynb" }
 { .bb-actions }
 
 ## Get the LR input and HR reference { #get-the-two-images }
 
-Download both into a new folder.
+To run the scripts locally, download both files into a new folder.
 
-- 64 × 64 low-resolution (LR) input. [Download `cat-small.png`](../assets/img/lessons/cat-small.png){ download="cat-small.png" }
-- 256 × 256 original, used as the high-resolution (HR) reference. [Download `cat-original.png`](../assets/img/lessons/cat-original.png){ download="cat-original.png" }
+- 64 × 64 low-resolution (LR) input $y$. [Download `cat-small.png`](../assets/img/lessons/cat-small.png){ download="cat-small.png" }
+- 256 × 256 high-resolution (HR) reference $x$. [Download `cat-original.png`](../assets/img/lessons/cat-original.png){ download="cat-original.png" }
 
 Install Pillow, a Python library for working with images.
 
@@ -35,6 +35,8 @@ python -m pip install pillow
 If your computer calls Python `python3`, use `python3` here and in every command below.
 
 ## Run the interpolation methods { #run-bicubic-upscaling }
+
+We upsample $y$ by a scale factor of $s=4$. Each method produces its own $256 \times 256$ estimate $\hat{x}$.
 
 Save the script as `upscale.py` in the same folder. [Download `upscale.py`](../assets/code/upscale.py){ download="upscale.py" }
 
@@ -74,14 +76,26 @@ Nearest neighbor leaves visible stair steps along the diagonal. Bilinear spreads
 which softens the edge. Bicubic preserves more contrast along this edge. The finest whiskers are distinct in the HR
 reference and faint in all three outputs.
 
-## How interpolation estimates each pixel { #how-bicubic-picks-each-new-pixel }
+## How interpolation fills the larger grid { #how-bicubic-picks-each-new-pixel }
 
-Place the LR pixel centers at integer row and column coordinates. Map each output pixel center onto that grid.
-It can land at a fractional position, where interpolation estimates a value from nearby input pixels. For an RGB
-image, apply the same weights separately to each channel.
+*Upsampling* puts more pixels across the same image. We write it as $\hat{x}=y\uparrow_s$. To choose a value for
+a pixel in $\hat{x}$, first find where its center falls on the LR grid $y$. If it lands between input pixel centers,
+*interpolation* estimates the value from nearby input pixels.
 
-Use the target at column 0.25 and row 0.25 on this grayscale grid. It is one quarter of the way from 0 to 1 along
-each axis. The four samples around it are 16 and 144 in row 0, and 80 and 208 in row 1.
+For a simple example, use $s=2$. Two output pixels fit across the width of each input pixel. Their centers land
+a quarter of an input pixel to either side of its center. Let's calculate one of those values.
+
+### Start with two pixels in one row
+
+Take two adjacent grayscale pixels with values 16 and 144. Label their centers as columns 0 and 1, one input
+pixel apart. Suppose we need the value at column 0.25, one quarter of an input pixel to the right of column 0.
+Copying the nearer pixel gives 16. Blending the two according to distance gives $\tfrac34(16)+\tfrac14(144)=48$.
+
+### Add a second direction
+
+A pixel in an image has a row as well as a column. Use the same column 0.25 and place the target at row 0.25, so
+it sits a quarter of the way between rows 0 and 1. Row 0 contains the two pixels we just used. Row 1 has 80 and
+208 in the same columns. The labels −1 and 2 mark the next neighbors around this interior patch.
 
 ```text
 column  -1    0    1    2
@@ -91,14 +105,15 @@ row  1  80   80  208  208
 row  2  80   80  208  208
 ```
 
-For each method, the diagrams show the calculation at the target, the *interpolation kernel* (the weight as a
-function of the offset along one axis), and the interpolated values along row 0.
+The calculations use one grayscale value per pixel. On an RGB image, the same rule is applied to each channel.
+In the diagrams, a *weight* multiplies a pixel value before it contributes to the result. The rule that assigns
+weights based on position is called the *interpolation kernel*.
 
 ### Nearest neighbor copies one pixel
 
-Round each target coordinate to the nearest input row or column. Both round to 0, so copy the value **16**. The
-selected pixel changes at the midpoint between adjacent input centers. At ×4, each input pixel becomes a 4 × 4
-block of copies, so diagonal edges look like stairs.
+Pick the closest row and column in $y$. Both target coordinates are 0.25, so the closest center is at row 0,
+column 0. Copy its value **16** into $\hat{x}$. The selected pixel changes when you cross a midpoint between
+centers. At $s=4$, each input pixel becomes a 4 × 4 block of copies, so diagonal edges look like stairs.
 
 <figure class="bb-diagram" markdown="0">
   <div class="bb-diagram__panels" data-search-exclude="true">
@@ -111,13 +126,14 @@ block of copies, so diagonal edges look like stairs.
 
 ### Bilinear blends four pixels in two steps
 
-Let $a$ and $b$ be two pixel values on a line. If the target is a fraction $t$ of the way from the first pixel
-center to the second, the interpolated value is $(1-t)a + tb$. At $t=1/4$, the nearer sample gets weight $3/4$
-and the farther sample gets $1/4$.
+Bilinear interpolation extends the one-row blend to two directions. Along either direction, if the target is a
+fraction $t$ of the way from the pixel with value $a$ to the pixel with value $b$, use $(1-t)a+tb$. Moving closer
+to $b$ gives it more weight. Use $t=1/4$ across each row and then again between the rows.
 
-1. Blend horizontally in the two neighboring rows. The upper row gives $0.75(16)+0.25(144)=48$. The lower row
-   gives $0.75(80)+0.25(208)=112$.
-2. Blend those two results vertically. The target is closer to the upper row, so $0.75(48)+0.25(112)=64$.
+1. Blend columns 0 and 1 in each row. Row 0 gives 48, as before. Row 1 gives
+   $\tfrac34(80)+\tfrac14(208)=112$.
+2. Blend 48 and 112 in the vertical direction. The target is closer to row 0, so
+   $\tfrac34(48)+\tfrac14(112)=64$.
 
 The result is **64**. *Bilinear* means linear along each axis. Along a row, an abrupt change between input samples
 becomes a ramp, so the upsampled edge looks softer.
@@ -133,20 +149,24 @@ becomes a ramp, so the upsampled edge looks softer.
 
 ### Bicubic blends up to sixteen pixels with curved weights
 
-Bicubic also interpolates horizontally and then vertically, using four samples along each axis. Pillow uses a
-*cubic convolution kernel*, a weight curve built from polynomials with powers up to three. At our quarter-pixel
-offset, the two samples that bracket the target get positive weights and the two outer samples get small negative
-weights. In order from left to right or top to bottom, the weights are
+Bicubic interpolation also works horizontally and then vertically. In a row, it uses the two pixels that
+surround the target and one extra pixel on each side. Those extra values help shape a curved transition through
+the middle pair. Using four values along each axis gives a 4 × 4 neighborhood.
+
+Pillow gets the weights from a *cubic convolution kernel*, a curve made from third-degree polynomials. At the
+quarter-pixel target, the middle pair gets positive weights and the outer pair gets small negative weights.
+From left to right, or top to bottom in the second pass, the weights are
 
 $$
 \frac{1}{128}(-9,\ 111,\ 29,\ -3).
 $$
 
-1. Compute a weighted sum across each row. The first two weights add to $102/128$ and the last two add to
-   $26/128$. In each of the top two rows this gives $(102/128)(16) + (26/128)(144) = 42$. The bottom two rows
-   each give 106 by the same calculation with 80 and 208.
+1. Multiply each pixel by its weight and add the four terms. In row 0, the first two pixels both have value 16,
+   so combine their weights as $(-9+111)/128=102/128$. The last two both have value 144, with combined weight
+   $(29-3)/128=26/128$. The row result is $\tfrac{102}{128}(16)+\tfrac{26}{128}(144)=42$.
+   Row −1 also gives 42. Rows 1 and 2 each give 106 using 80 and 208.
 2. Apply the same weights vertically because the vertical offset is also a quarter pixel. The values 42, 42,
-   106, and 106 give $(102/128)(42) + (26/128)(106) = 55$.
+   106, and 106 give $\tfrac{102}{128}(42)+\tfrac{26}{128}(106)=55$.
 
 The result is **55**. At this target on the dark side of the edge, the bicubic value is closer to the dark input
 levels than the bilinear value of 64. Negative weights can also push values below or above the nearby range. The
@@ -182,4 +202,4 @@ keeps its original value.
     - Keys derives the cubic convolution weights in [*Cubic convolution interpolation for digital image processing*](https://doi.org/10.1109/TASSP.1981.1163711).
     - Pillow describes the filters used in this lesson in its [filter documentation](https://pillow.readthedocs.io/en/stable/handbook/concepts.html#filters).
 
-[**Next** Lesson 3 · Measure it with PSNR](03-measure-psnr.md){ .bb-next }
+[**Next** Lesson 3 · Compare upscaling methods with PSNR](03-measure-psnr.md){ .bb-next }

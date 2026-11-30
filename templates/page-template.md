@@ -33,7 +33,8 @@ The plain-language answer in two short sentences. Readers should reach the first
 ## How it works
 <!-- Every method needs an intuitive explanation. Name its input and output, describe what it does in plain
      language, and work through a small example. Define the symbols in any formula and connect the steps to
-     the visible result or failure shown in the lesson. See docs/author/style-guide.md#explain-every-method-intuitively. -->
+     the visible result or failure shown in the lesson. Use the symbols in docs/appendix/notation.md and introduce
+     them where they first appear. See docs/author/style-guide.md#explain-every-method-intuitively. -->
 
 ## Common pitfalls
 <!-- Optional. What goes wrong in practice. -->

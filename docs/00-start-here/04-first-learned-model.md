@@ -8,7 +8,7 @@ status: planned
 *What does a trained network add over bicubic on the same images?*
 { .bb-lead }
 
-**Before this:** [Lesson 3 · Measure it with PSNR](03-measure-psnr.md)
+**Before this:** [Lesson 3 · Compare upscaling methods with PSNR](03-measure-psnr.md)
 { .bb-prereq }
 
 !!! plan "Plan for this page"

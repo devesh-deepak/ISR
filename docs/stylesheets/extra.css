@@ -350,6 +350,24 @@
   color: #141413;
 }
 
+.md-typeset .md-button.bb-colab {
+  background-color: #ffbf47;
+  border-color: #b96a10;
+  color: #332005;
+  font-weight: 600;
+}
+
+.md-typeset .md-button.bb-colab:is(:focus, :hover) {
+  background-color: #ffd177;
+  border-color: #b96a10;
+  color: #332005;
+}
+
+.md-typeset .md-button.bb-colab:focus-visible {
+  outline: 2px solid var(--md-default-fg-color);
+  outline-offset: 3px;
+}
+
 .md-typeset pre > code {
   border: 1px solid var(--bb-border);
   border-radius: var(--bb-radius);
@@ -438,7 +456,7 @@
 }
 
 /* The next lesson: one link in the bottom right corner, the last thing on the page.
-   Source: [**Next** Lesson 3 · Measure it with PSNR](03-measure-psnr.md){ .bb-next } */
+   Source: [**Next** Lesson 3 · Compare upscaling methods with PSNR](03-measure-psnr.md){ .bb-next } */
 .md-typeset a.bb-next {
   border: 1px solid var(--bb-border);
   border-radius: var(--bb-radius);

@@ -8,7 +8,7 @@ status: planned
 *Beyond PSNR: what does SSIM add, and which conventions make benchmark scores comparable?*
 { .bb-lead }
 
-**Before this:** [Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md) · [5. Interpolation](05-interpolation/index.md)
+**Before this:** [Lesson 3 · Compare upscaling methods with PSNR](../00-start-here/03-measure-psnr.md) · [5. Interpolation](05-interpolation/index.md)
 { .bb-prereq }
 
 !!! plan "Plan for this page"

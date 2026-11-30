@@ -46,6 +46,10 @@ through a small example a reader can follow by hand. When you introduce a formul
 they correspond to the example. Connect the operation to a visible result or a concrete failure case. When comparing
 methods, use the same input so readers can see which step changes the output.
 
+Use the shared symbols when introducing the images and scale factor from Lesson 1 onward. Write $y$ for the LR
+input, $x$ for the HR original or reference, $\hat{x}$ for the HR estimate, and $s$ for the scale factor. Define
+each symbol where the lesson first uses it. See the [course notation](../appendix/notation.md).
+
 ## Plan box (author only)
 
 ```markdown
@@ -79,9 +83,9 @@ A lesson that runs code can offer the same steps as a notebook, for readers with
 publishing. Colab opens the notebook straight from GitHub, so the button works after the next push.
 
 ```markdown
-No Python on your computer? The lesson's notebook runs every step in Google Colab.
+The notebook runs the examples in your browser and checks the hand calculation.
 
-[:simple-googlecolab: Open in Colab](https://colab.research.google.com/github/devesh-deepak/ISR/blob/main/docs/assets/notebooks/lesson-2-first-upscale.ipynb){ .md-button }
+[:simple-googlecolab: Open notebook in Google Colab](https://colab.research.google.com/github/devesh-deepak/ISR/blob/main/docs/assets/notebooks/lesson-2-first-upscale.ipynb){ .md-button .bb-colab }
 [Download the notebook](../assets/notebooks/lesson-2-first-upscale.ipynb){ download="lesson-2-first-upscale.ipynb" }
 { .bb-actions }
 ```
@@ -154,7 +158,7 @@ the same size. The `src` paths are relative to the page's URL, which is one fold
 ??? note "Further reading"
     - **Keys** (IEEE TASSP 1981) — [*Cubic convolution interpolation*](https://doi.org/10.1109/TASSP.1981.1163711)
 
-[**Next** Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md){ .bb-next }
+[**Next** Lesson 3 · Compare upscaling methods with PSNR](../00-start-here/03-measure-psnr.md){ .bb-next }
 ```
 
 ??? question "Why can't bicubic restore the whiskers?"
@@ -163,7 +167,7 @@ the same size. The `src` paths are relative to the page's URL, which is one fold
 ??? note "Further reading"
     - **Keys** (IEEE TASSP 1981) — [*Cubic convolution interpolation*](https://doi.org/10.1109/TASSP.1981.1163711)
 
-[**Next** Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md){ .bb-next }
+[**Next** Lesson 3 · Compare upscaling methods with PSNR](../00-start-here/03-measure-psnr.md){ .bb-next }
 
 End every lesson with the Next link: the next lesson's title only, as the last line of the page. It sits in
 the bottom right corner.

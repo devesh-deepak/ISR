@@ -1,5 +1,5 @@
 ---
-description: "Learn image super-resolution by comparing three interpolation methods in Python and measuring their accuracy against the original."
+description: "Learn why images lose detail at low resolution and how super-resolution estimates that detail on a larger grid."
 hide:
   - navigation
   - toc
@@ -9,9 +9,8 @@ hide:
 
 # Image super-resolution for beginners
 
-Resize a low-resolution photo in Python with three interpolation methods and measure how closely each output
-matches the original. The course then covers learned super-resolution methods such as convolutional networks,
-transformers, and diffusion models.
+Why does a small photo look blurry when you make it bigger? Learn how super-resolution estimates fine detail
+from the pixels you have.
 { .bb-lead }
 
 [Start Lesson 1 <span aria-hidden="true">→</span>](00-start-here/01-problem-statement.md){ .md-button .md-button--primary }

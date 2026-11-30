@@ -18,7 +18,7 @@ The complete outline: 12 parts (0 and I–XI), 60 chapters, 4 beginner lessons, 
 
 **Read.** [Moser et al. (TPAMI 2023)](https://arxiv.org/abs/2209.13131)
 
-### [Lesson 2 · Your first upscale](../00-start-here/02-first-upscale.md)
+### [Lesson 2 · One image, three upscaling methods](../00-start-here/02-first-upscale.md)
 
 **Q:** How do nearest neighbor, bilinear, and bicubic choose values on a denser grid?
 
@@ -28,7 +28,7 @@ The complete outline: 12 parts (0 and I–XI), 60 chapters, 4 beginner lessons, 
 
 **Read.** [Keys (IEEE TASSP 1981)](https://doi.org/10.1109/TASSP.1981.1163711)
 
-### [Lesson 3 · Measure it with PSNR](../00-start-here/03-measure-psnr.md)
+### [Lesson 3 · Compare upscaling methods with PSNR](../00-start-here/03-measure-psnr.md)
 
 **Q:** Score an enlargement against the original with PSNR, and see why the region you score can change which method wins.
 

@@ -150,8 +150,8 @@ nav:
   - Home: index.md
   - "Start here":
       - "Lesson 1 · What is super-resolution?": 00-start-here/01-problem-statement.md
-      - "Lesson 2 · Your first upscale": 00-start-here/02-first-upscale.md
-      - "Lesson 3 · Measure it with PSNR": 00-start-here/03-measure-psnr.md
+      - "Lesson 2 · One image, three upscaling methods": 00-start-here/02-first-upscale.md
+      - "Lesson 3 · Compare upscaling methods with PSNR": 00-start-here/03-measure-psnr.md
       - "Lesson 4 · Your first learned model": 00-start-here/04-first-learned-model.md
       - "Course plan": 00-start-here/course-plan.md
   - "Core course":
