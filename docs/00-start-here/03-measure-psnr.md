@@ -173,7 +173,7 @@ bicubic change?
 The next planned lesson compares a trained super-resolution model with the bicubic baseline.
 
 ??? note "Further reading"
-    - **Wang & Bovik** (IEEE Signal Processing Magazine 2009) — [*Mean squared error: Love it or leave it?*](https://doi.org/10.1109/MSP.2008.930649):
+    - **Wang and Bovik** (IEEE Signal Processing Magazine 2009) — [*Mean squared error: Love it or leave it?*](https://doi.org/10.1109/MSP.2008.930649):
       why pixel error can mislead.
     - scikit-image, [*peak_signal_noise_ratio*](https://scikit-image.org/docs/stable/api/skimage.metrics.html#skimage.metrics.peak_signal_noise_ratio):
       a library version of the same score.

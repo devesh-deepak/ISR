@@ -60,7 +60,8 @@ docs/
   01-image-formation/ … 11-synthesis/   one folder per part; chapters with several methods are sub-folders
   appendix/                      reference: history, notation, glossary, reading list, resources
   author/                        author tools (never published)
-  assets/img/                    images; lesson files readers download live in assets/img/lessons/
+  assets/img/                    images; lesson files readers download live in assets/img/lessons/, Part I figures
+                                 in assets/img/image-formation/
   assets/code/                   lesson scripts, included in pages and offered as downloads
   stylesheets/extra.css          the site's look: palette, fonts, layout, lesson components
   javascripts/extra.js           comparison slider and keyboard access to scrolling regions
@@ -68,6 +69,7 @@ docs/
   assets/notebooks/              Colab notebooks for the lessons (Colab opens them from GitHub)
 hooks/publishing.py              publishing rules and progress views
 tools/interpolation_diagrams.py  draws the Lesson 2 interpolation diagrams; rerun it after changing the example
+tools/*_figures.py               draw the figures of the Part I chapters, one script per chapter, with the same helpers
 templates/page-template.md       blank lesson
 mkdocs.yml                       site configuration and the full navigation
 .github/workflows/deploy.yml     build and publish to GitHub Pages

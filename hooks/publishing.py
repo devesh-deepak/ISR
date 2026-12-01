@@ -399,4 +399,8 @@ def on_page_content(html, page, config, files):
     number = CHAPTER_NUMBER.match(_label(page))
     if number:
         html = _number_figures(html, number.group(1))
+        # MkDocs checks links to anchors after every page is built, so register the new figure ids: a link such as
+        # [Figure 2.3](#figure-2-3) then passes `mkdocs build --strict`.
+        if page.present_anchor_ids is not None:
+            page.present_anchor_ids.update(re.findall(r'<figure\b[^>]*\sid="(figure-[0-9-]+)"', html))
     return html
